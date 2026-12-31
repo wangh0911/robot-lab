@@ -1,0 +1,32 @@
+[
+  {
+    "mode": "blind",
+    "i": 0,
+    "order": "授权把杯子送到书房",
+    "success": false,
+    "raised": false,
+    "t": 207.94,
+    "dist": 29.930236396411544,
+    "frames": 128,
+    "contacts": 0,
+    "gap": 165.9114464502442,
+    "error": null,
+    "state": "可达房间搜索结束，未找到杯子",
+    "guard": ""
+  },
+  {
+    "mode": "blind",
+    "i": 1,
+    "order": "授权把盒子送到客厅",
+    "success": false,
+    "raised": false,
+    "t": 207.94,
+    "dist": 29.930236396411544,
+    "frames": 128,
+    "contacts": 0,
+    "gap": 165.9114464502442,
+    "error": null,
+    "state": "可达房间搜索结束，未找到盒子",
+    "guard": ""
+  }
+]

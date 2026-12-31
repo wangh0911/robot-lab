@@ -1,0 +1,11 @@
+﻿用途,型号,国内入口,证据,复核项,渠道,资料
+底盘 ×2,DFRobot FIT0185,DFRobot 创客商城,商品页 ¥119/只,131:1，D 轴 6 mm。核法兰、总长、AB 倍频和热态。,https://www.dfrobot.com.cn/goods-706.html,https://wiki.dfrobot.com/fit0185/
+对照,DFRobot FIT0403,DFRobot 创客商城,商品页 ¥119/只,90:1，122 rpm。低速扭矩裕量较小。,https://mall.dfrobot.com.cn/goods-1064.html,https://wiki.dfrobot.com/fit0403
+双肩 ×2,FIT0185 + 60:1 单头蜗杆,DFRobot / 国内加工,电机标价，蜗轮待询,保留独立制动。复核低速死区、连接轴与反向间隙。,https://www.dfrobot.com.cn/goods-706.html,https://www.jlc-cnc.com/
+卷扬 ×2,JGA12-N20-12300 · 210:1,深圳新永泰,原厂目录，待询,12 V 编码版。复核轴长与卷筒效率。,https://www.xytmotors.com/zh_cn/bianmaqi/155.html,https://www.xytmotors.com/zh_cn/bianmaqi/155.html
+夹爪 ×2,JGA12-N20-12300 · 298:1,深圳新永泰,原厂目录，待询,60 rpm，按功率反推扭矩。目录扭矩单位待核。,https://www.xytmotors.com/zh_cn/bianmaqi/155.html,https://www.xytmotors.com/zh_cn/bianmaqi/155.html
+主控,ESP32-S3-DevKitC-1-N16R8 v1.1,乐鑫官方淘宝入口,指定 N16R8，交期待核,16 MB Flash / 8 MB PSRAM。USB 和 UART0 冲突待核。,https://www.espressif.com/zh-hans/dev-board/esp32-s3-devkitc-1-cn,https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32s3/esp32-s3-devkitc-1/user_guide_v1.1.html
+视觉,MaixCAM 初代 + GC4653,矽速官方淘宝,官方渠道，套餐待核,SG2002，1 TOPS INT8，256 MB。裸板、排线、TF 必须成套。,https://sipeed.taobao.com/,https://wiki.sipeed.com/hardware/zh/maixcam/maixcam.html
+深度,MaixSense-A010,矽速官方淘宝,系列有境内线索，待确认单品,核准 A010 接口、线束与单品库存，混合促销价不计入。,https://sipeed.taobao.com/,https://wiki.sipeed.com/hardware/zh/maixsense/
+驱动 ×4,DRI0041 双路,DFRobot 创客商城,沿用旧表，待复核,复核低压、制动及回灌行为。,https://www.dfrobot.com.cn/goods-1332.html,https://wiki.dfrobot.com.cn/_SKU__DRI0041__12_24V_7A_160W双路直流电机驱动模块
+备份模组,ESP32-S3-WROOM-1-N16R8,立创商城 C2913202,裸模组，未计价,须另制载板，不能直接替换开发板。,https://item.szlcsc.com/3198300.html,https://www.espressif.com/zh-hans/dev-board/esp32-s3-devkitc-1-cn
