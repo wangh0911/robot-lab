@@ -1,3 +1,4 @@
+#dispatchLink,
 #homeLink,
 #preciseLink,
 #tracksLink,
@@ -35,6 +36,7 @@
   #benchPanel {
     order: -5;
   }
+  #dispatchLink,
   #homeLink,
   #preciseLink,
   #tracksLink,

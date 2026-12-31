@@ -166,13 +166,14 @@ function pedestrian(scene) {
     legs[1].rotation.x = arms[0].rotation.x = -v
   }
 }
-export function scene13(initial, mode, forceCPU) {
+export function scene13(initial, mode, forceCPU, decorate) {
   const s = new T.Scene(),
     cam = new T.OrthographicCamera(-5, 5, 3, -3, 0.02, 50)
   s.background = new T.Color(0xd5e5e9)
   s.add(new T.HemisphereLight(0xffffff, 0xd5e6ec, 1.92))
   add(s, new T.DirectionalLight(0xfff8e9, 2.36), 3, 6, 4)
   apartment(s)
+  const sync = decorate?.(s)
   const bot = makeRobot(s),
     person = pedestrian(s),
     shade = group(s)
@@ -225,11 +226,15 @@ export function scene13(initial, mode, forceCPU) {
     const w = Math.round(width * factor),
       d = Math.round(height * factor)
     if (canvas.width !== w || canvas.height !== d) renderer.setSize(w, d, false)
+    sync?.(h)
+    const detail = view === 'grip' || (view === 'auto' && h.job?.detail)
     const top = view === 'top',
       near = view === 'near'
-    const span = near
-      ? Math.max(2.1, (3.25 * height) / width)
-      : Math.max(top ? 6.12 : 6.63, ((top ? 8.75 : 9.45) * height) / width)
+    const span = detail
+      ? Math.max(1.14, (1.46 * height) / width)
+      : near
+        ? Math.max(2.1, (3.25 * height) / width)
+        : Math.max(top ? 6.12 : 6.63, ((top ? 8.75 : 9.45) * height) / width)
     cam.left = -(cam.right = (span * width) / height / 2)
     cam.top = -(cam.bottom = -span / 2)
     const x = near ? p.x : 4,
@@ -240,11 +245,20 @@ export function scene13(initial, mode, forceCPU) {
       z + (top ? 0.01 : near ? 6 : 7.4),
     )
     cam.lookAt(x, near ? 0.27 : 0.18, z)
+    if (detail) {
+      const side = h.job.arm ? -1 : 1,
+        u = Math.cos(p.a),
+        v = Math.sin(p.a)
+      const x = p.x + 0.19 * u - 0.12 * side * v,
+        z = -p.y - 0.19 * v - 0.12 * side * u
+      cam.position.set(x + 2.8 * u - 4 * side * v, 5, z - 2.8 * v - 4 * side * u)
+      cam.lookAt(x, 0.26, z)
+    }
     cam.updateProjectionMatrix()
     poseRobot(bot, r)
     shade.position.set(p.x, 0, -p.y)
     person(h.actor)
-    goal.visible = !!h.destination && !r.slam.lost
+    goal.visible = !!h.destination && !r.slam.lost && (!h.job || !!r.run)
     goal.position.set(r.goal.x, 0.03, -r.goal.y)
     path.forEach((m, i) => {
       const a = i ? r.path[i] : r.p,

@@ -136,7 +136,10 @@ export class Tracker {
       if (this.waiting > 0.8 && q && Math.hypot(q.vx, q.vy) < 0.065 && this.detours < 2) {
         const m = r.slam,
           low = m.low.slice()
-        for (let i = 0; i < low.length; i++) if (dist(center(i), q) < 0.33) low[i] = 1
+        // Add a 30 cm temporary radius for loaded deliveries. GridPath adds the
+        // chassis envelope separately. Never mask the person's own cells.
+        const radius = r.jobs?.carrying ? 0.3 : 0.33
+        for (let i = 0; i < low.length; i++) if (dist(center(i), q) < radius) low[i] = 1
         const route = r.planRoute(new GridPath(m.grid, low, null, m.axis, m.surface))
         if (route.path.length) {
           r.applyRoute(route)
@@ -158,6 +161,12 @@ export class Tracker {
     } else if (this.hold && (this.clear += 0.02) >= 0.55) {
       this.hold = false
       this.waiting = 0
+      if (r.mission && r.mission === r.jobs) {
+        r.yielding = false
+        r.jobs.obstructed()
+        if (r.run) r.log('通道已清，继续本次授权配送')
+        return
+      }
       r.replan()
       if (!r.path.length) r.stop('行人通过后无可行路线，已撤销授权')
       else r.log('通道已清，继续本次授权路线')
@@ -395,7 +404,7 @@ export class House {
       this.tracker.update(r)
       if (this.tracker.blocked && this.busy) this.stop('行人持续占道，授权已撤销')
     }
-    const moving = !!r.run
+    const moving = !!(r.run || r.mission)
     r.step(0.02)
     if (a && moving) {
       this.min = Math.min(this.min, dist(a, r.truth))

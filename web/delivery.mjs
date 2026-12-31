@@ -194,10 +194,14 @@ export class Delivery {
     if (!zone) return r.log('请先在地图上放置' + num + '号点')
     if (this.zoneBusy(zone)) return r.log('收货点已有物品，请换一个点')
     if (!r.vision) return r.log('头部相机未就绪，无法开始配送')
+    return this.begin(m[1] || (m[2].includes('杯') ? '杯' : '盒'), zone, num + '号点')
+  }
+  begin(key, zone, destination) {
+    const r = this.r
     this.layout = true
     this.zone = zone
-    this.key = m[1] || (m[2].includes('杯') ? '杯' : '盒')
-    this.label = nameOf(this.key) + ' → ' + num + '号点'
+    this.key = key
+    this.label = nameOf(this.key) + ' → ' + destination
     this.busy = true
     this.paused = this.carrying = false
     this.rejectedDocks = []

@@ -61,7 +61,9 @@ function geometry(geo) {
 
 const vertex = () => ({ x: 0, y: 0, z: 0, u: 0, v: 0, light: 0, sx: 0, sy: 0, q: 0, uq: 0, vq: 0 })
 export function buffer(width, height) {
-  const image = new ImageData(width, height)
+  const image = typeof ImageData === 'undefined'
+    ? { data: new Uint8ClampedArray(width * height * 4) }
+    : new ImageData(width, height)
   return {
     width,
     height,
@@ -71,7 +73,7 @@ export function buffer(width, height) {
   }
 }
 
-class Rasterizer {
+export class Rasterizer {
   constructor() {
     this.view = new T.Matrix4()
     this.clip = new T.Matrix4()
