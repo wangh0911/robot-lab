@@ -1,0 +1,13 @@
+charset-normalizer==3.5.3
+ezdxf==1.4.5
+fonttools==4.69.1
+gmsh==5.0.0
+numpy==2.5.5
+pillow==13.0.0
+pyparsing==3.3.4
+pypdf==7.4.2
+reportlab==5.2.0
+scikit-fem==13.0.0
+scipy==1.18.1
+typing-extensions==4.16.0
+cadquery-ocp-novtk==8.0.1.2.0
