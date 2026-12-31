@@ -310,7 +310,7 @@ function gripTest(p, rows) {
   const cup = p.object === 'cup'
   const height = cup ? 0.116 : 0.048
   const stroke = 0.247 - Math.max(0.029, height / 2)
-  const T = Math.max(p.design?.assist ? 1.5*stroke/.02094 : .6, Math.sqrt((6 * stroke) / p.accel)),
+  const T = Math.max(p.design?.assist ? 1.5*stroke/(p.design.wristSpeed??.02094) : .6, Math.sqrt((6 * stroke) / p.accel)),
     e = electrical(p)
   let slip = 0,
     fall = 0,

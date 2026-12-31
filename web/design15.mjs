@@ -92,7 +92,7 @@ export function auditPose(r, actor) {
   for (const [i, a] of r.arms.entries()) {
     const dir = i ? -1 : 1
     check(dir * m.side, 0.1, 0.126, 0.31)
-    if(r.chassis?.id==='D20'){
+    if(['D20','D21'].includes(r.chassis?.id)){
       check(dir*m.side,.265,.04,.012)
       check(dir*m.side,.282,.188,.032)
     }else check(dir * m.side, m.rail, 0.164, 0.041)

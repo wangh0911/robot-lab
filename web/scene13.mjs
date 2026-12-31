@@ -174,7 +174,7 @@ export function scene13(initial, mode, forceCPU, decorate, geometry = null) {
   add(s, new T.DirectionalLight(0xfff8e9, 2.36), 3, 6, 4)
   apartment(s)
   const sync = decorate?.(s)
-  const bot = geometry?.make20 ? geometry.make20(s) : makeRobot(s, geometry),
+  const bot = geometry?.make21 ? geometry.make21(s) : geometry?.make20 ? geometry.make20(s) : makeRobot(s, geometry),
     person = pedestrian(s),
     shade = group(s)
   shadow(shade, 0.89, 0.78)

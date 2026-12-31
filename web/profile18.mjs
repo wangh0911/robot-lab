@@ -27,10 +27,10 @@ export function selectProfile(extra=null) {
   const profile = extra ?? profiles[id]
   const el = document.getElementById('mechanical')
   if(extra){
-    el.href='lab20.html'
+    const version=id==='D21'?21:20;el.href='lab'+version+'.html'
     const brand=document.querySelector('header .brand')
-    if(brand)brand.textContent='◈　小砾　/　SIM 20'
-    document.title=document.title.replace(/SIM 1[34]/,'SIM 20')
+    if(brand)brand.textContent='◈　小砾　/　SIM '+version
+    document.title=document.title.replace(/SIM 1[34]/,'SIM '+version)
   }
   el.textContent = profile.label + ' · ' + profile.mass.toFixed(2) + ' kg　/　结构校核 ↗'
   for (const a of document.querySelectorAll(
