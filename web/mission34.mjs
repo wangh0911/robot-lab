@@ -61,7 +61,7 @@ export class Mission extends House {
   tick() {
     if (!this.task || this.result || this.paused) return
     try {
-      check(this.time < 220 * (this.orders.length + 2), '任务超时')
+      check(this.time - (this.stationaryTime || 0) < 220 * (this.orders.length + 2), '任务超时')
       const x = this.p.x,
         y = this.p.y,
         a = this.p.a

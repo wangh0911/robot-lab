@@ -1,5 +1,13 @@
 # 小砾 · 履带机器人软件实验室
 
+**SIM 36 · 自主充电与能源管理**　[三维实验室](http://127.0.0.1:8797/lab36.html) · [CPU 软件三维](http://127.0.0.1:8797/lab36.html?cpu=1) · [使用与设计评审](docs/SIM36/设计评审.md) · [验证汇总](docs/SIM36/summary.json) · [版本索引](VERSIONS.md)
+
+使用 Python 3.10+ 双击 `Start36.cmd` 或运行 `python -X utf8 Start36.py`。默认离线。需要软件三维时双击 `Start36CPU.cmd`。在「低电返航与续送」勾选授权并执行，小砾会先送一趟，再回桩识别、对接、补电，最后续送第二趟。选择「断电与触点恢复」可观察异常处理。
+
+[128 趟连续作业曲线](docs/SIM36/energy.svg) 来自同一物理世界的模拟记录。充电时压缩静止时间。所有电气阈值和对接精度仅用于软件验证，未连接设备。
+
+![小砾 SIM 36 三维对接](docs/SIM36/dock.png)
+
 **SIM 35 · 真实家庭环境自主作业**　[设计与使用指南](docs/SIM35/设计评审.md) · [试验汇总](docs/SIM35/summary.json) · [版本索引](VERSIONS.md)
 
 使用 Python 3.10+ 双击 `Start35.cmd` 或在本目录运行 `python -X utf8 Start35.py`。默认打开 [三维家庭实验室](http://127.0.0.1:8796/lab35.html)，无 WebGL 2 时使用 `Start35CPU.cmd`。仅运行本机仿真，默认关闭联网视觉。

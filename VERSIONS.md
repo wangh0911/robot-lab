@@ -1,5 +1,17 @@
 # 小砾版本索引
 
+## SIM 36
+
+[sim/36](https://github.com/wangh0911/robot-lab/tree/sim/36) 从 `v35.0.0` 创建。使用 [v36.0.0](https://github.com/wangh0911/robot-lab/tree/v36.0.0) 核对自主充电软件稳定版。[设计、试验及复现](docs/SIM36/设计评审.md)
+
+```sh
+git fetch origin --tags
+git switch sim/36
+python -X utf8 Start36.py
+```
+
+SIM 35 与 SIM 36 的房间、记忆和回放各自保存。切换分支前请先退出实验室服务并保存本地改动。
+
 ## SIM 35
 
 [sim/35](https://github.com/wangh0911/robot-lab/tree/sim/35) 从完整开发分支直接开发，保留 34 和早期源码。稳定版标签为 `v35.0.0`。本分支不是从离线包重建的历史快照。[设计评审和复现](docs/SIM35/设计评审.md)

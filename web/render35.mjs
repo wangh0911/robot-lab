@@ -124,7 +124,7 @@ function visitor(scene, pet) {
   )
   return { g, legs }
 }
-export function viewer(canvas, backend, request) {
+export function viewer(canvas, backend, request, charging = null) {
   const s = new T.Scene(),
     cam = new T.PerspectiveCamera(40, 1, 0.014, 48)
   s.background = new T.Color(0xdae5e3)
@@ -148,6 +148,8 @@ export function viewer(canvas, backend, request) {
   s.add(area, dots)
   const shadow = mesh(s, 0, 0.01, 0, 0.59, 0.009, 0.59, 0x9c9f89, true)
   let last,
+    plug,
+    probes,
     tray,
     items,
     people,
@@ -156,7 +158,7 @@ export function viewer(canvas, backend, request) {
     elev = 1.02,
     zoom = 1,
     drag,
-    view = '全屋',
+    view = charging ? '自动' : '全屋',
     seen
   canvas.onpointerdown = (e) => {
     canvas.setPointerCapture(e.pointerId)
@@ -178,6 +180,10 @@ export function viewer(canvas, backend, request) {
   function build(cfg) {
     dispose(area)
     door = null
+    if (charging) {
+      plug = charging(area, cfg.energy)
+      probes = [-1, 1].map(() => mesh(area, 0, 0.127, 0, 0.19, 0.028, 0.032, 0xe9aa60))
+    }
     mesh(area, 4, -0.11, -2.7, 8.1, 0.2, 5.5, slate)
     for (let i = 0; i < 4; i++) {
       const x = (i % 2) * 4 + 2,
@@ -237,6 +243,21 @@ export function viewer(canvas, backend, request) {
       }),
     )
     const p = f.p
+    if (plug) {
+      plug.lamp.material.color.setHex(
+        f.energy.on ? 0x32ed9a : f.energy.stage === '锁停' ? 0xff5643 : 0x169880,
+      )
+      probes.forEach((m, i) => {
+        const side = (2 * i - 1) * 0.094
+        m.visible = !!f.energy.mark || f.energy.atPlug
+        m.position.set(
+          p.x + 0.331 * Math.cos(p.a) - side * Math.sin(p.a),
+          0.127,
+          -p.y - 0.331 * Math.sin(p.a) - side * Math.cos(p.a),
+        )
+        m.rotation.y = p.a
+      })
+    }
     if (seen !== f.leg) {
       seen = f.leg
       dispose(dots)
@@ -265,21 +286,29 @@ export function viewer(canvas, backend, request) {
       physics: { base: { translation: () => ({ y: 0.15 }) }, roll: f.roll },
       ui28: { state: f.load ? 'carry' : f.step === 6 ? 'happy' : f.step < 0 ? 'idle' : 'search' },
     })
-    const all = view === '全屋' || view === '俯视',
+    const close =
+      view === '对接' ||
+      (view === '自动' &&
+        (f.energy.atPlug || ['识别', '精对准', '验触', '重试', '离桩', '断开'].includes(f.energy.stage)))
+    const all = (view === '自动' && !close) || view === '全屋' || view === '俯视',
       near = view === '夹爪',
       side = f.arm ? -0.218 : 0.218
-    const target = all
-      ? new T.Vector3(4, 0.033, -2.7)
-      : near
-        ? new T.Vector3(
-            p.x + 0.35 * Math.cos(p.a) - side * Math.sin(p.a),
-            0.19,
-            -p.y - 0.35 * Math.sin(p.a) - side * Math.cos(p.a),
-          )
-        : new T.Vector3(p.x, 0.26, -p.y)
-    const d = (all ? 12.04 : near ? 1.07 : 2.37) * zoom
+    const target = close
+      ? new T.Vector3(1.14, 0.3, -1.57)
+      : all
+        ? new T.Vector3(4, 0.033, -2.7)
+        : near
+          ? new T.Vector3(
+              p.x + 0.35 * Math.cos(p.a) - side * Math.sin(p.a),
+              0.19,
+              -p.y - 0.35 * Math.sin(p.a) - side * Math.cos(p.a),
+            )
+          : new T.Vector3(p.x, 0.26, -p.y)
+    const az = close ? angle - 0.08 : angle,
+      el = close ? Math.max(0.09, elev - 0.68) : elev
+    const d = (close ? 1.78 : all ? 12.04 : near ? 1.07 : 2.37) * zoom
     cam.position
-      .set(Math.sin(angle) * Math.cos(elev), Math.sin(elev), Math.cos(angle) * Math.cos(elev))
+      .set(Math.sin(az) * Math.cos(el), Math.sin(el), Math.cos(az) * Math.cos(el))
       .multiplyScalar(d)
       .add(target)
     cam.lookAt(target)
@@ -291,8 +320,8 @@ export function viewer(canvas, backend, request) {
     view(v) {
       view = v
       zoom = 1
-      angle = v === '俯视' ? 0 : v === '全屋' ? 0.36 : 0.95
-      elev = v === '俯视' ? 1.57 : v === '全屋' ? 1.02 : 0.53
+      angle = v === '俯视' ? 0 : ['自动', '全屋', '对接'].includes(v) ? 0.36 : 0.95
+      elev = v === '俯视' ? 1.57 : ['自动', '全屋', '对接'].includes(v) ? 1.02 : 0.53
       request()
     },
   }

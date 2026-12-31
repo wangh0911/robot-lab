@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="data:," />
+    <title>小砾 · 自主充电实验室 | SIM 36</title>
+    <link rel="stylesheet" href="lab35.css" />
+    <link rel="stylesheet" href="lab36.css" />
+  </head>
+  <body data-lab="36">
+    <header>
+      <div class="brand">
+        <i><b></b><b></b></i> 小砾 <span>自主充电实验室</span>
+      </div>
+      <div class="version"><em></em> SIM 36　/　纯软件 <a href="lab35.html">上一版 ↗</a></div>
+    </header>
+    <main>
+      <div class="title">
+        <div>
+          <small>36　/　ENERGY MANAGEMENT</small>
+          <h1 id="headline">低电返航与续送</h1>
+        </div>
+        <div class="actions">
+          <button id="edit">编辑房间</button><button id="reset">重置</button
+          ><button id="stop" class="stop">■　急停 <kbd>Esc</kbd></button>
+        </div>
+      </div>
+      <section class="layout">
+        <div class="left">
+          <article class="energyStrip">
+            <div class="socBlock">
+              <div class="meter" id="gauge"><b id="pct">—</b></div>
+              <div><small>电池余量</small><b id="phase36">待命</b><span id="capacity36">—</span></div>
+            </div>
+            <div class="metric36">
+              <small id="forecastTitle">预计可作业</small><b id="minutes36">—</b><span id="range36">—</span>
+            </div>
+            <div class="metric36">
+              <small>电池端功率</small><b id="watts36">—</b><span id="volts36">—</span>
+            </div>
+            <div class="metric36">
+              <small>电池温度</small><b id="temp36">—</b><span id="reserve36">—</span>
+            </div>
+            <div class="miniGraph">
+              <small>电量趋势</small><canvas width="320" height="90" id="spark"></canvas>
+            </div>
+          </article>
+          <article class="stage">
+            <div class="row">
+              <div id="cams">
+                <button class="on">自动</button><button>全屋</button><button>对接</button><button>跟随</button
+                ><button>夹爪</button><button>俯视</button>
+              </div>
+              <span id="backend">准备中</span>
+            </div>
+            <div class="scene">
+              <canvas id="stage" aria-label="可旋转缩放的三维房间"></canvas>
+              <div id="flag">等待加载模型</div>
+              <div class="legend">● 交付区　<strong>● 临时区</strong></div>
+            </div>
+            <div class="transport">
+              <button id="pause" disabled>暂停</button><button id="play" disabled>回放</button
+              ><input type="range" id="seek" min="0" max="0" value="0" aria-label="回放时间轴" /><output
+                id="time"
+                >0.0 s</output
+              ><select id="rate" aria-label="播放倍率">
+                <option>0.5×</option>
+                <option>1×</option>
+                <option>4×</option>
+                <option selected>12×</option>
+                <option>40×</option>
+                <option>100×</option></select
+              ><button id="live" disabled>实时</button>
+            </div>
+            <div class="dockSteps" id="steps36">
+              <span>01 返航</span><span>02 识别</span><span>03 对准</span><span>04 验触</span
+              ><span>05 补能</span><span>06 续接</span>
+            </div>
+            <div class="metrics">
+              <div>累计里程<b id="travel">0 m</b></div>
+              <div>融合误差 · 均值<b id="error">—</b></div>
+              <div>仅编码器 · 均值<b id="raw">—</b></div>
+              <div>避让 / 重规划<b id="avoid">—</b></div>
+              <div>夹指力<b id="force">—</b></div>
+            </div>
+          </article>
+          <div class="pair">
+            <article>
+              <h3>定位与路线 <small>8 × 5.4 m</small></h3>
+              <canvas id="map" width="800" height="540"></canvas>
+              <p>
+                青色为融合位置与路线，橙色为编码器推算，黑色为真值。蓝色短条为固定充电桩，浅绿点为当前激光回波。
+              </p>
+            </article>
+            <article>
+              <h3>视觉复核 <small id="sensor">RGB-D</small></h3>
+              <canvas id="eye" width="640" height="400"></canvas>
+              <p id="seen">正在连接头部摄像头</p>
+              <p id="localize"></p>
+            </article>
+          </div>
+        </div>
+        <aside>
+          <article class="stationStatus">
+            <h3>充电桩 <small id="supply36">供电已断开</small></h3>
+            <div id="contact36"><span>左触点</span><span>右触点</span><span>视觉编码</span></div>
+            <p id="alignment36"></p>
+            <p id="budget36"></p>
+            <details id="settings36">
+              <summary>电池参数与故障注入</summary>
+              <div class="vars36">
+                <label>初始电量 %<input id="soc" type="number" min="0" max="100" step=".01" /></label>
+                <label>补电目标 %<input id="target" type="number" min="55" max="98" /></label>
+                <label>健康度 %<input id="health" type="number" min="60" max="100" /></label>
+                <label>环境温度 °C<input id="ambient" type="number" min="-10" max="50" /></label>
+                <label>横向偏移 mm<input id="offset" type="number" min="-55" max="55" /></label>
+                <label>初始偏航 °<input id="yaw" type="number" min="-6" max="6" step=".1" /></label>
+              </div>
+              <label>故障模式<select id="fault36"></select></label>
+              <button id="set36">应用参数并重置</button>
+              <p>
+                续航按近期负载估至 12%
+                保护线，行驶估计不含抓取。单独测试故障时选「识别与精准对接」。载物故障选「载物低电」。此处仅模拟，不提供实机充电参数。
+              </p>
+            </details>
+          </article>
+          <article>
+            <h2>任务控制 <span id="network">本地离线</span></h2>
+            <label>实验场景<select id="preset"></select></label>
+            <div class="cols">
+              <label>场景种子<input type="number" id="seed" min="1" max="999999" value="36" /></label
+              ><label>配送趟数<input type="number" id="n" min="1" max="200" value="8" /></label
+              ><button id="shuffle">生成</button>
+            </div>
+            <label>指令 <textarea rows="2" id="query" placeholder="把蓝色方盒送到书房"></textarea></label>
+            <div class="cols">
+              <select id="arm" aria-label="机械臂策略">
+                <option>自动</option>
+                <option>左臂</option>
+                <option>右臂</option>
+                <option>双臂</option></select
+              ><button id="apply">更新计划</button><button id="mic">语音</button>
+            </div>
+            <p id="heard">先更新计划再授权。作业中可说「小砾，回桩充电」。</p>
+            <div id="plan"></div>
+            <label class="check"><input id="consent" type="checkbox" />授权移物、返航充电及原计划续接</label>
+            <button id="run" class="primary" disabled>▶　授权执行本次计划</button>
+            <button id="home36" disabled>请求提前回桩</button>
+            <p id="tip" role="status">正在初始化仿真引擎…</p>
+          </article>
+          <article>
+            <h3>能量账本 <small id="count36"></small></h3>
+            <p id="ledger36"></p>
+            <div id="events36"></div>
+            <button id="moment36" disabled>定位首次对接回放</button>
+          </article>
+          <article>
+            <h3>任务记录 <small id="score"></small></h3>
+            <div id="events"></div>
+            <div class="cols">
+              <button id="report">导出记录</button><button id="replayFile">保存回放</button
+              ><button id="readReplay">载入回放</button>
+            </div>
+          </article>
+          <article>
+            <h3>位置记忆 <button id="clear">清空</button></h3>
+            <div id="mem"></div>
+            <label class="check"><input id="useMemory" type="checkbox" />下次运行时先复查上次位置</label>
+          </article>
+          <article>
+            <details>
+              <summary>互联网视觉模型</summary>
+              <p id="cloudStatus">仅向配置的服务发送仿真视角。可能产生费用。</p>
+              <label>临时密钥<input id="key" type="password" autocomplete="off" /></label
+              ><label>百炼业务空间（选填）<input id="workspace" autocomplete="off" /></label>
+              <div class="cols"><button id="set">连接</button><button id="unset">清除临时配置</button></div>
+              <label class="check"
+                ><input type="checkbox" id="online" />本次允许发送最多 12 帧和物品描述</label
+              >
+              <p>联网仅用于找物及夹后复核。遇到超时、低置信度或本地深度冲突，停止任务。</p>
+            </details>
+          </article>
+        </aside>
+      </section>
+      <footer>
+        SIM 36　·　默认离线　/　运动 5 ms / 停稳充电 ≤ 1 s　/　未连接实机　　
+        <a href="?cpu=1">切换至软件三维</a>
+      </footer>
+    </main>
+    <dialog id="editor">
+      <h2>编辑房间 <button id="close">取消</button></h2>
+      <div class="editGrid">
+        <div>
+          <canvas id="board" width="960" height="648"></canvas>
+          <p id="hint">
+            点选后拖动。坐标原点在左下角。开启放置后点击地图添加，绿色为空间目标，虚线为移动路线。
+          </p>
+          <div class="cols">
+            <select id="tool" aria-label="放置类型"></select
+            ><button id="place">点击放置</button><button id="duplicate">复制</button
+            ><button id="remove">删除</button>
+          </div>
+        </div>
+        <div>
+          <label>选中元素<select id="selection"></select></label>
+          <div id="fields"></div>
+          <div id="modelRow">
+            <button id="model">导入 STL / GLB 外观</button>
+            <p>仅作三维展示。接触与相机使用设定的包围体。建议小于 2 万面。</p>
+          </div>
+          <label
+            >地面材质<select id="terrain">
+              <option>混合</option>
+              <option>木地板</option>
+              <option>地毯</option>
+              <option>瓷砖</option>
+            </select></label
+          >
+          <div class="cols"><button id="save">导出场景</button><button id="load">导入</button></div>
+          <button class="primary" id="accept">应用并重建三维环境</button>
+          <p id="editError" role="alert"></p>
+        </div>
+      </div>
+    </dialog>
+    <input type="file" id="file" hidden />
+    <script type="module" src="desk35.mjs"></script>
+  </body>
+</html>

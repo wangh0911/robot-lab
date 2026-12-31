@@ -110,14 +110,17 @@ export function map(canvas, c, f = null, selected = null, beams = []) {
   g.fillStyle = '#506562'
   rooms.forEach((t, i) => g.fillText(t, ((i % 2) * 4 + 1.06) * k, (i < 2 ? 4.66 : 1) * k))
 }
-export function editor(get, apply) {
+export function editor(get, apply, overlay) {
   const board = $('board'),
     modal = $('editor')
   let c,
     sel,
     drag,
     placing = false
-  const render = () => map(board, c, null, sel)
+  const render = () => {
+    map(board, c, null, sel)
+    overlay?.(board, c)
+  }
   const tools = ['方盒', '圆罐', '软包', '墙', '柜子', '桌子', '边几', '行人', '宠物', '观察点']
   for (const t of tools) $('tool').add(new Option(t, t))
   function choose(index = 0) {

@@ -99,7 +99,7 @@ export function mapView() {
     }
   }
 }
-export function localVoice(current, issue, hint) {
+export function localVoice(current, issue, hint, allowWhileBusy) {
   let ticket = 0,
     recording
   function cancel() {
@@ -159,7 +159,8 @@ export function localVoice(current, issue, hint) {
           const q = clean(msg.text)
           if (!/^(小[砾丽力])?(急停|紧急停止|停止|停|停车)$/.test(q)) {
             if (!/^小[砾丽力]/.test(q)) throw Error('缺少唤醒词 · ' + q)
-            if (epoch !== current().epoch || wasBusy || document.hidden)
+            const live = current()
+            if (epoch !== live.epoch || (wasBusy && !(live.busy && allowWhileBusy?.(q))) || document.hidden)
               throw Error('仅接受停车口令或请重新授权')
           }
           issue(q)

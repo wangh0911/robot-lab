@@ -1,0 +1,115 @@
+{
+  "version": "SIM 36",
+  "simulationOnly": true,
+  "deliveries": {
+    "tasks": 9,
+    "finished": 9
+  },
+  "dock": {
+    "tests": 60,
+    "success": 60,
+    "first": 51,
+    "maxMm": 0.1191045,
+    "maxDeg": 0.3309196,
+    "maxGap": 1.9942468
+  },
+  "faults": {
+    "runs": 22,
+    "recovered": 5,
+    "isolated": 17
+  },
+  "long": {
+    "orders": 128,
+    "jobs": 128,
+    "seconds": 12265.6604917,
+    "distance": 971.2949533,
+    "physicsSteps": 1462094,
+    "cycles": 2,
+    "resumed": 2,
+    "collisions": 0,
+    "wrong": 0,
+    "peakLoad": 31.7165811,
+    "lowV": 10.3731611,
+    "maxTemp": 26.98852,
+    "closing": {
+      "soc": 29.5511894,
+      "wh": 13.050517,
+      "w": 11.6054702,
+      "a": 1.0789152,
+      "v": 10.7566103,
+      "temp": 25.6907104,
+      "on": false,
+      "mins": 22.5981779,
+      "range": 213.672974,
+      "eta": 33.6534104,
+      "used": 41.7324966,
+      "input": 53.2603302,
+      "mode": "放电"
+    },
+    "afterJob": [
+      1,
+      71
+    ]
+  },
+  "totals": {
+    "scenarios": 92,
+    "unsafeChargeSteps": 0,
+    "chargingSteps": 250642
+  },
+  "forecast": [
+    {
+      "health": 100,
+      "watts": 14,
+      "startPct": 82.9213,
+      "predictedMin": 177.0431,
+      "actualMin": 175.5833,
+      "errorPct": 0.8314,
+      "endPct": 12
+    },
+    {
+      "health": 100,
+      "watts": 22,
+      "startPct": 81.7126,
+      "predictedMin": 110.7791,
+      "actualMin": 109.1,
+      "errorPct": 1.539,
+      "endPct": 11.9906
+    },
+    {
+      "health": 100,
+      "watts": 28,
+      "startPct": 80.7959,
+      "predictedMin": 85.8709,
+      "actualMin": 84.15,
+      "errorPct": 2.045,
+      "endPct": 11.9964
+    },
+    {
+      "health": 80,
+      "watts": 14,
+      "startPct": 82.3918,
+      "predictedMin": 140.5093,
+      "actualMin": 138.85,
+      "errorPct": 1.195,
+      "endPct": 11.9977
+    },
+    {
+      "health": 80,
+      "watts": 22,
+      "startPct": 80.8659,
+      "predictedMin": 87.4802,
+      "actualMin": 85.65,
+      "errorPct": 2.1368,
+      "endPct": 11.9923
+    },
+    {
+      "health": 80,
+      "watts": 28,
+      "startPct": 79.7037,
+      "predictedMin": 67.5403,
+      "actualMin": 65.6833,
+      "errorPct": 2.8271,
+      "endPct": 11.9998
+    }
+  ]
+}

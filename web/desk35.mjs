@@ -1,11 +1,17 @@
-import { Family, orders } from './family35.mjs'
-import { scenario, presets, rooms, room, validate } from './home35.mjs'
+import { Family as Base, orders } from './family35.mjs'
+import { scenario as baseScenario, presets as basePresets, rooms, room, validate } from './home35.mjs'
 import { viewer } from './render35.mjs'
 import { editor, $, map, say, exportFile, readFile } from './editor35.mjs'
 import { localVoice } from './home-controls.mjs'
 import { api, jpeg } from './open32.mjs'
-const memoryKey = 'xiaoli35.memorized',
-  sceneKey = 'xiaoli35.room'
+const charging = document.body.dataset.lab === '36' ? await import('./desk36.mjs') : null
+const Family = charging?.Mission36 ?? Base,
+  scenario = charging?.lab ?? baseScenario,
+  presets = charging?.modes ?? basePresets
+const version = charging ? 36 : 35,
+  ns = 'xiaoli' + version,
+  memoryKey = ns + '.memorized',
+  sceneKey = ns + '.room'
 let h,
   cfg,
   rev = 0,
@@ -21,7 +27,7 @@ let h,
   ready = false,
   done = false
 const request = () => (changed = true)
-const view = viewer($('stage'), $('backend'), request)
+const view = viewer($('stage'), $('backend'), request, charging?.buildStation)
 const tip = (t) => say('tip', t)
 for (const [id, name] of Object.entries(presets)) $('preset').add(new Option(name, id))
 function storage(key) {
@@ -69,6 +75,7 @@ function lock() {
   $('seek').disabled = h.tape.length < 2
   $('replayFile').disabled = h.tape.length < 2
   $('n').disabled = busy || cfg.id !== 'soak'
+  charging?.lock(h, external, replay)
   say('play', playing ? '暂停回放' : replay ? '播放' : '回放')
 }
 function planText() {
@@ -91,12 +98,13 @@ function planText() {
           )
           .join('　 /　'),
   )
-  say('headline', presets[cfg.id] || '自定义家庭')
+  say('headline', presets[cfg.mode36 ?? cfg.id] || '自定义家庭')
   $('query').value =
     entries.length <= 6 ? entries.map((o) => '把' + o.query + '送到' + rooms[o.to]).join('，') : ''
   $('arm').value = entries[0].arm
   $('seed').value = cfg.seed
-  $('preset').value = cfg.id
+  $('preset').value = cfg.mode36 ?? cfg.id
+  charging?.fields(cfg)
 }
 function init(c) {
   const fresh = new Family(c)
@@ -122,8 +130,9 @@ function init(c) {
   lock()
   request()
 }
+charging?.controls(() => h, init, seek)
 function preset() {
-  const s = Math.max(1, Math.min(999999, Math.trunc(+$('seed').value) || 35))
+  const s = Math.max(1, Math.min(999999, Math.trunc(+$('seed').value) || version))
   const n = Math.max(1, Math.min(200, Math.trunc(+$('n').value) || 8))
   $('n').value = n
   init(scenario($('preset').value, s, n))
@@ -133,7 +142,10 @@ $('shuffle').onclick = () => {
     $('seed').value = 1 + Math.floor(Math.random() * 999998)
   preset()
 }
-$('preset').onchange = preset
+$('preset').onchange = () => {
+  if (charging && $('preset').value === 'marathon') $('n').value = 128
+  preset()
+}
 $('seed').onchange = preset
 $('n').onchange = preset
 $('reset').onclick = () => {
@@ -196,9 +208,11 @@ const voice = localVoice(
   (q) => {
     if (/停止|急停|停车/.test(q)) return stop()
     if (/^小[砾丽力]授权(执行任务|执行|配送)$/.test(q)) return run()
+    if (charging?.returnCommand(q)) return $('home36').click()
     if (!h.active) changePlan(q)
   },
   '小砾，授权执行任务',
+  charging?.returnCommand,
 )
 $('mic').onclick = voice.mic
 $('pause').onclick = () => {
@@ -240,8 +254,9 @@ $('clear').onclick = () => {
 }
 function info() {
   return {
-    schema: 'xiaoli35/1',
+    schema: ns + '/1',
     config: cfg,
+    ...charging?.report(h),
     events: h.events,
     ledger: h.ledger,
     state: h.state,
@@ -249,14 +264,14 @@ function info() {
     memory: h.memory,
   }
 }
-$('report').onclick = () => exportFile('report35.json', info())
-$('replayFile').onclick = () => exportFile('replay35.json', { ...info(), tape: h.tape })
+$('report').onclick = () => exportFile('report' + version + '.json', info())
+$('replayFile').onclick = () => exportFile('replay' + version + '.json', { ...info(), tape: h.tape })
 $('readReplay').onclick = () =>
   readFile('.json', async (file) => {
     const data = JSON.parse(await file.text()),
       c = validate(data.config)
     if (
-      data.schema !== 'xiaoli35/1' ||
+      data.schema !== ns + '/1' ||
       !Array.isArray(data.tape) ||
       !data.tape.length ||
       data.tape.length > 180000 ||
@@ -293,7 +308,9 @@ $('readReplay').onclick = () =>
       )
         throw Error('回放帧不符合场景')
     }
+    charging?.checkTape(data)
     init(c)
+    charging?.restore(h, data)
     h.tape = data.tape
     h.events = data.events
     h.ledger = data.ledger
@@ -308,6 +325,7 @@ editor(
     save(sceneKey, c)
     tip('场景已在本机保存，下载 JSON 可长期留存。')
   },
+  charging?.drawStation,
 )
 async function status(key) {
   try {
@@ -341,9 +359,11 @@ $('unset').onclick = () => {
 }
 function show() {
   const replay = history != null,
-    f = h.tape[replay ? history : h.tape.length - 1]
+    stored = h.tape[replay ? history : h.tape.length - 1],
+    f = charging && !replay ? { ...stored, time: h.time, energy: h.telemetry() } : stored
   view.draw(cfg, f)
   map($('map'), cfg, f, null, replay ? [] : h.drive35.beams)
+  charging?.display(h, f, replay)
   $('seek').max = h.tape.length - 1
   $('seek').value = replay ? history : h.tape.length - 1
   say(
@@ -388,16 +408,19 @@ function show() {
       ctx.putImageData(new ImageData(a.rgba, a.w, a.h), 0, 0)
       ctx.lineWidth = 3
       ctx.strokeStyle = '#42fbd4'
-      for (const g of h.hits) ctx.strokeRect(...g.rect)
-      say('sensor', a.aux ? '辅助视角' : '头部 RGB-D')
-      say(
-        'seen',
-        '最近观测 · ' +
-          (h.hits.map((g) => g.name).join('、') || '无可靠候选') +
-          '　自遮挡 ' +
-          ((100 * a.masked) / 256000).toFixed(1) +
-          '%',
-      )
+      if (charging && h.onTrip && h.mark) charging.camera(h.mark, ctx)
+      else {
+        for (const g of h.hits) ctx.strokeRect(...g.rect)
+        say('sensor', a.aux ? '辅助视角' : '头部 RGB-D')
+        say(
+          'seen',
+          '最近观测 · ' +
+            (h.hits.map((g) => g.name).join('、') || '无可靠候选') +
+            '　自遮挡 ' +
+            ((100 * a.masked) / 256000).toFixed(1) +
+            '%',
+        )
+      }
     }
   }
   lock()
@@ -413,12 +436,15 @@ function frame(now) {
     request()
   } else if (h.active && !h.paused) {
     const start = performance.now()
-    for (let i = 0; i < Math.ceil((delta * rate) / 5) && h.active; i++) {
+    const limit = h.parkStep ? Math.min(65, Math.ceil(delta * rate * 0.07)) : Math.ceil((delta * rate) / 5)
+    for (let i = 0; i < limit && h.active; i++) {
       if (h.pending && !h.resumeCloud) break
+      const parked = !!h.parkStep
       h.tick()
+      if (parked !== !!h.parkStep) break
       if (i % 16 === 0 && performance.now() - start > 34) break
     }
-    if (!h.pending && !h.picking && h.cruising && h.time - lastView > 1.5) {
+    if (!h.onTrip && !h.pending && !h.picking && h.cruising && h.time - lastView > 1.5) {
       h.snap()
       lastView = h.time
     }
