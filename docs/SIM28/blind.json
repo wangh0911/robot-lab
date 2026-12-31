@@ -1,0 +1,40 @@
+[
+  {
+    "hot": 25.000854875205047,
+    "fanWh": 0.0000015974399999999998,
+    "mass": 11.820699637856608,
+    "mode": "blind",
+    "i": 0,
+    "cupChecks": [],
+    "order": "授权把杯子送到书房",
+    "success": false,
+    "raised": false,
+    "t": 0,
+    "dist": 0,
+    "frames": 1,
+    "contacts": 0,
+    "gap": null,
+    "error": null,
+    "state": "启动检查未取得有效深度",
+    "guard": ""
+  },
+  {
+    "hot": 25.000854875205047,
+    "fanWh": 0.0000015974399999999998,
+    "mass": 11.820699637856608,
+    "mode": "blind",
+    "i": 1,
+    "cupChecks": [],
+    "order": "授权把盒子送到客厅",
+    "success": false,
+    "raised": false,
+    "t": 0,
+    "dist": 0,
+    "frames": 1,
+    "contacts": 0,
+    "gap": null,
+    "error": null,
+    "state": "启动检查未取得有效深度",
+    "guard": ""
+  }
+]
