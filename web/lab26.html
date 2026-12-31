@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>小砾 · SIM 26 拼接侧盖试装台</title><link rel="stylesheet" href="lab25.css"><style>
+.range{display:flex;align-items:center;flex-direction:row;gap:15px;padding:0 22px 16px}.range input{flex:1;min-width:0;accent-color:#007d72}.range output{width:4em}
+#layers{gap:6px;padding:12px 6px}#layers button{padding:6px 10px}
+#download{background:#096c61;color:white;margin-top:14px}
+#stats strong{font-size:clamp(16px,1.55vw,21px)}
+@media(max-width:480px){.caption h2{font-size:15px}.caption button{flex-shrink:0}#opts,#stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style></head>
+<body>
+<header><div><strong><b>◆</b>　小砾　/　SIM 26</strong><a href="lab25.html">SIM 25 选型</a><a href="home24.html?variant=P3">原版建图</a><a class="launch" href="dispatch26.html">进入视觉配送 ↗</a></div></header>
+<main>
+<small>XL650　 /　 P5　　打印件设计　 ·　 仅软件验证</small>
+<h1>拼接侧盖试装台</h1><p>保留金属承力结构。将两块长侧盖拆成四片，在 220 mm 打印平台上分别排布。</p>
+<nav id="tabs"></nav>
+<div class="grid">
+<section id="view"><div class="caption"><strong id="title">整机视图</strong><span>拖动旋转</span></div>
+<canvas id="model" width="900" height="720" aria-label="小砾三维样机"></canvas>
+<div id="layers"><button>整机</button><button>分解</button><button>C03 外侧</button><button>C03 内侧</button><button>C08 内侧</button><button>底盘</button></div>
+<label class="range">拼接分离量<input type="range" id="split" value="62" min="0" max="100"><output id="amount"></output></label></section>
+<section class="info"><small id="tag"></small><h2 id="topic"></h2><div id="opts"></div><div id="stats"></div><p id="note"></p><p id="warn"></p><button id="download" hidden>下载 STL</button></section>
+</div>
+<section class="results"><div class="caption"><h2 id="subtitle"></h2><button id="save">导出当前表格 ↓</button></div><div class="scroll"><table id="records"></table></div></section>
+<footer>仅本机仿真　 /　 无执行器接口　 /　 未下单、未放行制造　 ·　 价格和装配条件仍需复核</footer>
+</main><script type="module" src="lab26.mjs"></script></body></html>

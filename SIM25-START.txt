@@ -1,0 +1,4 @@
+﻿小砾 SIM 25 · 工程试配 / 未放行制造
+请先完整解压。需要 Python 3.10+，Windows 双击 Start25.cmd。无 WebGL 时选 Start25CPU.cmd。
+其他平台运行 python -X utf8 Start25.py。仅本机服务。文本授权无需联网。
+选型说明与风险见 docs/SIM25/评审.md，价格和采购入口见 bom.csv、channels.csv。P3 对照从 StartDesk.cmd 启动。
