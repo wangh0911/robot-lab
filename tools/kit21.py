@@ -67,6 +67,8 @@ for folder,patterns in [
 assert len(files)==len(set(files))
 assert sum(n.endswith(".dxf") and n.startswith('docs/SIM21/parts/')for n in files)==51
 assert sum(n.endswith('.bin') and n.startswith('firmware/sim21/dist/')for n in files)==6
+files += ["web/"+n for n in ("lab22.html","lab22.mjs","model22.mjs","profile22.mjs")]
+files += ["web/sim22/"+n+".mjs" for n in ("balance","air","data","cad","frame")]
 dest = root/"output/SIM21-XL650.zip"
 dest.parent.mkdir(exist_ok=True)
 with ZipFile(dest, "w", ZIP_DEFLATED) as z:

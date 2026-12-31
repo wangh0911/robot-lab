@@ -27,7 +27,7 @@ export function selectProfile(extra=null) {
   const profile = extra ?? profiles[id]
   const el = document.getElementById('mechanical')
   if(extra){
-    const version=id==='D21'?21:20;el.href='lab'+version+'.html'
+    const version=id==='D22'?22:id==='D21'?21:20;el.href='lab'+version+'.html'
     const brand=document.querySelector('header .brand')
     if(brand)brand.textContent='◈　小砾　/　SIM '+version
     document.title=document.title.replace(/SIM 1[34]/,'SIM '+version)

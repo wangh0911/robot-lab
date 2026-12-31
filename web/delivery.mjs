@@ -443,7 +443,9 @@ export class Delivery {
       Math.abs(hit.dx - profile.w) > 0.012 ||
       Math.abs(hit.dy - profile.d) > 0.012
     )
-      return this.finish('物品尺寸与识别结果不一致，已停止抓取')
+      return r.chassis?.retryView
+          ? this.retryDock('物品尺寸与识别结果不一致，已停止抓取')
+          : this.finish('物品尺寸与识别结果不一致，已停止抓取')
     const width = Math.abs(Math.cos(pick.pose.a)) > 0.5 ? profile.d : profile.w
     this.grip = (width / 2 - M.halfClosed + M.finger - 0.001) / M.opening
     this.stroke = REST - Math.max(0.029, profile.h / 2)
