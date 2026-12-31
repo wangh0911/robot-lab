@@ -1,0 +1,72 @@
+{
+  "kind": "route",
+  "name": "通道封闭",
+  "status": "地图无可行路线，停止任务",
+  "ok": false,
+  "stats": {
+    "distance": 0.4346999,
+    "verify": 0,
+    "aux": 0,
+    "maxMask": 0,
+    "slip": 0,
+    "seconds": 2.495,
+    "chargeWh": 0.0271064,
+    "tries": 0,
+    "loss": 0,
+    "physicalSteps": 499
+  },
+  "steps": 1,
+  "jobs": 0,
+  "moved": 0,
+  "drops": 0,
+  "recovered": 0,
+  "bumps": 0,
+  "identity": true,
+  "end": {
+    "x": 1.82,
+    "y": 1.762,
+    "a": 0
+  },
+  "checkpoints": [],
+  "ledger": [],
+  "tests": [],
+  "events": [
+    {
+      "time": 0,
+      "step": -1,
+      "text": "等待本次任务授权"
+    },
+    {
+      "time": 0,
+      "step": 0,
+      "text": "前往客厅取物区 · 第 1 件"
+    },
+    {
+      "time": 2.18,
+      "step": 1,
+      "text": "检查前排通道和堆叠关系"
+    },
+    {
+      "time": 2.495,
+      "step": 6,
+      "text": "地图无可行路线，停止任务"
+    }
+  ],
+  "routes": [
+    {
+      "at": 0,
+      "load": false,
+      "path": [
+        [
+          1.43,
+          1.57
+        ],
+        [
+          1.82,
+          1.762
+        ]
+      ]
+    }
+  ],
+  "signals": []
+}

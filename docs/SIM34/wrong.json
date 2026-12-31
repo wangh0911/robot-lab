@@ -1,0 +1,200 @@
+{
+  "kind": "wrong",
+  "name": "夹后错件 · 拒绝配送",
+  "status": "夹后身份无法确认，锁定并禁止配送",
+  "ok": false,
+  "stats": {
+    "distance": 1.1844958,
+    "verify": 0,
+    "aux": 1,
+    "maxMask": 0.8269727,
+    "slip": 0.0003898,
+    "seconds": 16.705,
+    "chargeWh": 0.1481468,
+    "tries": 0,
+    "loss": 0,
+    "physicalSteps": 3341
+  },
+  "steps": 1,
+  "jobs": 0,
+  "moved": 0,
+  "drops": 0,
+  "recovered": 0,
+  "bumps": 0,
+  "identity": true,
+  "end": {
+    "x": 1.9697959,
+    "y": 1.762,
+    "a": 0
+  },
+  "checkpoints": [],
+  "ledger": [],
+  "tests": [
+    {
+      "label": "下探前",
+      "color": "蓝",
+      "at": 6.005,
+      "pass": true,
+      "frames": [
+        {
+          "aux": false,
+          "ok": false,
+          "mask": 0.8269727,
+          "pixels": 0
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.1765039,
+          "pixels": 13994,
+          "color": "蓝"
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.1765039,
+          "pixels": 13994,
+          "color": "蓝"
+        }
+      ]
+    },
+    {
+      "label": "夹后复核",
+      "color": "蓝",
+      "at": 16.225,
+      "pass": false,
+      "frames": [
+        {
+          "aux": false,
+          "ok": false,
+          "mask": 0.8227891,
+          "pixels": 0
+        },
+        {
+          "aux": true,
+          "ok": false,
+          "mask": 0.173457,
+          "pixels": 0
+        }
+      ]
+    },
+    {
+      "label": "夹后重拍",
+      "color": "蓝",
+      "at": 16.705,
+      "pass": false,
+      "frames": [
+        {
+          "aux": false,
+          "ok": false,
+          "mask": 0.8227891,
+          "pixels": 0
+        },
+        {
+          "aux": true,
+          "ok": false,
+          "mask": 0.173457,
+          "pixels": 0
+        }
+      ]
+    }
+  ],
+  "events": [
+    {
+      "time": 0,
+      "step": -1,
+      "text": "等待本次任务授权"
+    },
+    {
+      "time": 0,
+      "step": 0,
+      "text": "前往客厅取物区 · 第 1 件"
+    },
+    {
+      "time": 2.18,
+      "step": 1,
+      "text": "检查前排通道和堆叠关系"
+    },
+    {
+      "time": 2.495,
+      "step": 1,
+      "text": "接近客厅取物区 · 蓝色物品"
+    },
+    {
+      "time": 2.495,
+      "step": 2,
+      "text": "复测蓝色目标 · 计算腕部高度"
+    },
+    {
+      "time": 6.005,
+      "step": 3,
+      "text": "低速下探 · 双指触测"
+    },
+    {
+      "time": 10.27,
+      "step": 3,
+      "text": "常规 · 防滑 · 腕部预加载"
+    },
+    {
+      "time": 11.07,
+      "step": 4,
+      "text": "常规 · 防滑 · 建立夹力"
+    },
+    {
+      "time": 11.82,
+      "step": 5,
+      "text": "试抬通过 · 提起并后撤"
+    },
+    {
+      "time": 16.095,
+      "step": 5,
+      "text": "取物完成 · 后撤 300 mm，持稳 1 秒"
+    },
+    {
+      "time": 16.095,
+      "step": 4,
+      "text": "夹后复核 · 对照颜色、深度与夹爪位置"
+    },
+    {
+      "time": 16.225,
+      "step": 4,
+      "text": "证据不足 · 停车复核"
+    },
+    {
+      "time": 16.705,
+      "step": 6,
+      "text": "夹后身份无法确认，锁定并禁止配送"
+    }
+  ],
+  "routes": [
+    {
+      "at": 0,
+      "load": false,
+      "path": [
+        [
+          1.43,
+          1.57
+        ],
+        [
+          1.82,
+          1.762
+        ]
+      ]
+    },
+    {
+      "at": 2.495,
+      "load": false,
+      "path": [
+        [
+          1.82,
+          1.762
+        ],
+        [
+          1.82,
+          1.762
+        ]
+      ]
+    }
+  ],
+  "signals": []
+}

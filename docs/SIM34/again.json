@@ -1,0 +1,335 @@
+{
+  "kind": "again",
+  "name": "再次掉落 · 停机",
+  "status": "再次失持，禁止自动重试",
+  "ok": false,
+  "stats": {
+    "distance": 2.3844322,
+    "verify": 2,
+    "aux": 4,
+    "maxMask": 0.8269727,
+    "slip": 0.0003898,
+    "seconds": 38.08,
+    "chargeWh": 0.326001,
+    "tries": 0,
+    "loss": 2,
+    "physicalSteps": 7616
+  },
+  "steps": 1,
+  "jobs": 0,
+  "moved": 0,
+  "drops": 2,
+  "recovered": 1,
+  "bumps": 0,
+  "identity": true,
+  "end": {
+    "x": 1.6697323,
+    "y": 1.762,
+    "a": 0
+  },
+  "checkpoints": [],
+  "ledger": [],
+  "tests": [
+    {
+      "label": "下探前",
+      "color": "蓝",
+      "at": 6.005,
+      "pass": true,
+      "frames": [
+        {
+          "aux": false,
+          "ok": false,
+          "mask": 0.8269727,
+          "pixels": 0
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.1765039,
+          "pixels": 13994,
+          "color": "蓝"
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.1765039,
+          "pixels": 13994,
+          "color": "蓝"
+        }
+      ]
+    },
+    {
+      "label": "夹后复核",
+      "color": "蓝",
+      "at": 16.29,
+      "pass": true,
+      "frames": [
+        {
+          "aux": false,
+          "ok": false,
+          "mask": 0.8227891,
+          "pixels": 0
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.173457,
+          "pixels": 12244,
+          "color": "蓝"
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.173457,
+          "pixels": 12244,
+          "color": "蓝"
+        }
+      ]
+    },
+    {
+      "label": "下探前",
+      "color": "蓝",
+      "at": 26.395,
+      "pass": true,
+      "frames": [
+        {
+          "aux": false,
+          "ok": false,
+          "mask": 0.826957,
+          "pixels": 0
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.1764961,
+          "pixels": 14004,
+          "color": "蓝"
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.1764961,
+          "pixels": 14004,
+          "color": "蓝"
+        }
+      ]
+    },
+    {
+      "label": "夹后复核",
+      "color": "蓝",
+      "at": 36.68,
+      "pass": true,
+      "frames": [
+        {
+          "aux": false,
+          "ok": false,
+          "mask": 0.8227891,
+          "pixels": 0
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.173457,
+          "pixels": 12244,
+          "color": "蓝"
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.173457,
+          "pixels": 12244,
+          "color": "蓝"
+        }
+      ]
+    }
+  ],
+  "events": [
+    {
+      "time": 0,
+      "step": -1,
+      "text": "等待本次任务授权"
+    },
+    {
+      "time": 0,
+      "step": 0,
+      "text": "前往客厅取物区 · 第 1 件"
+    },
+    {
+      "time": 2.18,
+      "step": 1,
+      "text": "检查前排通道和堆叠关系"
+    },
+    {
+      "time": 2.495,
+      "step": 1,
+      "text": "接近客厅取物区 · 蓝色物品"
+    },
+    {
+      "time": 2.495,
+      "step": 2,
+      "text": "复测蓝色目标 · 计算腕部高度"
+    },
+    {
+      "time": 6.005,
+      "step": 3,
+      "text": "低速下探 · 双指触测"
+    },
+    {
+      "time": 10.27,
+      "step": 3,
+      "text": "常规 · 防滑 · 腕部预加载"
+    },
+    {
+      "time": 11.07,
+      "step": 4,
+      "text": "常规 · 防滑 · 建立夹力"
+    },
+    {
+      "time": 11.82,
+      "step": 5,
+      "text": "试抬通过 · 提起并后撤"
+    },
+    {
+      "time": 16.095,
+      "step": 5,
+      "text": "取物完成 · 后撤 300 mm，持稳 1 秒"
+    },
+    {
+      "time": 16.095,
+      "step": 4,
+      "text": "夹后复核 · 对照颜色、深度与夹爪位置"
+    },
+    {
+      "time": 16.29,
+      "step": 4,
+      "text": "夹后复核通过 · 辅助相机"
+    },
+    {
+      "time": 16.69,
+      "step": 4,
+      "text": "失持注入 · 指距意外张开"
+    },
+    {
+      "time": 16.81,
+      "step": 4,
+      "text": "检测失持 · 制动并等待物品静止"
+    },
+    {
+      "time": 22.57,
+      "step": 2,
+      "text": "从最后接触点重新搜索 · 限一次"
+    },
+    {
+      "time": 22.885,
+      "step": 2,
+      "text": "复测蓝色目标 · 计算腕部高度"
+    },
+    {
+      "time": 26.395,
+      "step": 3,
+      "text": "低速下探 · 双指触测"
+    },
+    {
+      "time": 30.66,
+      "step": 3,
+      "text": "常规 · 防滑 · 腕部预加载"
+    },
+    {
+      "time": 31.46,
+      "step": 4,
+      "text": "常规 · 防滑 · 建立夹力"
+    },
+    {
+      "time": 32.21,
+      "step": 5,
+      "text": "试抬通过 · 提起并后撤"
+    },
+    {
+      "time": 36.485,
+      "step": 5,
+      "text": "取物完成 · 后撤 300 mm，持稳 1 秒"
+    },
+    {
+      "time": 36.485,
+      "step": 4,
+      "text": "夹后复核 · 对照颜色、深度与夹爪位置"
+    },
+    {
+      "time": 36.68,
+      "step": 4,
+      "text": "夹后复核通过 · 辅助相机"
+    },
+    {
+      "time": 37.08,
+      "step": 4,
+      "text": "失持注入 · 指距意外张开"
+    },
+    {
+      "time": 37.2,
+      "step": 4,
+      "text": "检测失持 · 制动并等待物品静止"
+    },
+    {
+      "time": 38.08,
+      "step": 6,
+      "text": "再次失持，禁止自动重试"
+    }
+  ],
+  "routes": [
+    {
+      "at": 0,
+      "load": false,
+      "path": [
+        [
+          1.43,
+          1.57
+        ],
+        [
+          1.82,
+          1.762
+        ]
+      ]
+    },
+    {
+      "at": 2.495,
+      "load": false,
+      "path": [
+        [
+          1.82,
+          1.762
+        ],
+        [
+          1.82,
+          1.762
+        ]
+      ]
+    }
+  ],
+  "signals": [
+    {
+      "name": "失持制动",
+      "at": 16.81,
+      "uid": 1,
+      "last": {
+        "x": 2.3197959,
+        "y": 1.98,
+        "top": 0.1178073
+      }
+    },
+    {
+      "name": "拾回确认",
+      "at": 37.08,
+      "uid": 1
+    },
+    {
+      "name": "失持制动",
+      "at": 37.2,
+      "uid": 1,
+      "last": {
+        "x": 2.0197323,
+        "y": 1.98,
+        "top": 0.1178014
+      }
+    }
+  ]
+}

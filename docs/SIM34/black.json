@@ -1,0 +1,95 @@
+{
+  "kind": "black",
+  "name": "相机持续中断",
+  "status": "相机持续中断，取消抓取",
+  "ok": false,
+  "stats": {
+    "distance": 0.4346999,
+    "verify": 0,
+    "aux": 0,
+    "maxMask": 0,
+    "slip": 0,
+    "seconds": 3.78,
+    "chargeWh": 0.0356731,
+    "tries": 2,
+    "loss": 0,
+    "physicalSteps": 756
+  },
+  "steps": 1,
+  "jobs": 0,
+  "moved": 0,
+  "drops": 0,
+  "recovered": 0,
+  "bumps": 0,
+  "identity": true,
+  "end": {
+    "x": 1.82,
+    "y": 1.762,
+    "a": 0
+  },
+  "checkpoints": [],
+  "ledger": [],
+  "tests": [],
+  "events": [
+    {
+      "time": 0,
+      "step": -1,
+      "text": "等待本次任务授权"
+    },
+    {
+      "time": 0,
+      "step": 0,
+      "text": "前往客厅取物区 · 第 1 件"
+    },
+    {
+      "time": 2.18,
+      "step": 1,
+      "text": "检查前排通道和堆叠关系"
+    },
+    {
+      "time": 2.18,
+      "step": 1,
+      "text": "深度中断 · 制动等待重新采集"
+    },
+    {
+      "time": 2.98,
+      "step": 1,
+      "text": "深度中断 · 制动等待重新采集"
+    },
+    {
+      "time": 3.78,
+      "step": 6,
+      "text": "相机持续中断，取消抓取"
+    }
+  ],
+  "routes": [
+    {
+      "at": 0,
+      "load": false,
+      "path": [
+        [
+          1.43,
+          1.57
+        ],
+        [
+          1.82,
+          1.762
+        ]
+      ]
+    }
+  ],
+  "signals": [
+    {
+      "name": "深度中断",
+      "at": 2.18
+    },
+    {
+      "name": "深度中断",
+      "at": 2.98
+    },
+    {
+      "name": "深度中断",
+      "at": 3.78
+    }
+  ]
+}

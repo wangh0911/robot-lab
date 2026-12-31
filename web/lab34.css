@@ -1,0 +1,198 @@
+[hidden] {
+  display: none !important;
+}
+.controls {
+  grid-template-columns: minmax(170px, 1.35fr) minmax(165px, 1.25fr) minmax(100px, 0.7fr) auto auto auto;
+}
+.controls.single {
+  grid-template-columns: 2fr 1fr auto auto auto;
+}
+.controls button {
+  min-height: 42px;
+}
+#room {
+  cursor: default;
+  aspect-ratio: 1.67;
+}
+.title [data-cam].on {
+  background: #143e40;
+  color: white;
+}
+#lens {
+  font-size: 16px;
+  color: #153d40;
+}
+#list,
+#ledger {
+  max-height: 205px;
+  overflow: auto;
+}
+#list article,
+#ledger article {
+  padding: 10px 4px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-top: 1px solid #dae4df;
+  gap: 8px;
+  line-height: 1.4;
+}
+article b {
+  font-size: 14px;
+  line-height: 1.65;
+}
+article em {
+  font-style: normal;
+  font-weight: 400;
+  margin: 0;
+  color: #587570;
+  font-size: 12px;
+}
+article span {
+  font-size: 12px;
+  background: #edf3ef;
+  color: #52736c;
+  border-radius: 6px;
+  padding: 5px 7px;
+  white-space: nowrap;
+}
+article.active span {
+  background: #ccefe2;
+  color: #086257;
+}
+article.done span {
+  color: #08796b;
+}
+article i {
+  display: inline-block;
+  width: 11px;
+  height: 11px;
+  margin-right: 9px;
+  border-radius: 50%;
+}
+.evidence {
+  margin-bottom: 14px;
+}
+#proof {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  color: #587570;
+}
+#proof figure {
+  margin: 0;
+  width: calc(25% - 10px);
+  max-width: 305px;
+}
+#proof figcaption {
+  font-size: 13px;
+  line-height: 1.5;
+  margin-top: 6px;
+  color: #08796b;
+}
+#proof .fail figcaption {
+  color: #9a4f29;
+}
+#proof figure canvas {
+  aspect-ratio: 1.6;
+}
+#ledger,
+#events {
+  font-size: 13px;
+  color: #305655;
+}
+#ledger article {
+  padding: 7px 0;
+}
+#events {
+  max-height: 190px;
+}
+.stage #time,
+.stage #status {
+  pointer-events: none;
+}
+#checks {
+  max-width: 100%;
+}
+#mode {
+  font-weight: 500;
+}
+#heard {
+  min-height: 20px;
+}
+#proof:empty:before {
+  content: '每次夹后保留最新证据帧。身份复核失败时，物品留在原地等待处理。';
+  font-size: 13px;
+}
+.title > div {
+  gap: 5px;
+}
+#ledger:empty:before {
+  content: '放置后将重新测量落点，再登记交付。';
+}
+#ledger:empty {
+  color: #587570;
+}
+@media (max-width: 950px) {
+  .controls,
+  .controls.single {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .controls label:nth-child(2) {
+    grid-column: auto;
+  }
+  .controls.single label:first-child {
+    grid-column: span 2;
+  }
+  #proof figure {
+    width: calc(50% - 8px);
+  }
+  .title button {
+    padding: 6px;
+  }
+  .metrics div {
+    min-width: 26%;
+  }
+}
+@media (max-width: 540px) {
+  .controls label:first-child {
+    grid-column: span 2;
+  }
+  .controls #seq,
+  .controls #repeat {
+    grid-column: span 1;
+  }
+  .controls #run {
+    grid-column: span 3;
+  }
+  .controls select {
+    font-size: 12px;
+  }
+  .flow span {
+    font-size: 10px;
+  }
+  .title button {
+    font-size: 12px;
+  }
+  .flow {
+    gap: 2px;
+  }
+  .stage #status {
+    max-width: 70%;
+    line-height: 1.5;
+  }
+  .stage #time {
+    max-width: 26%;
+  }
+  .metrics strong {
+    font-size: 13px;
+  }
+  .title > div {
+    gap: 3px;
+  }
+  #proofNote {
+    display: block;
+    margin-left: 0;
+    margin-top: 6px;
+  }
+}

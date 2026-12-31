@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>小砾 · 全屋连续取送 / SIM 34</title>
+    <link rel="stylesheet" href="lab33.css" />
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="lab34.css" />
+  </head>
+  <body>
+    <header>
+      <nav>
+        <strong><b>◈</b> 小砾　 /　 SIM 34</strong>
+        <div>
+          <a href="lab33.html">近场抓取 ↗</a><a href="lab30.html">双臂力控 ↗</a
+          ><button id="download">导出记录 ↓</button>
+        </div>
+      </nav>
+    </header>
+    <main>
+      <section class="heading">
+        <div>
+          <small>HOME LAB　 /　 34　 ·　 多高度取物与故障恢复</small>
+          <h1>全屋连续取送</h1>
+        </div>
+        <div class="flex">
+          <span id="mode">本地识别</span><button id="reset">重置</button
+          ><button id="stop">■　急停　Esc</button>
+        </div>
+      </section>
+      <div class="controls panel">
+        <label>任务方案<select id="case"></select></label>
+        <label id="seq"
+          >执行顺序<select id="order">
+            <option value="012">蓝盒 → 绿罐 → 红盒</option>
+            <option value="102">绿罐 → 蓝盒 → 红盒</option>
+            <option value="201">红盒 → 蓝盒 → 绿罐</option>
+          </select></label
+        >
+        <label id="repeat" hidden>连续趟数<input type="number" min="1" max="120" value="8" id="n" /></label>
+        <label
+          >仿真速度<select id="speed">
+            <option value="1">1 ×</option>
+            <option value="4">4 ×</option>
+            <option value="10" selected>10 ×</option>
+            <option value="24">24 ×</option>
+            <option value="48">48 ×</option>
+          </select></label
+        >
+        <button id="mic">语音</button><button id="pause" disabled>暂停</button
+        ><button id="run" disabled>授权执行　→</button>
+      </div>
+      <div id="heard">加载三维场景与物理引擎…</div>
+      <div class="flow" id="flow">
+        <span>01　导航</span><span>02　清障</span><span>03　定位</span><span>04　抓取</span
+        ><span>05　复核</span><span>06　取送</span><span>07　结束</span>
+      </div>
+      <div class="grid">
+        <section class="panel world">
+          <div class="title">
+            <h2>三维现场 <em id="backend"></em></h2>
+            <div>
+              <button data-cam="auto">自动</button><button data-cam="wide">全屋</button
+              ><button data-cam="near">跟随</button><button data-cam="grip">夹爪</button
+              ><button data-cam="top">俯视</button>
+            </div>
+          </div>
+          <div class="stage">
+            <canvas id="room" width="920" height="548"></canvas><span id="status" role="status">等待授权</span
+            ><span id="time">0.0 s</span>
+          </div>
+          <div class="metrics" id="metrics"></div>
+        </section>
+        <section class="panel eye">
+          <div class="title">
+            <h2><span id="lens">头部相机</span> <em>640 × 400</em></h2>
+            <span id="view"></span>
+          </div>
+          <canvas id="camera" width="640" height="400"></canvas>
+          <div class="title">
+            <h2>任务队列 <em id="count"></em></h2>
+            <span id="occlusion"></span>
+          </div>
+          <div id="list"></div>
+        </section>
+      </div>
+      <div class="panel evidence">
+        <div class="title">
+          <h2>夹后复核 <em id="proofNote">等待取得物品</em></h2>
+          <span>斜纹表示机身遮挡 · 同一视角连续两帧通过才允许配送</span>
+        </div>
+        <div id="proof"></div>
+      </div>
+      <div class="grid lower">
+        <section class="panel">
+          <div class="title">
+            <h2>任务记录</h2>
+            <span id="checks"></span>
+          </div>
+          <div id="events"></div>
+        </section>
+        <section class="panel">
+          <div class="title">
+            <h2>交付记录</h2>
+            <span id="material"></span>
+          </div>
+          <div id="ledger"></div>
+        </section>
+      </div>
+      <details class="panel" id="setup">
+        <summary>互联网视觉模型与授权　<span id="api">检查本机接口…</span></summary>
+        <p>
+          可选夹后联网复核。每次夹持通过本地复核后，发送目标描述及一张相机画面，整次任务最多 6
+          帧，可能产生费用。无法确认或断网时停止。
+        </p>
+        <div class="flex">
+          <input id="workspace" placeholder="北京 Workspace ID（可选）" /><input
+            type="password"
+            autocomplete="off"
+            id="secret"
+            placeholder="API Key · 仅本机临时使用"
+          /><button id="save">启用临时密钥</button><button id="clear">清除</button>
+        </div>
+        <p>
+          <label><input type="checkbox" id="consent" />允许本次任务发送图像，启用联网复核</label>
+        </p>
+      </details>
+      <footer>
+        SIM 34 ·
+        软件仿真，使用已知房间和工位。机身遮挡按简化结构计算，辅助相机为虚拟设计。暂停会冻结物理时间，急停后需要重置和重新授权。
+      </footer>
+    </main>
+    <script type="module" src="desk34.mjs"></script>
+  </body>
+</html>

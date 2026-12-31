@@ -1,0 +1,10917 @@
+{
+  "kind": "soak",
+  "name": "耐久 · 混合故障",
+  "status": "全部交付 · 已返回客厅",
+  "ok": true,
+  "stats": {
+    "distance": 546.6694327,
+    "verify": 81,
+    "aux": 162,
+    "maxMask": 0.8269727,
+    "slip": 0.0008534,
+    "seconds": 3985.0200001,
+    "chargeWh": 44.2212161,
+    "tries": 2,
+    "loss": 1,
+    "physicalSteps": 797004
+  },
+  "steps": 80,
+  "jobs": 80,
+  "moved": 0,
+  "drops": 1,
+  "recovered": 1,
+  "bumps": 0,
+  "identity": true,
+  "end": {
+    "x": 1.43,
+    "y": 1.57,
+    "a": 0
+  },
+  "checkpoints": [
+    {
+      "count": 5,
+      "distance": 34.3649229,
+      "verify": 5,
+      "aux": 10,
+      "maxMask": 0.8269727,
+      "slip": 0.0008534,
+      "seconds": 247.415,
+      "chargeWh": 2.7480057,
+      "tries": 1,
+      "loss": 0,
+      "physicalSteps": 49483
+    },
+    {
+      "count": 10,
+      "distance": 68.472204,
+      "verify": 10,
+      "aux": 20,
+      "maxMask": 0.8269727,
+      "slip": 0.0008534,
+      "seconds": 496.635,
+      "chargeWh": 5.5186064,
+      "tries": 1,
+      "loss": 0,
+      "physicalSteps": 99327
+    },
+    {
+      "count": 15,
+      "distance": 102.402427,
+      "verify": 15,
+      "aux": 30,
+      "maxMask": 0.8269727,
+      "slip": 0.0008534,
+      "seconds": 741.465,
+      "chargeWh": 8.2389057,
+      "tries": 1,
+      "loss": 0,
+      "physicalSteps": 148293
+    },
+    {
+      "count": 20,
+      "distance": 136.5097081,
+      "verify": 20,
+      "aux": 40,
+      "maxMask": 0.8269727,
+      "slip": 0.0008534,
+      "seconds": 990.685,
+      "chargeWh": 11.0095063,
+      "tries": 1,
+      "loss": 0,
+      "physicalSteps": 198137
+    },
+    {
+      "count": 25,
+      "distance": 170.4399311,
+      "verify": 25,
+      "aux": 50,
+      "maxMask": 0.8269727,
+      "slip": 0.0008534,
+      "seconds": 1235.515,
+      "chargeWh": 13.7298056,
+      "tries": 1,
+      "loss": 0,
+      "physicalSteps": 247103
+    },
+    {
+      "count": 30,
+      "distance": 204.5472122,
+      "verify": 30,
+      "aux": 60,
+      "maxMask": 0.8269727,
+      "slip": 0.0008534,
+      "seconds": 1484.735,
+      "chargeWh": 16.5004063,
+      "tries": 1,
+      "loss": 0,
+      "physicalSteps": 296947
+    },
+    {
+      "count": 35,
+      "distance": 239.9774352,
+      "verify": 36,
+      "aux": 72,
+      "maxMask": 0.8269727,
+      "slip": 0.0008534,
+      "seconds": 1752.065,
+      "chargeWh": 19.41765,
+      "tries": 1,
+      "loss": 1,
+      "physicalSteps": 350413
+    },
+    {
+      "count": 40,
+      "distance": 274.0847163,
+      "verify": 41,
+      "aux": 82,
+      "maxMask": 0.8269727,
+      "slip": 0.0008534,
+      "seconds": 2001.285,
+      "chargeWh": 22.1882507,
+      "tries": 1,
+      "loss": 1,
+      "physicalSteps": 400257
+    },
+    {
+      "count": 45,
+      "distance": 308.0149393,
+      "verify": 46,
+      "aux": 92,
+      "maxMask": 0.8269727,
+      "slip": 0.0008534,
+      "seconds": 2246.115,
+      "chargeWh": 24.90855,
+      "tries": 1,
+      "loss": 1,
+      "physicalSteps": 449223
+    },
+    {
+      "count": 50,
+      "distance": 342.1222204,
+      "verify": 51,
+      "aux": 102,
+      "maxMask": 0.8269727,
+      "slip": 0.0008534,
+      "seconds": 2495.335,
+      "chargeWh": 27.6791506,
+      "tries": 1,
+      "loss": 1,
+      "physicalSteps": 499067
+    },
+    {
+      "count": 55,
+      "distance": 376.0524434,
+      "verify": 56,
+      "aux": 112,
+      "maxMask": 0.8269727,
+      "slip": 0.0008534,
+      "seconds": 2740.165,
+      "chargeWh": 30.3994499,
+      "tries": 1,
+      "loss": 1,
+      "physicalSteps": 548033
+    },
+    {
+      "count": 60,
+      "distance": 410.1597245,
+      "verify": 61,
+      "aux": 122,
+      "maxMask": 0.8269727,
+      "slip": 0.0008534,
+      "seconds": 2989.385,
+      "chargeWh": 33.1700506,
+      "tries": 1,
+      "loss": 1,
+      "physicalSteps": 597877
+    },
+    {
+      "count": 65,
+      "distance": 444.0899475,
+      "verify": 66,
+      "aux": 132,
+      "maxMask": 0.8269727,
+      "slip": 0.0008534,
+      "seconds": 3235.015,
+      "chargeWh": 35.8956832,
+      "tries": 2,
+      "loss": 1,
+      "physicalSteps": 647003
+    },
+    {
+      "count": 70,
+      "distance": 478.1972287,
+      "verify": 71,
+      "aux": 142,
+      "maxMask": 0.8269727,
+      "slip": 0.0008534,
+      "seconds": 3484.2350001,
+      "chargeWh": 38.6662839,
+      "tries": 2,
+      "loss": 1,
+      "physicalSteps": 696847
+    },
+    {
+      "count": 75,
+      "distance": 512.1274516,
+      "verify": 76,
+      "aux": 152,
+      "maxMask": 0.8269727,
+      "slip": 0.0008534,
+      "seconds": 3729.0650001,
+      "chargeWh": 41.3865832,
+      "tries": 2,
+      "loss": 1,
+      "physicalSteps": 745813
+    },
+    {
+      "count": 80,
+      "distance": 546.2347328,
+      "verify": 81,
+      "aux": 162,
+      "maxMask": 0.8269727,
+      "slip": 0.0008534,
+      "seconds": 3978.2850001,
+      "chargeWh": 44.1571838,
+      "tries": 2,
+      "loss": 1,
+      "physicalSteps": 795657
+    }
+  ],
+  "ledger": [
+    {
+      "uid": 1,
+      "body": 0,
+      "color": "蓝",
+      "observed": "蓝",
+      "from": "客厅取物区",
+      "to": "书房收货区",
+      "actual": "蓝",
+      "at": 49.79,
+      "reason": "交付",
+      "error": 0.0289972,
+      "visual": 0.210344,
+      "trial": 3.3215061,
+      "height": 0,
+      "grams": 71.9673802
+    },
+    {
+      "uid": 1,
+      "body": 0,
+      "color": "蓝",
+      "observed": "蓝",
+      "from": "书房收货区",
+      "to": "客厅取物区",
+      "actual": "蓝",
+      "at": 101.39,
+      "reason": "交付",
+      "error": 0.0134063,
+      "visual": 0.210344,
+      "trial": 3.3219792,
+      "height": 0,
+      "grams": 71.9673802
+    },
+    {
+      "uid": 1,
+      "body": 0,
+      "color": "蓝",
+      "observed": "蓝",
+      "from": "客厅取物区",
+      "to": "书房收货区",
+      "actual": "蓝",
+      "at": 148.6,
+      "reason": "交付",
+      "error": 0.0289972,
+      "visual": 0.210344,
+      "trial": 3.3215433,
+      "height": 0,
+      "grams": 71.9673802
+    },
+    {
+      "uid": 1,
+      "body": 0,
+      "color": "蓝",
+      "observed": "蓝",
+      "from": "书房收货区",
+      "to": "客厅取物区",
+      "actual": "蓝",
+      "at": 200.2,
+      "reason": "交付",
+      "error": 0.0134063,
+      "visual": 0.210344,
+      "trial": 3.3219792,
+      "height": 0,
+      "grams": 71.9673802
+    },
+    {
+      "uid": 1,
+      "body": 0,
+      "color": "蓝",
+      "observed": "蓝",
+      "from": "客厅取物区",
+      "to": "书房收货区",
+      "actual": "蓝",
+      "at": 247.41,
+      "reason": "交付",
+      "error": 0.0289972,
+      "visual": 0.210344,
+      "trial": 3.3215433,
+      "height": 0,
+      "grams": 71.9673802
+    },
+    {
+      "uid": 1,
+      "body": 0,
+      "color": "蓝",
+      "observed": "蓝",
+      "from": "书房收货区",
+      "to": "客厅取物区",
+      "actual": "蓝",
+      "at": 299.01,
+      "reason": "交付",
+      "error": 0.0134063,
+      "visual": 0.210344,
+      "trial": 3.3219792,
+      "height": 0,
+      "grams": 71.9673802
+    },
+    {
+      "uid": 1,
+      "body": 0,
+      "color": "蓝",
+      "observed": "蓝",
+      "from": "客厅取物区",
+      "to": "书房收货区",
+      "actual": "蓝",
+      "at": 346.22,
+      "reason": "交付",
+      "error": 0.0289972,
+      "visual": 0.210344,
+      "trial": 3.3215433,
+      "height": 0,
+      "grams": 71.9673802
+    },
+    {
+      "uid": 1,
+      "body": 0,
+      "color": "蓝",
+      "observed": "蓝",
+      "from": "书房收货区",
+      "to": "客厅取物区",
+      "actual": "蓝",
+      "at": 397.82,
+      "reason": "交付",
+      "error": 0.0134063,
+      "visual": 0.210344,
+      "trial": 3.3219792,
+      "height": 0,
+      "grams": 71.9673802
+    },
+    {
+      "uid": 1,
+      "body": 0,
+      "color": "蓝",
+      "observed": "蓝",
+      "from": "客厅取物区",
+      "to": "书房收货区",
+      "actual": "蓝",
+      "at": 445.03,
+      "reason": "交付",
+      "error": 0.0289972,
+      "visual": 0.210344,
+      "trial": 3.3215433,
+      "height": 0,
+      "grams": 71.9673802
+    },
+    {
+      "uid": 1,
+      "body": 0,
+      "color": "蓝",
+      "observed": "蓝",
+      "from": "书房收货区",
+      "to": "客厅取物区",
+      "actual": "蓝",
+      "at": 496.63,
+      "reason": "交付",
+      "error": 0.0134063,
+      "visual": 0.210344,
+      "trial": 3.3219792,
+      "height": 0,
+      "grams": 71.9673802
+    },
+    {
+      "uid": 1,
+      "body": 0,
+      "color": "蓝",
+      "observed": "蓝",
+      "from": "客厅取物区",
+      "to": "书房收货区",
+      "actual": "蓝",
+      "at": 543.84,
+      "reason": "交付",
+      "error": 0.0289972,
+      "visual": 0.210344,
+      "trial": 3.3215433,
+      "height": 0,
+      "grams": 71.9673802
+    },
+    {
+      "uid": 1,
+      "body": 0,
+      "color": "蓝",
+      "observed": "蓝",
+      "from": "书房收货区",
+      "to": "客厅取物区",
+      "actual": "蓝",
+      "at": 595.44,
+      "reason": "交付",
+      "error": 0.0134063,
+      "visual": 0.210344,
+      "trial": 3.3219792,
+      "height": 0,
+      "grams": 71.9673802
+    },
+    {
+      "uid": 1,
+      "body": 0,
+      "color": "蓝",
+      "observed": "蓝",
+      "from": "客厅取物区",
+      "to": "书房收货区",
+      "actual": "蓝",
+      "at": 642.65,
+      "reason": "交付",
+      "error": 0.0289972,
+      "visual": 0.210344,
+      "trial": 3.3215433,
+      "height": 0,
+      "grams": 71.9673802
+    },
+    {
+      "uid": 1,
+      "body": 0,
+      "color": "蓝",
+      "observed": "蓝",
+      "from": "书房收货区",
+      "to": "客厅取物区",
+      "actual": "蓝",
+      "at": 694.25,
+      "reason": "交付",
+      "error": 0.0134063,
+      "visual": 0.210344,
+      "trial": 3.3219792,
+      "height": 0,
+      "grams": 71.9673802
+    },
+    {
+      "uid": 1,
+      "body": 0,
+      "color": "蓝",
+      "observed": "蓝",
+      "from": "客厅取物区",
+      "to": "书房收货区",
+      "actual": "蓝",
+      "at": 741.46,
+      "reason": "交付",
+      "error": 0.0289972,
+      "visual": 0.210344,
+      "trial": 3.3215433,
+      "height": 0,
+      "grams": 71.9673802
+    },
+    {
+      "uid": 1,
+      "body": 0,
+      "color": "蓝",
+      "observed": "蓝",
+      "from": "书房收货区",
+      "to": "客厅取物区",
+      "actual": "蓝",
+      "at": 793.06,
+      "reason": "交付",
+      "error": 0.0134063,
+      "visual": 0.210344,
+      "trial": 3.3219792,
+      "height": 0,
+      "grams": 71.9673802
+    },
+    {
+      "uid": 1,
+      "body": 0,
+      "color": "蓝",
+      "observed": "蓝",
+      "from": "客厅取物区",
+      "to": "书房收货区",
+      "actual": "蓝",
+      "at": 840.27,
+      "reason": "交付",
+      "error": 0.0289972,
+      "visual": 0.210344,
+      "trial": 3.3215433,
+      "height": 0,
+      "grams": 71.9673802
+    },
+    {
+      "uid": 1,
+      "body": 0,
+      "color": "蓝",
+      "observed": "蓝",
+      "from": "书房收货区",
+      "to": "客厅取物区",
+      "actual": "蓝",
+      "at": 891.87,
+      "reason": "交付",
+      "error": 0.0134063,
+      "visual": 0.210344,
+      "trial": 3.3219792,
+      "height": 0,
+      "grams": 71.9673802
+    },
+    {
+      "uid": 1,
+      "body": 0,
+      "color": "蓝",
+      "observed": "蓝",
+      "from": "客厅取物区",
+      "to": "书房收货区",
+      "actual": "蓝",
+      "at": 939.08,
+      "reason": "交付",
+      "error": 0.0289972,
+      "visual": 0.210344,
+      "trial": 3.3215433,
+      "height": 0,
+      "grams": 71.9673802
+    },
+    {
+      "uid": 1,
+      "body": 0,
+      "color": "蓝",
+      "observed": "蓝",
+      "from": "书房收货区",
+      "to": "客厅取物区",
+      "actual": "蓝",
+      "at": 990.68,
+      "reason": "交付",
+      "error": 0.0134063,
+      "visual": 0.210344,
+      "trial": 3.3219792,
+      "height": 0,
+      "grams": 71.9673802
+    },
+    {
+      "uid": 1,
+      "body": 0,
+      "color": "蓝",
+      "observed": "蓝",
+      "from": "客厅取物区",
+      "to": "书房收货区",
+      "actual": "蓝",
+      "at": 1037.89,
+      "reason": "交付",
+      "error": 0.0289972,
+      "visual": 0.210344,
+      "trial": 3.3215433,
+      "height": 0,
+      "grams": 71.9673802
+    },
+    {
+      "uid": 1,
+      "body": 0,
+      "color": "蓝",
+      "observed": "蓝",
+      "from": "书房收货区",
+      "to": "客厅取物区",
+      "actual": "蓝",
+      "at": 1089.49,
+      "reason": "交付",
+      "error": 0.0134063,
+      "visual": 0.210344,
+      "trial": 3.3219792,
+      "height": 0,
+      "grams": 71.9673802
+    },
+    {
+      "uid": 1,
+      "body": 0,
+      "color": "蓝",
+      "observed": "蓝",
+      "from": "客厅取物区",
+      "to": "书房收货区",
+      "actual": "蓝",
+      "at": 1136.7,
+      "reason": "交付",
+      "error": 0.0289972,
+      "visual": 0.210344,
+      "trial": 3.3215433,
+      "height": 0,
+      "grams": 71.9673802
+    },
+    {
+      "uid": 1,
+      "body": 0,
+      "color": "蓝",
+      "observed": "蓝",
+      "from": "书房收货区",
+      "to": "客厅取物区",
+      "actual": "蓝",
+      "at": 1188.3,
+      "reason": "交付",
+      "error": 0.0134063,
+      "visual": 0.210344,
+      "trial": 3.3219792,
+      "height": 0,
+      "grams": 71.9673802
+    },
+    {
+      "uid": 1,
+      "body": 0,
+      "color": "蓝",
+      "observed": "蓝",
+      "from": "客厅取物区",
+      "to": "书房收货区",
+      "actual": "蓝",
+      "at": 1235.51,
+      "reason": "交付",
+      "error": 0.0286141,
+      "visual": 0.210344,
+      "trial": 3.3215433,
+      "height": 0,
+      "grams": 71.9673802
+    },
+    {
+      "uid": 1,
+      "body": 0,
+      "color": "蓝",
+      "observed": "蓝",
+      "from": "书房收货区",
+      "to": "客厅取物区",
+      "actual": "蓝",
+      "at": 1287.11,
+      "reason": "交付",
+      "error": 0.0134063,
+      "visual": 0.210344,
+      "trial": 3.3219904,
+      "height": 0,
+      "grams": 71.9673802
+    },
+    {
+      "uid": 1,
+      "body": 0,
+      "color": "蓝",
+      "observed": "蓝",
+      "from": "客厅取物区",
+      "to": "书房收货区",
+      "actual": "蓝",
+      "at": 1334.32,
+      "reason": "交付",
+      "error": 0.0289972,
+      "visual": 0.210344,
+      "trial": 3.3215433,
+      "height": 0,
+      "grams": 71.9673802
+    },
+    {
+      "uid": 1,
+      "body": 0,
+      "color": "蓝",
+      "observed": "蓝",
+      "from": "书房收货区",
+      "to": "客厅取物区",
+      "actual": "蓝",
+      "at": 1385.92,
+      "reason": "交付",
+      "error": 0.0134063,
+      "visual": 0.210344,
+      "trial": 3.3219792,
+      "height": 0,
+      "grams": 71.9673802
+    },
+    {
+      "uid": 1,
+      "body": 0,
+      "color": "蓝",
+      "observed": "蓝",
+      "from": "客厅取物区",
+      "to": "书房收货区",
+      "actual": "蓝",
+      "at": 1433.13,
+      "reason": "交付",
+      "error": 0.0289972,
+      "visual": 0.210344,
+      "trial": 3.3215433,
+      "height": 0,
+      "grams": 71.9673802
+    },
+    {
+      "uid": 1,
+      "body": 0,
+      "color": "蓝",
+      "observed": "蓝",
+      "from": "书房收货区",
+      "to": "客厅取物区",
+      "actual": "蓝",
+      "at": 1484.73,
+      "reason": "交付",
+      "error": 0.0134063,
+      "visual": 0.210344,
+      "trial": 3.3219792,
+      "height": 0,
+      "grams": 71.9673802
+    },
+    {
+      "uid": 1,
+      "body": 0,
+      "color": "蓝",
+      "observed": "蓝",
+      "from": "客厅取物区",
+      "to": "书房收货区",
+      "actual": "蓝",
+      "at": 1531.94,
+      "reason": "交付",
+      "error": 0.0289972,
+      "visual": 0.210344,
+      "trial": 3.3215433,
+      "height": 0,
+      "grams": 71.9673802
+    },
+    {
+      "uid": 1,
+      "body": 0,
+      "color": "蓝",
+      "observed": "蓝",
+      "from": "书房收货区",
+      "to": "客厅取物区",
+      "actual": "蓝",
+      "at": 1606.04,
+      "reason": "交付",
+      "error": 0.0119386,
+      "visual": 0.210344,
+      "trial": 3.331881,
+      "height": 0,
+      "grams": 71.9673802
+    },
+    {
+      "uid": 1,
+      "body": 0,
+      "color": "蓝",
+      "observed": "蓝",
+      "from": "客厅取物区",
+      "to": "书房收货区",
+      "actual": "蓝",
+      "at": 1653.25,
+      "reason": "交付",
+      "error": 0.0289972,
+      "visual": 0.210344,
+      "trial": 3.321521,
+      "height": 0,
+      "grams": 71.9673802
+    },
+    {
+      "uid": 1,
+      "body": 0,
+      "color": "蓝",
+      "observed": "蓝",
+      "from": "书房收货区",
+      "to": "客厅取物区",
+      "actual": "蓝",
+      "at": 1704.85,
+      "reason": "交付",
+      "error": 0.0134063,
+      "visual": 0.210344,
+      "trial": 3.3219792,
+      "height": 0,
+      "grams": 71.9673802
+    },
+    {
+      "uid": 1,
+      "body": 0,
+      "color": "蓝",
+      "observed": "蓝",
+      "from": "客厅取物区",
+      "to": "书房收货区",
+      "actual": "蓝",
+      "at": 1752.06,
+      "reason": "交付",
+      "error": 0.0286141,
+      "visual": 0.210344,
+      "trial": 3.3215433,
+      "height": 0,
+      "grams": 71.9673802
+    },
+    {
+      "uid": 1,
+      "body": 0,
+      "color": "蓝",
+      "observed": "蓝",
+      "from": "书房收货区",
+      "to": "客厅取物区",
+      "actual": "蓝",
+      "at": 1803.66,
+      "reason": "交付",
+      "error": 0.0134063,
+      "visual": 0.210344,
+      "trial": 3.3219904,
+      "height": 0,
+      "grams": 71.9673802
+    },
+    {
+      "uid": 1,
+      "body": 0,
+      "color": "蓝",
+      "observed": "蓝",
+      "from": "客厅取物区",
+      "to": "书房收货区",
+      "actual": "蓝",
+      "at": 1850.87,
+      "reason": "交付",
+      "error": 0.0289972,
+      "visual": 0.210344,
+      "trial": 3.3215433,
+      "height": 0,
+      "grams": 71.9673802
+    },
+    {
+      "uid": 1,
+      "body": 0,
+      "color": "蓝",
+      "observed": "蓝",
+      "from": "书房收货区",
+      "to": "客厅取物区",
+      "actual": "蓝",
+      "at": 1902.47,
+      "reason": "交付",
+      "error": 0.0134063,
+      "visual": 0.210344,
+      "trial": 3.3219792,
+      "height": 0,
+      "grams": 71.9673802
+    },
+    {
+      "uid": 1,
+      "body": 0,
+      "color": "蓝",
+      "observed": "蓝",
+      "from": "客厅取物区",
+      "to": "书房收货区",
+      "actual": "蓝",
+      "at": 1949.68,
+      "reason": "交付",
+      "error": 0.0289972,
+      "visual": 0.210344,
+      "trial": 3.3215433,
+      "height": 0,
+      "grams": 71.9673802
+    },
+    {
+      "uid": 1,
+      "body": 0,
+      "color": "蓝",
+      "observed": "蓝",
+      "from": "书房收货区",
+      "to": "客厅取物区",
+      "actual": "蓝",
+      "at": 2001.28,
+      "reason": "交付",
+      "error": 0.0134063,
+      "visual": 0.210344,
+      "trial": 3.3219792,
+      "height": 0,
+      "grams": 71.9673802
+    },
+    {
+      "uid": 1,
+      "body": 0,
+      "color": "蓝",
+      "observed": "蓝",
+      "from": "客厅取物区",
+      "to": "书房收货区",
+      "actual": "蓝",
+      "at": 2048.49,
+      "reason": "交付",
+      "error": 0.0286141,
+      "visual": 0.210344,
+      "trial": 3.3215433,
+      "height": 0,
+      "grams": 71.9673802
+    },
+    {
+      "uid": 1,
+      "body": 0,
+      "color": "蓝",
+      "observed": "蓝",
+      "from": "书房收货区",
+      "to": "客厅取物区",
+      "actual": "蓝",
+      "at": 2100.09,
+      "reason": "交付",
+      "error": 0.0134063,
+      "visual": 0.210344,
+      "trial": 3.3219829,
+      "height": 0,
+      "grams": 71.9673802
+    },
+    {
+      "uid": 1,
+      "body": 0,
+      "color": "蓝",
+      "observed": "蓝",
+      "from": "客厅取物区",
+      "to": "书房收货区",
+      "actual": "蓝",
+      "at": 2147.3,
+      "reason": "交付",
+      "error": 0.0289972,
+      "visual": 0.210344,
+      "trial": 3.3215433,
+      "height": 0,
+      "grams": 71.9673802
+    },
+    {
+      "uid": 1,
+      "body": 0,
+      "color": "蓝",
+      "observed": "蓝",
+      "from": "书房收货区",
+      "to": "客厅取物区",
+      "actual": "蓝",
+      "at": 2198.9,
+      "reason": "交付",
+      "error": 0.0134063,
+      "visual": 0.210344,
+      "trial": 3.3219792,
+      "height": 0,
+      "grams": 71.9673802
+    },
+    {
+      "uid": 1,
+      "body": 0,
+      "color": "蓝",
+      "observed": "蓝",
+      "from": "客厅取物区",
+      "to": "书房收货区",
+      "actual": "蓝",
+      "at": 2246.11,
+      "reason": "交付",
+      "error": 0.0289972,
+      "visual": 0.210344,
+      "trial": 3.3215433,
+      "height": 0,
+      "grams": 71.9673802
+    },
+    {
+      "uid": 1,
+      "body": 0,
+      "color": "蓝",
+      "observed": "蓝",
+      "from": "书房收货区",
+      "to": "客厅取物区",
+      "actual": "蓝",
+      "at": 2297.71,
+      "reason": "交付",
+      "error": 0.0134063,
+      "visual": 0.210344,
+      "trial": 3.3219792,
+      "height": 0,
+      "grams": 71.9673802
+    },
+    {
+      "uid": 1,
+      "body": 0,
+      "color": "蓝",
+      "observed": "蓝",
+      "from": "客厅取物区",
+      "to": "书房收货区",
+      "actual": "蓝",
+      "at": 2344.92,
+      "reason": "交付",
+      "error": 0.0289972,
+      "visual": 0.210344,
+      "trial": 3.3215433,
+      "height": 0,
+      "grams": 71.9673802
+    },
+    {
+      "uid": 1,
+      "body": 0,
+      "color": "蓝",
+      "observed": "蓝",
+      "from": "书房收货区",
+      "to": "客厅取物区",
+      "actual": "蓝",
+      "at": 2396.52,
+      "reason": "交付",
+      "error": 0.0134063,
+      "visual": 0.210344,
+      "trial": 3.3219792,
+      "height": 0,
+      "grams": 71.9673802
+    },
+    {
+      "uid": 1,
+      "body": 0,
+      "color": "蓝",
+      "observed": "蓝",
+      "from": "客厅取物区",
+      "to": "书房收货区",
+      "actual": "蓝",
+      "at": 2443.73,
+      "reason": "交付",
+      "error": 0.0289972,
+      "visual": 0.210344,
+      "trial": 3.3215433,
+      "height": 0,
+      "grams": 71.9673802
+    },
+    {
+      "uid": 1,
+      "body": 0,
+      "color": "蓝",
+      "observed": "蓝",
+      "from": "书房收货区",
+      "to": "客厅取物区",
+      "actual": "蓝",
+      "at": 2495.33,
+      "reason": "交付",
+      "error": 0.0134063,
+      "visual": 0.210344,
+      "trial": 3.3219792,
+      "height": 0,
+      "grams": 71.9673802
+    },
+    {
+      "uid": 1,
+      "body": 0,
+      "color": "蓝",
+      "observed": "蓝",
+      "from": "客厅取物区",
+      "to": "书房收货区",
+      "actual": "蓝",
+      "at": 2542.54,
+      "reason": "交付",
+      "error": 0.0286141,
+      "visual": 0.210344,
+      "trial": 3.3215433,
+      "height": 0,
+      "grams": 71.9673802
+    },
+    {
+      "uid": 1,
+      "body": 0,
+      "color": "蓝",
+      "observed": "蓝",
+      "from": "书房收货区",
+      "to": "客厅取物区",
+      "actual": "蓝",
+      "at": 2594.14,
+      "reason": "交付",
+      "error": 0.0134063,
+      "visual": 0.210344,
+      "trial": 3.3219829,
+      "height": 0,
+      "grams": 71.9673802
+    },
+    {
+      "uid": 1,
+      "body": 0,
+      "color": "蓝",
+      "observed": "蓝",
+      "from": "客厅取物区",
+      "to": "书房收货区",
+      "actual": "蓝",
+      "at": 2641.35,
+      "reason": "交付",
+      "error": 0.0289972,
+      "visual": 0.210344,
+      "trial": 3.3215433,
+      "height": 0,
+      "grams": 71.9673802
+    },
+    {
+      "uid": 1,
+      "body": 0,
+      "color": "蓝",
+      "observed": "蓝",
+      "from": "书房收货区",
+      "to": "客厅取物区",
+      "actual": "蓝",
+      "at": 2692.95,
+      "reason": "交付",
+      "error": 0.0134063,
+      "visual": 0.210344,
+      "trial": 3.3219792,
+      "height": 0,
+      "grams": 71.9673802
+    },
+    {
+      "uid": 1,
+      "body": 0,
+      "color": "蓝",
+      "observed": "蓝",
+      "from": "客厅取物区",
+      "to": "书房收货区",
+      "actual": "蓝",
+      "at": 2740.16,
+      "reason": "交付",
+      "error": 0.0289972,
+      "visual": 0.210344,
+      "trial": 3.3215433,
+      "height": 0,
+      "grams": 71.9673802
+    },
+    {
+      "uid": 1,
+      "body": 0,
+      "color": "蓝",
+      "observed": "蓝",
+      "from": "书房收货区",
+      "to": "客厅取物区",
+      "actual": "蓝",
+      "at": 2791.76,
+      "reason": "交付",
+      "error": 0.0134063,
+      "visual": 0.210344,
+      "trial": 3.3219792,
+      "height": 0,
+      "grams": 71.9673802
+    },
+    {
+      "uid": 1,
+      "body": 0,
+      "color": "蓝",
+      "observed": "蓝",
+      "from": "客厅取物区",
+      "to": "书房收货区",
+      "actual": "蓝",
+      "at": 2838.97,
+      "reason": "交付",
+      "error": 0.0289972,
+      "visual": 0.210344,
+      "trial": 3.3215433,
+      "height": 0,
+      "grams": 71.9673802
+    },
+    {
+      "uid": 1,
+      "body": 0,
+      "color": "蓝",
+      "observed": "蓝",
+      "from": "书房收货区",
+      "to": "客厅取物区",
+      "actual": "蓝",
+      "at": 2890.57,
+      "reason": "交付",
+      "error": 0.0134063,
+      "visual": 0.210344,
+      "trial": 3.3219792,
+      "height": 0,
+      "grams": 71.9673802
+    },
+    {
+      "uid": 1,
+      "body": 0,
+      "color": "蓝",
+      "observed": "蓝",
+      "from": "客厅取物区",
+      "to": "书房收货区",
+      "actual": "蓝",
+      "at": 2937.78,
+      "reason": "交付",
+      "error": 0.0289972,
+      "visual": 0.210344,
+      "trial": 3.3215433,
+      "height": 0,
+      "grams": 71.9673802
+    },
+    {
+      "uid": 1,
+      "body": 0,
+      "color": "蓝",
+      "observed": "蓝",
+      "from": "书房收货区",
+      "to": "客厅取物区",
+      "actual": "蓝",
+      "at": 2989.38,
+      "reason": "交付",
+      "error": 0.0134063,
+      "visual": 0.210344,
+      "trial": 3.3219792,
+      "height": 0,
+      "grams": 71.9673802
+    },
+    {
+      "uid": 1,
+      "body": 0,
+      "color": "蓝",
+      "observed": "蓝",
+      "from": "客厅取物区",
+      "to": "书房收货区",
+      "actual": "蓝",
+      "at": 3036.59,
+      "reason": "交付",
+      "error": 0.0289972,
+      "visual": 0.210344,
+      "trial": 3.3215433,
+      "height": 0,
+      "grams": 71.9673802
+    },
+    {
+      "uid": 1,
+      "body": 0,
+      "color": "蓝",
+      "observed": "蓝",
+      "from": "书房收货区",
+      "to": "客厅取物区",
+      "actual": "蓝",
+      "at": 3088.19,
+      "reason": "交付",
+      "error": 0.0134063,
+      "visual": 0.210344,
+      "trial": 3.3219792,
+      "height": 0,
+      "grams": 71.9673802
+    },
+    {
+      "uid": 1,
+      "body": 0,
+      "color": "蓝",
+      "observed": "蓝",
+      "from": "客厅取物区",
+      "to": "书房收货区",
+      "actual": "蓝",
+      "at": 3135.4,
+      "reason": "交付",
+      "error": 0.0289972,
+      "visual": 0.210344,
+      "trial": 3.3215433,
+      "height": 0,
+      "grams": 71.9673802
+    },
+    {
+      "uid": 1,
+      "body": 0,
+      "color": "蓝",
+      "observed": "蓝",
+      "from": "书房收货区",
+      "to": "客厅取物区",
+      "actual": "蓝",
+      "at": 3187.8,
+      "reason": "交付",
+      "error": 0.0134063,
+      "visual": 0.210344,
+      "trial": 3.3219792,
+      "height": 0,
+      "grams": 71.9673802
+    },
+    {
+      "uid": 1,
+      "body": 0,
+      "color": "蓝",
+      "observed": "蓝",
+      "from": "客厅取物区",
+      "to": "书房收货区",
+      "actual": "蓝",
+      "at": 3235.01,
+      "reason": "交付",
+      "error": 0.0289972,
+      "visual": 0.210344,
+      "trial": 3.3215433,
+      "height": 0,
+      "grams": 71.9673802
+    },
+    {
+      "uid": 1,
+      "body": 0,
+      "color": "蓝",
+      "observed": "蓝",
+      "from": "书房收货区",
+      "to": "客厅取物区",
+      "actual": "蓝",
+      "at": 3286.61,
+      "reason": "交付",
+      "error": 0.0134063,
+      "visual": 0.210344,
+      "trial": 3.3219792,
+      "height": 0,
+      "grams": 71.9673802
+    },
+    {
+      "uid": 1,
+      "body": 0,
+      "color": "蓝",
+      "observed": "蓝",
+      "from": "客厅取物区",
+      "to": "书房收货区",
+      "actual": "蓝",
+      "at": 3333.82,
+      "reason": "交付",
+      "error": 0.0289972,
+      "visual": 0.210344,
+      "trial": 3.3215433,
+      "height": 0,
+      "grams": 71.9673802
+    },
+    {
+      "uid": 1,
+      "body": 0,
+      "color": "蓝",
+      "observed": "蓝",
+      "from": "书房收货区",
+      "to": "客厅取物区",
+      "actual": "蓝",
+      "at": 3385.4200001,
+      "reason": "交付",
+      "error": 0.0134063,
+      "visual": 0.210344,
+      "trial": 3.3219792,
+      "height": 0,
+      "grams": 71.9673802
+    },
+    {
+      "uid": 1,
+      "body": 0,
+      "color": "蓝",
+      "observed": "蓝",
+      "from": "客厅取物区",
+      "to": "书房收货区",
+      "actual": "蓝",
+      "at": 3432.6300001,
+      "reason": "交付",
+      "error": 0.0289972,
+      "visual": 0.210344,
+      "trial": 3.3215433,
+      "height": 0,
+      "grams": 71.9673802
+    },
+    {
+      "uid": 1,
+      "body": 0,
+      "color": "蓝",
+      "observed": "蓝",
+      "from": "书房收货区",
+      "to": "客厅取物区",
+      "actual": "蓝",
+      "at": 3484.2300001,
+      "reason": "交付",
+      "error": 0.0134063,
+      "visual": 0.210344,
+      "trial": 3.3219792,
+      "height": 0,
+      "grams": 71.9673802
+    },
+    {
+      "uid": 1,
+      "body": 0,
+      "color": "蓝",
+      "observed": "蓝",
+      "from": "客厅取物区",
+      "to": "书房收货区",
+      "actual": "蓝",
+      "at": 3531.4400001,
+      "reason": "交付",
+      "error": 0.0289972,
+      "visual": 0.210344,
+      "trial": 3.3215433,
+      "height": 0,
+      "grams": 71.9673802
+    },
+    {
+      "uid": 1,
+      "body": 0,
+      "color": "蓝",
+      "observed": "蓝",
+      "from": "书房收货区",
+      "to": "客厅取物区",
+      "actual": "蓝",
+      "at": 3583.0400001,
+      "reason": "交付",
+      "error": 0.0134063,
+      "visual": 0.210344,
+      "trial": 3.3219792,
+      "height": 0,
+      "grams": 71.9673802
+    },
+    {
+      "uid": 1,
+      "body": 0,
+      "color": "蓝",
+      "observed": "蓝",
+      "from": "客厅取物区",
+      "to": "书房收货区",
+      "actual": "蓝",
+      "at": 3630.2500001,
+      "reason": "交付",
+      "error": 0.0289972,
+      "visual": 0.210344,
+      "trial": 3.3215433,
+      "height": 0,
+      "grams": 71.9673802
+    },
+    {
+      "uid": 1,
+      "body": 0,
+      "color": "蓝",
+      "observed": "蓝",
+      "from": "书房收货区",
+      "to": "客厅取物区",
+      "actual": "蓝",
+      "at": 3681.8500001,
+      "reason": "交付",
+      "error": 0.0134063,
+      "visual": 0.210344,
+      "trial": 3.3219792,
+      "height": 0,
+      "grams": 71.9673802
+    },
+    {
+      "uid": 1,
+      "body": 0,
+      "color": "蓝",
+      "observed": "蓝",
+      "from": "客厅取物区",
+      "to": "书房收货区",
+      "actual": "蓝",
+      "at": 3729.0600001,
+      "reason": "交付",
+      "error": 0.0289972,
+      "visual": 0.210344,
+      "trial": 3.3215433,
+      "height": 0,
+      "grams": 71.9673802
+    },
+    {
+      "uid": 1,
+      "body": 0,
+      "color": "蓝",
+      "observed": "蓝",
+      "from": "书房收货区",
+      "to": "客厅取物区",
+      "actual": "蓝",
+      "at": 3780.6600001,
+      "reason": "交付",
+      "error": 0.0134063,
+      "visual": 0.210344,
+      "trial": 3.3219792,
+      "height": 0,
+      "grams": 71.9673802
+    },
+    {
+      "uid": 1,
+      "body": 0,
+      "color": "蓝",
+      "observed": "蓝",
+      "from": "客厅取物区",
+      "to": "书房收货区",
+      "actual": "蓝",
+      "at": 3827.8700001,
+      "reason": "交付",
+      "error": 0.0289972,
+      "visual": 0.210344,
+      "trial": 3.3215433,
+      "height": 0,
+      "grams": 71.9673802
+    },
+    {
+      "uid": 1,
+      "body": 0,
+      "color": "蓝",
+      "observed": "蓝",
+      "from": "书房收货区",
+      "to": "客厅取物区",
+      "actual": "蓝",
+      "at": 3879.4700001,
+      "reason": "交付",
+      "error": 0.0134063,
+      "visual": 0.210344,
+      "trial": 3.3219792,
+      "height": 0,
+      "grams": 71.9673802
+    },
+    {
+      "uid": 1,
+      "body": 0,
+      "color": "蓝",
+      "observed": "蓝",
+      "from": "客厅取物区",
+      "to": "书房收货区",
+      "actual": "蓝",
+      "at": 3926.6800001,
+      "reason": "交付",
+      "error": 0.0289972,
+      "visual": 0.210344,
+      "trial": 3.3215433,
+      "height": 0,
+      "grams": 71.9673802
+    },
+    {
+      "uid": 1,
+      "body": 0,
+      "color": "蓝",
+      "observed": "蓝",
+      "from": "书房收货区",
+      "to": "客厅取物区",
+      "actual": "蓝",
+      "at": 3978.2800001,
+      "reason": "交付",
+      "error": 0.0134063,
+      "visual": 0.210344,
+      "trial": 3.3219792,
+      "height": 0,
+      "grams": 71.9673802
+    }
+  ],
+  "tests": [
+    {
+      "label": "下探前",
+      "color": "蓝",
+      "at": 6.805,
+      "pass": true,
+      "frames": [
+        {
+          "aux": false,
+          "ok": false,
+          "mask": 0.8269727,
+          "pixels": 0
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.1765039,
+          "pixels": 13994,
+          "color": "蓝"
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.1765039,
+          "pixels": 13994,
+          "color": "蓝"
+        }
+      ]
+    },
+    {
+      "label": "夹后复核",
+      "color": "蓝",
+      "at": 17.09,
+      "pass": true,
+      "frames": [
+        {
+          "aux": false,
+          "ok": false,
+          "mask": 0.8227891,
+          "pixels": 0
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.173457,
+          "pixels": 12244,
+          "color": "蓝"
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.173457,
+          "pixels": 12244,
+          "color": "蓝"
+        }
+      ]
+    },
+    {
+      "label": "下探前",
+      "color": "蓝",
+      "at": 54.015,
+      "pass": true,
+      "frames": [
+        {
+          "aux": false,
+          "ok": false,
+          "mask": 0.8269727,
+          "pixels": 0
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.1765039,
+          "pixels": 13996,
+          "color": "蓝"
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.1765039,
+          "pixels": 13996,
+          "color": "蓝"
+        }
+      ]
+    },
+    {
+      "label": "夹后复核",
+      "color": "蓝",
+      "at": 64.3,
+      "pass": true,
+      "frames": [
+        {
+          "aux": false,
+          "ok": false,
+          "mask": 0.8227891,
+          "pixels": 0
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.173457,
+          "pixels": 12244,
+          "color": "蓝"
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.173457,
+          "pixels": 12244,
+          "color": "蓝"
+        }
+      ]
+    },
+    {
+      "label": "下探前",
+      "color": "蓝",
+      "at": 105.615,
+      "pass": true,
+      "frames": [
+        {
+          "aux": false,
+          "ok": false,
+          "mask": 0.8269727,
+          "pixels": 0
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.1765039,
+          "pixels": 13995,
+          "color": "蓝"
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.1765039,
+          "pixels": 13995,
+          "color": "蓝"
+        }
+      ]
+    },
+    {
+      "label": "夹后复核",
+      "color": "蓝",
+      "at": 115.9,
+      "pass": true,
+      "frames": [
+        {
+          "aux": false,
+          "ok": false,
+          "mask": 0.8227891,
+          "pixels": 0
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.173457,
+          "pixels": 12244,
+          "color": "蓝"
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.173457,
+          "pixels": 12244,
+          "color": "蓝"
+        }
+      ]
+    },
+    {
+      "label": "下探前",
+      "color": "蓝",
+      "at": 152.825,
+      "pass": true,
+      "frames": [
+        {
+          "aux": false,
+          "ok": false,
+          "mask": 0.8269727,
+          "pixels": 0
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.1765039,
+          "pixels": 13996,
+          "color": "蓝"
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.1765039,
+          "pixels": 13996,
+          "color": "蓝"
+        }
+      ]
+    },
+    {
+      "label": "夹后复核",
+      "color": "蓝",
+      "at": 163.11,
+      "pass": true,
+      "frames": [
+        {
+          "aux": false,
+          "ok": false,
+          "mask": 0.8227891,
+          "pixels": 0
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.173457,
+          "pixels": 12244,
+          "color": "蓝"
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.173457,
+          "pixels": 12244,
+          "color": "蓝"
+        }
+      ]
+    },
+    {
+      "label": "下探前",
+      "color": "蓝",
+      "at": 204.425,
+      "pass": true,
+      "frames": [
+        {
+          "aux": false,
+          "ok": false,
+          "mask": 0.8269727,
+          "pixels": 0
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.1765039,
+          "pixels": 13995,
+          "color": "蓝"
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.1765039,
+          "pixels": 13995,
+          "color": "蓝"
+        }
+      ]
+    },
+    {
+      "label": "夹后复核",
+      "color": "蓝",
+      "at": 214.71,
+      "pass": true,
+      "frames": [
+        {
+          "aux": false,
+          "ok": false,
+          "mask": 0.8227891,
+          "pixels": 0
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.173457,
+          "pixels": 12244,
+          "color": "蓝"
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.173457,
+          "pixels": 12244,
+          "color": "蓝"
+        }
+      ]
+    },
+    {
+      "label": "下探前",
+      "color": "蓝",
+      "at": 251.635,
+      "pass": true,
+      "frames": [
+        {
+          "aux": false,
+          "ok": false,
+          "mask": 0.8269727,
+          "pixels": 0
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.1765039,
+          "pixels": 13996,
+          "color": "蓝"
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.1765039,
+          "pixels": 13996,
+          "color": "蓝"
+        }
+      ]
+    },
+    {
+      "label": "夹后复核",
+      "color": "蓝",
+      "at": 261.92,
+      "pass": true,
+      "frames": [
+        {
+          "aux": false,
+          "ok": false,
+          "mask": 0.8227891,
+          "pixels": 0
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.173457,
+          "pixels": 12244,
+          "color": "蓝"
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.173457,
+          "pixels": 12244,
+          "color": "蓝"
+        }
+      ]
+    },
+    {
+      "label": "下探前",
+      "color": "蓝",
+      "at": 303.235,
+      "pass": true,
+      "frames": [
+        {
+          "aux": false,
+          "ok": false,
+          "mask": 0.8269727,
+          "pixels": 0
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.1765039,
+          "pixels": 13995,
+          "color": "蓝"
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.1765039,
+          "pixels": 13995,
+          "color": "蓝"
+        }
+      ]
+    },
+    {
+      "label": "夹后复核",
+      "color": "蓝",
+      "at": 313.52,
+      "pass": true,
+      "frames": [
+        {
+          "aux": false,
+          "ok": false,
+          "mask": 0.8227891,
+          "pixels": 0
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.173457,
+          "pixels": 12244,
+          "color": "蓝"
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.173457,
+          "pixels": 12244,
+          "color": "蓝"
+        }
+      ]
+    },
+    {
+      "label": "下探前",
+      "color": "蓝",
+      "at": 350.445,
+      "pass": true,
+      "frames": [
+        {
+          "aux": false,
+          "ok": false,
+          "mask": 0.8269727,
+          "pixels": 0
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.1765039,
+          "pixels": 13996,
+          "color": "蓝"
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.1765039,
+          "pixels": 13996,
+          "color": "蓝"
+        }
+      ]
+    },
+    {
+      "label": "夹后复核",
+      "color": "蓝",
+      "at": 360.73,
+      "pass": true,
+      "frames": [
+        {
+          "aux": false,
+          "ok": false,
+          "mask": 0.8227891,
+          "pixels": 0
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.173457,
+          "pixels": 12244,
+          "color": "蓝"
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.173457,
+          "pixels": 12244,
+          "color": "蓝"
+        }
+      ]
+    },
+    {
+      "label": "下探前",
+      "color": "蓝",
+      "at": 402.045,
+      "pass": true,
+      "frames": [
+        {
+          "aux": false,
+          "ok": false,
+          "mask": 0.8269727,
+          "pixels": 0
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.1765039,
+          "pixels": 13995,
+          "color": "蓝"
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.1765039,
+          "pixels": 13995,
+          "color": "蓝"
+        }
+      ]
+    },
+    {
+      "label": "夹后复核",
+      "color": "蓝",
+      "at": 412.33,
+      "pass": true,
+      "frames": [
+        {
+          "aux": false,
+          "ok": false,
+          "mask": 0.8227891,
+          "pixels": 0
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.173457,
+          "pixels": 12244,
+          "color": "蓝"
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.173457,
+          "pixels": 12244,
+          "color": "蓝"
+        }
+      ]
+    },
+    {
+      "label": "下探前",
+      "color": "蓝",
+      "at": 449.255,
+      "pass": true,
+      "frames": [
+        {
+          "aux": false,
+          "ok": false,
+          "mask": 0.8269727,
+          "pixels": 0
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.1765039,
+          "pixels": 13996,
+          "color": "蓝"
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.1765039,
+          "pixels": 13996,
+          "color": "蓝"
+        }
+      ]
+    },
+    {
+      "label": "夹后复核",
+      "color": "蓝",
+      "at": 459.54,
+      "pass": true,
+      "frames": [
+        {
+          "aux": false,
+          "ok": false,
+          "mask": 0.8227891,
+          "pixels": 0
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.173457,
+          "pixels": 12244,
+          "color": "蓝"
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.173457,
+          "pixels": 12244,
+          "color": "蓝"
+        }
+      ]
+    },
+    {
+      "label": "下探前",
+      "color": "蓝",
+      "at": 500.855,
+      "pass": true,
+      "frames": [
+        {
+          "aux": false,
+          "ok": false,
+          "mask": 0.8269727,
+          "pixels": 0
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.1765039,
+          "pixels": 13995,
+          "color": "蓝"
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.1765039,
+          "pixels": 13995,
+          "color": "蓝"
+        }
+      ]
+    },
+    {
+      "label": "夹后复核",
+      "color": "蓝",
+      "at": 511.14,
+      "pass": true,
+      "frames": [
+        {
+          "aux": false,
+          "ok": false,
+          "mask": 0.8227891,
+          "pixels": 0
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.173457,
+          "pixels": 12244,
+          "color": "蓝"
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.173457,
+          "pixels": 12244,
+          "color": "蓝"
+        }
+      ]
+    },
+    {
+      "label": "下探前",
+      "color": "蓝",
+      "at": 548.065,
+      "pass": true,
+      "frames": [
+        {
+          "aux": false,
+          "ok": false,
+          "mask": 0.8269727,
+          "pixels": 0
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.1765039,
+          "pixels": 13996,
+          "color": "蓝"
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.1765039,
+          "pixels": 13996,
+          "color": "蓝"
+        }
+      ]
+    },
+    {
+      "label": "夹后复核",
+      "color": "蓝",
+      "at": 558.35,
+      "pass": true,
+      "frames": [
+        {
+          "aux": false,
+          "ok": false,
+          "mask": 0.8227891,
+          "pixels": 0
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.173457,
+          "pixels": 12244,
+          "color": "蓝"
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.173457,
+          "pixels": 12244,
+          "color": "蓝"
+        }
+      ]
+    },
+    {
+      "label": "下探前",
+      "color": "蓝",
+      "at": 599.665,
+      "pass": true,
+      "frames": [
+        {
+          "aux": false,
+          "ok": false,
+          "mask": 0.8269727,
+          "pixels": 0
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.1765039,
+          "pixels": 13995,
+          "color": "蓝"
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.1765039,
+          "pixels": 13995,
+          "color": "蓝"
+        }
+      ]
+    },
+    {
+      "label": "夹后复核",
+      "color": "蓝",
+      "at": 609.95,
+      "pass": true,
+      "frames": [
+        {
+          "aux": false,
+          "ok": false,
+          "mask": 0.8227891,
+          "pixels": 0
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.173457,
+          "pixels": 12244,
+          "color": "蓝"
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.173457,
+          "pixels": 12244,
+          "color": "蓝"
+        }
+      ]
+    },
+    {
+      "label": "下探前",
+      "color": "蓝",
+      "at": 646.875,
+      "pass": true,
+      "frames": [
+        {
+          "aux": false,
+          "ok": false,
+          "mask": 0.8269727,
+          "pixels": 0
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.1765039,
+          "pixels": 13996,
+          "color": "蓝"
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.1765039,
+          "pixels": 13996,
+          "color": "蓝"
+        }
+      ]
+    },
+    {
+      "label": "夹后复核",
+      "color": "蓝",
+      "at": 657.16,
+      "pass": true,
+      "frames": [
+        {
+          "aux": false,
+          "ok": false,
+          "mask": 0.8227891,
+          "pixels": 0
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.173457,
+          "pixels": 12244,
+          "color": "蓝"
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.173457,
+          "pixels": 12244,
+          "color": "蓝"
+        }
+      ]
+    },
+    {
+      "label": "下探前",
+      "color": "蓝",
+      "at": 698.475,
+      "pass": true,
+      "frames": [
+        {
+          "aux": false,
+          "ok": false,
+          "mask": 0.8269727,
+          "pixels": 0
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.1765039,
+          "pixels": 13995,
+          "color": "蓝"
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.1765039,
+          "pixels": 13995,
+          "color": "蓝"
+        }
+      ]
+    },
+    {
+      "label": "夹后复核",
+      "color": "蓝",
+      "at": 708.76,
+      "pass": true,
+      "frames": [
+        {
+          "aux": false,
+          "ok": false,
+          "mask": 0.8227891,
+          "pixels": 0
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.173457,
+          "pixels": 12244,
+          "color": "蓝"
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.173457,
+          "pixels": 12244,
+          "color": "蓝"
+        }
+      ]
+    },
+    {
+      "label": "下探前",
+      "color": "蓝",
+      "at": 745.685,
+      "pass": true,
+      "frames": [
+        {
+          "aux": false,
+          "ok": false,
+          "mask": 0.8269727,
+          "pixels": 0
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.1765039,
+          "pixels": 13996,
+          "color": "蓝"
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.1765039,
+          "pixels": 13996,
+          "color": "蓝"
+        }
+      ]
+    },
+    {
+      "label": "夹后复核",
+      "color": "蓝",
+      "at": 755.97,
+      "pass": true,
+      "frames": [
+        {
+          "aux": false,
+          "ok": false,
+          "mask": 0.8227891,
+          "pixels": 0
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.173457,
+          "pixels": 12244,
+          "color": "蓝"
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.173457,
+          "pixels": 12244,
+          "color": "蓝"
+        }
+      ]
+    },
+    {
+      "label": "下探前",
+      "color": "蓝",
+      "at": 797.285,
+      "pass": true,
+      "frames": [
+        {
+          "aux": false,
+          "ok": false,
+          "mask": 0.8269727,
+          "pixels": 0
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.1765039,
+          "pixels": 13995,
+          "color": "蓝"
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.1765039,
+          "pixels": 13995,
+          "color": "蓝"
+        }
+      ]
+    },
+    {
+      "label": "夹后复核",
+      "color": "蓝",
+      "at": 807.57,
+      "pass": true,
+      "frames": [
+        {
+          "aux": false,
+          "ok": false,
+          "mask": 0.8227891,
+          "pixels": 0
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.173457,
+          "pixels": 12244,
+          "color": "蓝"
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.173457,
+          "pixels": 12244,
+          "color": "蓝"
+        }
+      ]
+    },
+    {
+      "label": "下探前",
+      "color": "蓝",
+      "at": 844.495,
+      "pass": true,
+      "frames": [
+        {
+          "aux": false,
+          "ok": false,
+          "mask": 0.8269727,
+          "pixels": 0
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.1765039,
+          "pixels": 13996,
+          "color": "蓝"
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.1765039,
+          "pixels": 13996,
+          "color": "蓝"
+        }
+      ]
+    },
+    {
+      "label": "夹后复核",
+      "color": "蓝",
+      "at": 854.78,
+      "pass": true,
+      "frames": [
+        {
+          "aux": false,
+          "ok": false,
+          "mask": 0.8227891,
+          "pixels": 0
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.173457,
+          "pixels": 12244,
+          "color": "蓝"
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.173457,
+          "pixels": 12244,
+          "color": "蓝"
+        }
+      ]
+    },
+    {
+      "label": "下探前",
+      "color": "蓝",
+      "at": 896.095,
+      "pass": true,
+      "frames": [
+        {
+          "aux": false,
+          "ok": false,
+          "mask": 0.8269727,
+          "pixels": 0
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.1765039,
+          "pixels": 13995,
+          "color": "蓝"
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.1765039,
+          "pixels": 13995,
+          "color": "蓝"
+        }
+      ]
+    },
+    {
+      "label": "夹后复核",
+      "color": "蓝",
+      "at": 906.38,
+      "pass": true,
+      "frames": [
+        {
+          "aux": false,
+          "ok": false,
+          "mask": 0.8227891,
+          "pixels": 0
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.173457,
+          "pixels": 12244,
+          "color": "蓝"
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.173457,
+          "pixels": 12244,
+          "color": "蓝"
+        }
+      ]
+    },
+    {
+      "label": "下探前",
+      "color": "蓝",
+      "at": 943.305,
+      "pass": true,
+      "frames": [
+        {
+          "aux": false,
+          "ok": false,
+          "mask": 0.8269727,
+          "pixels": 0
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.1765039,
+          "pixels": 13996,
+          "color": "蓝"
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.1765039,
+          "pixels": 13996,
+          "color": "蓝"
+        }
+      ]
+    },
+    {
+      "label": "夹后复核",
+      "color": "蓝",
+      "at": 953.59,
+      "pass": true,
+      "frames": [
+        {
+          "aux": false,
+          "ok": false,
+          "mask": 0.8227891,
+          "pixels": 0
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.173457,
+          "pixels": 12244,
+          "color": "蓝"
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.173457,
+          "pixels": 12244,
+          "color": "蓝"
+        }
+      ]
+    },
+    {
+      "label": "下探前",
+      "color": "蓝",
+      "at": 994.905,
+      "pass": true,
+      "frames": [
+        {
+          "aux": false,
+          "ok": false,
+          "mask": 0.8269727,
+          "pixels": 0
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.1765039,
+          "pixels": 13995,
+          "color": "蓝"
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.1765039,
+          "pixels": 13995,
+          "color": "蓝"
+        }
+      ]
+    },
+    {
+      "label": "夹后复核",
+      "color": "蓝",
+      "at": 1005.19,
+      "pass": true,
+      "frames": [
+        {
+          "aux": false,
+          "ok": false,
+          "mask": 0.8227891,
+          "pixels": 0
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.173457,
+          "pixels": 12244,
+          "color": "蓝"
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.173457,
+          "pixels": 12244,
+          "color": "蓝"
+        }
+      ]
+    },
+    {
+      "label": "下探前",
+      "color": "蓝",
+      "at": 1042.115,
+      "pass": true,
+      "frames": [
+        {
+          "aux": false,
+          "ok": false,
+          "mask": 0.8269727,
+          "pixels": 0
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.1765039,
+          "pixels": 13996,
+          "color": "蓝"
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.1765039,
+          "pixels": 13996,
+          "color": "蓝"
+        }
+      ]
+    },
+    {
+      "label": "夹后复核",
+      "color": "蓝",
+      "at": 1052.4,
+      "pass": true,
+      "frames": [
+        {
+          "aux": false,
+          "ok": false,
+          "mask": 0.8227891,
+          "pixels": 0
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.173457,
+          "pixels": 12244,
+          "color": "蓝"
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.173457,
+          "pixels": 12244,
+          "color": "蓝"
+        }
+      ]
+    },
+    {
+      "label": "下探前",
+      "color": "蓝",
+      "at": 1093.715,
+      "pass": true,
+      "frames": [
+        {
+          "aux": false,
+          "ok": false,
+          "mask": 0.8269727,
+          "pixels": 0
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.1765039,
+          "pixels": 13995,
+          "color": "蓝"
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.1765039,
+          "pixels": 13995,
+          "color": "蓝"
+        }
+      ]
+    },
+    {
+      "label": "夹后复核",
+      "color": "蓝",
+      "at": 1104,
+      "pass": true,
+      "frames": [
+        {
+          "aux": false,
+          "ok": false,
+          "mask": 0.8227891,
+          "pixels": 0
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.173457,
+          "pixels": 12244,
+          "color": "蓝"
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.173457,
+          "pixels": 12244,
+          "color": "蓝"
+        }
+      ]
+    },
+    {
+      "label": "下探前",
+      "color": "蓝",
+      "at": 1140.925,
+      "pass": true,
+      "frames": [
+        {
+          "aux": false,
+          "ok": false,
+          "mask": 0.8269727,
+          "pixels": 0
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.1765039,
+          "pixels": 13996,
+          "color": "蓝"
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.1765039,
+          "pixels": 13996,
+          "color": "蓝"
+        }
+      ]
+    },
+    {
+      "label": "夹后复核",
+      "color": "蓝",
+      "at": 1151.21,
+      "pass": true,
+      "frames": [
+        {
+          "aux": false,
+          "ok": false,
+          "mask": 0.8227891,
+          "pixels": 0
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.173457,
+          "pixels": 12244,
+          "color": "蓝"
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.173457,
+          "pixels": 12244,
+          "color": "蓝"
+        }
+      ]
+    },
+    {
+      "label": "下探前",
+      "color": "蓝",
+      "at": 1192.525,
+      "pass": true,
+      "frames": [
+        {
+          "aux": false,
+          "ok": false,
+          "mask": 0.8269727,
+          "pixels": 0
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.1765039,
+          "pixels": 13995,
+          "color": "蓝"
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.1765039,
+          "pixels": 13995,
+          "color": "蓝"
+        }
+      ]
+    },
+    {
+      "label": "夹后复核",
+      "color": "蓝",
+      "at": 1202.81,
+      "pass": true,
+      "frames": [
+        {
+          "aux": false,
+          "ok": false,
+          "mask": 0.8227891,
+          "pixels": 0
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.173457,
+          "pixels": 12244,
+          "color": "蓝"
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.173457,
+          "pixels": 12244,
+          "color": "蓝"
+        }
+      ]
+    },
+    {
+      "label": "下探前",
+      "color": "蓝",
+      "at": 1239.735,
+      "pass": true,
+      "frames": [
+        {
+          "aux": false,
+          "ok": false,
+          "mask": 0.8269727,
+          "pixels": 0
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.1765039,
+          "pixels": 13996,
+          "color": "蓝"
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.1765039,
+          "pixels": 13996,
+          "color": "蓝"
+        }
+      ]
+    },
+    {
+      "label": "夹后复核",
+      "color": "蓝",
+      "at": 1250.02,
+      "pass": true,
+      "frames": [
+        {
+          "aux": false,
+          "ok": false,
+          "mask": 0.8227891,
+          "pixels": 0
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.173457,
+          "pixels": 12244,
+          "color": "蓝"
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.173457,
+          "pixels": 12244,
+          "color": "蓝"
+        }
+      ]
+    },
+    {
+      "label": "下探前",
+      "color": "蓝",
+      "at": 1291.335,
+      "pass": true,
+      "frames": [
+        {
+          "aux": false,
+          "ok": false,
+          "mask": 0.8269727,
+          "pixels": 0
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.1765039,
+          "pixels": 13995,
+          "color": "蓝"
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.1765039,
+          "pixels": 13995,
+          "color": "蓝"
+        }
+      ]
+    },
+    {
+      "label": "夹后复核",
+      "color": "蓝",
+      "at": 1301.62,
+      "pass": true,
+      "frames": [
+        {
+          "aux": false,
+          "ok": false,
+          "mask": 0.8227891,
+          "pixels": 0
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.173457,
+          "pixels": 12244,
+          "color": "蓝"
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.173457,
+          "pixels": 12244,
+          "color": "蓝"
+        }
+      ]
+    },
+    {
+      "label": "下探前",
+      "color": "蓝",
+      "at": 1338.545,
+      "pass": true,
+      "frames": [
+        {
+          "aux": false,
+          "ok": false,
+          "mask": 0.8269727,
+          "pixels": 0
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.1765039,
+          "pixels": 13996,
+          "color": "蓝"
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.1765039,
+          "pixels": 13996,
+          "color": "蓝"
+        }
+      ]
+    },
+    {
+      "label": "夹后复核",
+      "color": "蓝",
+      "at": 1348.83,
+      "pass": true,
+      "frames": [
+        {
+          "aux": false,
+          "ok": false,
+          "mask": 0.8227891,
+          "pixels": 0
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.173457,
+          "pixels": 12244,
+          "color": "蓝"
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.173457,
+          "pixels": 12244,
+          "color": "蓝"
+        }
+      ]
+    },
+    {
+      "label": "下探前",
+      "color": "蓝",
+      "at": 1390.145,
+      "pass": true,
+      "frames": [
+        {
+          "aux": false,
+          "ok": false,
+          "mask": 0.8269727,
+          "pixels": 0
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.1765039,
+          "pixels": 13995,
+          "color": "蓝"
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.1765039,
+          "pixels": 13995,
+          "color": "蓝"
+        }
+      ]
+    },
+    {
+      "label": "夹后复核",
+      "color": "蓝",
+      "at": 1400.43,
+      "pass": true,
+      "frames": [
+        {
+          "aux": false,
+          "ok": false,
+          "mask": 0.8227891,
+          "pixels": 0
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.173457,
+          "pixels": 12244,
+          "color": "蓝"
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.173457,
+          "pixels": 12244,
+          "color": "蓝"
+        }
+      ]
+    },
+    {
+      "label": "下探前",
+      "color": "蓝",
+      "at": 1437.355,
+      "pass": true,
+      "frames": [
+        {
+          "aux": false,
+          "ok": false,
+          "mask": 0.8269727,
+          "pixels": 0
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.1765039,
+          "pixels": 13996,
+          "color": "蓝"
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.1765039,
+          "pixels": 13996,
+          "color": "蓝"
+        }
+      ]
+    },
+    {
+      "label": "夹后复核",
+      "color": "蓝",
+      "at": 1447.64,
+      "pass": true,
+      "frames": [
+        {
+          "aux": false,
+          "ok": false,
+          "mask": 0.8227891,
+          "pixels": 0
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.173457,
+          "pixels": 12244,
+          "color": "蓝"
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.173457,
+          "pixels": 12244,
+          "color": "蓝"
+        }
+      ]
+    },
+    {
+      "label": "下探前",
+      "color": "蓝",
+      "at": 1488.955,
+      "pass": true,
+      "frames": [
+        {
+          "aux": false,
+          "ok": false,
+          "mask": 0.8269727,
+          "pixels": 0
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.1765039,
+          "pixels": 13995,
+          "color": "蓝"
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.1765039,
+          "pixels": 13995,
+          "color": "蓝"
+        }
+      ]
+    },
+    {
+      "label": "夹后复核",
+      "color": "蓝",
+      "at": 1499.24,
+      "pass": true,
+      "frames": [
+        {
+          "aux": false,
+          "ok": false,
+          "mask": 0.8227891,
+          "pixels": 0
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.173457,
+          "pixels": 12244,
+          "color": "蓝"
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.173457,
+          "pixels": 12244,
+          "color": "蓝"
+        }
+      ]
+    },
+    {
+      "label": "下探前",
+      "color": "蓝",
+      "at": 1536.165,
+      "pass": true,
+      "frames": [
+        {
+          "aux": false,
+          "ok": false,
+          "mask": 0.8269727,
+          "pixels": 0
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.1765039,
+          "pixels": 13996,
+          "color": "蓝"
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.1765039,
+          "pixels": 13996,
+          "color": "蓝"
+        }
+      ]
+    },
+    {
+      "label": "夹后复核",
+      "color": "蓝",
+      "at": 1546.45,
+      "pass": true,
+      "frames": [
+        {
+          "aux": false,
+          "ok": false,
+          "mask": 0.8227891,
+          "pixels": 0
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.173457,
+          "pixels": 12244,
+          "color": "蓝"
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.173457,
+          "pixels": 12244,
+          "color": "蓝"
+        }
+      ]
+    },
+    {
+      "label": "下探前",
+      "color": "蓝",
+      "at": 1584.135,
+      "pass": true,
+      "frames": [
+        {
+          "aux": false,
+          "ok": false,
+          "mask": 0.8267695,
+          "pixels": 0
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.1763047,
+          "pixels": 13997,
+          "color": "蓝"
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.1763047,
+          "pixels": 13997,
+          "color": "蓝"
+        }
+      ]
+    },
+    {
+      "label": "夹后复核",
+      "color": "蓝",
+      "at": 1594.33,
+      "pass": true,
+      "frames": [
+        {
+          "aux": false,
+          "ok": false,
+          "mask": 0.8227891,
+          "pixels": 0
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.1734453,
+          "pixels": 12245,
+          "color": "蓝"
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.1734453,
+          "pixels": 12245,
+          "color": "蓝"
+        }
+      ]
+    },
+    {
+      "label": "下探前",
+      "color": "蓝",
+      "at": 1610.265,
+      "pass": true,
+      "frames": [
+        {
+          "aux": false,
+          "ok": false,
+          "mask": 0.8269727,
+          "pixels": 0
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.1765039,
+          "pixels": 13996,
+          "color": "蓝"
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.1765039,
+          "pixels": 13996,
+          "color": "蓝"
+        }
+      ]
+    },
+    {
+      "label": "夹后复核",
+      "color": "蓝",
+      "at": 1620.55,
+      "pass": true,
+      "frames": [
+        {
+          "aux": false,
+          "ok": false,
+          "mask": 0.8227891,
+          "pixels": 0
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.173457,
+          "pixels": 12244,
+          "color": "蓝"
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.173457,
+          "pixels": 12244,
+          "color": "蓝"
+        }
+      ]
+    },
+    {
+      "label": "下探前",
+      "color": "蓝",
+      "at": 1657.475,
+      "pass": true,
+      "frames": [
+        {
+          "aux": false,
+          "ok": false,
+          "mask": 0.8269727,
+          "pixels": 0
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.1765039,
+          "pixels": 13996,
+          "color": "蓝"
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.1765039,
+          "pixels": 13996,
+          "color": "蓝"
+        }
+      ]
+    },
+    {
+      "label": "夹后复核",
+      "color": "蓝",
+      "at": 1667.76,
+      "pass": true,
+      "frames": [
+        {
+          "aux": false,
+          "ok": false,
+          "mask": 0.8227891,
+          "pixels": 0
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.173457,
+          "pixels": 12244,
+          "color": "蓝"
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.173457,
+          "pixels": 12244,
+          "color": "蓝"
+        }
+      ]
+    },
+    {
+      "label": "下探前",
+      "color": "蓝",
+      "at": 1709.075,
+      "pass": true,
+      "frames": [
+        {
+          "aux": false,
+          "ok": false,
+          "mask": 0.8269727,
+          "pixels": 0
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.1765039,
+          "pixels": 13995,
+          "color": "蓝"
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.1765039,
+          "pixels": 13995,
+          "color": "蓝"
+        }
+      ]
+    },
+    {
+      "label": "夹后复核",
+      "color": "蓝",
+      "at": 1719.36,
+      "pass": true,
+      "frames": [
+        {
+          "aux": false,
+          "ok": false,
+          "mask": 0.8227891,
+          "pixels": 0
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.173457,
+          "pixels": 12244,
+          "color": "蓝"
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.173457,
+          "pixels": 12244,
+          "color": "蓝"
+        }
+      ]
+    },
+    {
+      "label": "下探前",
+      "color": "蓝",
+      "at": 1756.285,
+      "pass": true,
+      "frames": [
+        {
+          "aux": false,
+          "ok": false,
+          "mask": 0.8269727,
+          "pixels": 0
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.1765039,
+          "pixels": 13996,
+          "color": "蓝"
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.1765039,
+          "pixels": 13996,
+          "color": "蓝"
+        }
+      ]
+    },
+    {
+      "label": "夹后复核",
+      "color": "蓝",
+      "at": 1766.57,
+      "pass": true,
+      "frames": [
+        {
+          "aux": false,
+          "ok": false,
+          "mask": 0.8227891,
+          "pixels": 0
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.173457,
+          "pixels": 12244,
+          "color": "蓝"
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.173457,
+          "pixels": 12244,
+          "color": "蓝"
+        }
+      ]
+    },
+    {
+      "label": "下探前",
+      "color": "蓝",
+      "at": 1807.885,
+      "pass": true,
+      "frames": [
+        {
+          "aux": false,
+          "ok": false,
+          "mask": 0.8269727,
+          "pixels": 0
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.1765039,
+          "pixels": 13995,
+          "color": "蓝"
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.1765039,
+          "pixels": 13995,
+          "color": "蓝"
+        }
+      ]
+    },
+    {
+      "label": "夹后复核",
+      "color": "蓝",
+      "at": 1818.17,
+      "pass": true,
+      "frames": [
+        {
+          "aux": false,
+          "ok": false,
+          "mask": 0.8227891,
+          "pixels": 0
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.173457,
+          "pixels": 12244,
+          "color": "蓝"
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.173457,
+          "pixels": 12244,
+          "color": "蓝"
+        }
+      ]
+    },
+    {
+      "label": "下探前",
+      "color": "蓝",
+      "at": 1855.095,
+      "pass": true,
+      "frames": [
+        {
+          "aux": false,
+          "ok": false,
+          "mask": 0.8269727,
+          "pixels": 0
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.1765039,
+          "pixels": 13996,
+          "color": "蓝"
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.1765039,
+          "pixels": 13996,
+          "color": "蓝"
+        }
+      ]
+    },
+    {
+      "label": "夹后复核",
+      "color": "蓝",
+      "at": 1865.38,
+      "pass": true,
+      "frames": [
+        {
+          "aux": false,
+          "ok": false,
+          "mask": 0.8227891,
+          "pixels": 0
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.173457,
+          "pixels": 12244,
+          "color": "蓝"
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.173457,
+          "pixels": 12244,
+          "color": "蓝"
+        }
+      ]
+    },
+    {
+      "label": "下探前",
+      "color": "蓝",
+      "at": 1906.695,
+      "pass": true,
+      "frames": [
+        {
+          "aux": false,
+          "ok": false,
+          "mask": 0.8269727,
+          "pixels": 0
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.1765039,
+          "pixels": 13995,
+          "color": "蓝"
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.1765039,
+          "pixels": 13995,
+          "color": "蓝"
+        }
+      ]
+    },
+    {
+      "label": "夹后复核",
+      "color": "蓝",
+      "at": 1916.98,
+      "pass": true,
+      "frames": [
+        {
+          "aux": false,
+          "ok": false,
+          "mask": 0.8227891,
+          "pixels": 0
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.173457,
+          "pixels": 12244,
+          "color": "蓝"
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.173457,
+          "pixels": 12244,
+          "color": "蓝"
+        }
+      ]
+    },
+    {
+      "label": "下探前",
+      "color": "蓝",
+      "at": 1953.905,
+      "pass": true,
+      "frames": [
+        {
+          "aux": false,
+          "ok": false,
+          "mask": 0.8269727,
+          "pixels": 0
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.1765039,
+          "pixels": 13996,
+          "color": "蓝"
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.1765039,
+          "pixels": 13996,
+          "color": "蓝"
+        }
+      ]
+    },
+    {
+      "label": "夹后复核",
+      "color": "蓝",
+      "at": 1964.19,
+      "pass": true,
+      "frames": [
+        {
+          "aux": false,
+          "ok": false,
+          "mask": 0.8227891,
+          "pixels": 0
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.173457,
+          "pixels": 12244,
+          "color": "蓝"
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.173457,
+          "pixels": 12244,
+          "color": "蓝"
+        }
+      ]
+    },
+    {
+      "label": "下探前",
+      "color": "蓝",
+      "at": 2005.505,
+      "pass": true,
+      "frames": [
+        {
+          "aux": false,
+          "ok": false,
+          "mask": 0.8269727,
+          "pixels": 0
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.1765039,
+          "pixels": 13995,
+          "color": "蓝"
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.1765039,
+          "pixels": 13995,
+          "color": "蓝"
+        }
+      ]
+    },
+    {
+      "label": "夹后复核",
+      "color": "蓝",
+      "at": 2015.79,
+      "pass": true,
+      "frames": [
+        {
+          "aux": false,
+          "ok": false,
+          "mask": 0.8227891,
+          "pixels": 0
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.173457,
+          "pixels": 12244,
+          "color": "蓝"
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.173457,
+          "pixels": 12244,
+          "color": "蓝"
+        }
+      ]
+    },
+    {
+      "label": "下探前",
+      "color": "蓝",
+      "at": 2052.715,
+      "pass": true,
+      "frames": [
+        {
+          "aux": false,
+          "ok": false,
+          "mask": 0.8269727,
+          "pixels": 0
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.1765039,
+          "pixels": 13996,
+          "color": "蓝"
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.1765039,
+          "pixels": 13996,
+          "color": "蓝"
+        }
+      ]
+    },
+    {
+      "label": "夹后复核",
+      "color": "蓝",
+      "at": 2063,
+      "pass": true,
+      "frames": [
+        {
+          "aux": false,
+          "ok": false,
+          "mask": 0.8227891,
+          "pixels": 0
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.173457,
+          "pixels": 12244,
+          "color": "蓝"
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.173457,
+          "pixels": 12244,
+          "color": "蓝"
+        }
+      ]
+    },
+    {
+      "label": "下探前",
+      "color": "蓝",
+      "at": 2104.315,
+      "pass": true,
+      "frames": [
+        {
+          "aux": false,
+          "ok": false,
+          "mask": 0.8269727,
+          "pixels": 0
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.1765039,
+          "pixels": 13995,
+          "color": "蓝"
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.1765039,
+          "pixels": 13995,
+          "color": "蓝"
+        }
+      ]
+    },
+    {
+      "label": "夹后复核",
+      "color": "蓝",
+      "at": 2114.6,
+      "pass": true,
+      "frames": [
+        {
+          "aux": false,
+          "ok": false,
+          "mask": 0.8227891,
+          "pixels": 0
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.173457,
+          "pixels": 12244,
+          "color": "蓝"
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.173457,
+          "pixels": 12244,
+          "color": "蓝"
+        }
+      ]
+    },
+    {
+      "label": "下探前",
+      "color": "蓝",
+      "at": 2151.525,
+      "pass": true,
+      "frames": [
+        {
+          "aux": false,
+          "ok": false,
+          "mask": 0.8269727,
+          "pixels": 0
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.1765039,
+          "pixels": 13996,
+          "color": "蓝"
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.1765039,
+          "pixels": 13996,
+          "color": "蓝"
+        }
+      ]
+    },
+    {
+      "label": "夹后复核",
+      "color": "蓝",
+      "at": 2161.81,
+      "pass": true,
+      "frames": [
+        {
+          "aux": false,
+          "ok": false,
+          "mask": 0.8227891,
+          "pixels": 0
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.173457,
+          "pixels": 12244,
+          "color": "蓝"
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.173457,
+          "pixels": 12244,
+          "color": "蓝"
+        }
+      ]
+    },
+    {
+      "label": "下探前",
+      "color": "蓝",
+      "at": 2203.125,
+      "pass": true,
+      "frames": [
+        {
+          "aux": false,
+          "ok": false,
+          "mask": 0.8269727,
+          "pixels": 0
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.1765039,
+          "pixels": 13995,
+          "color": "蓝"
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.1765039,
+          "pixels": 13995,
+          "color": "蓝"
+        }
+      ]
+    },
+    {
+      "label": "夹后复核",
+      "color": "蓝",
+      "at": 2213.41,
+      "pass": true,
+      "frames": [
+        {
+          "aux": false,
+          "ok": false,
+          "mask": 0.8227891,
+          "pixels": 0
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.173457,
+          "pixels": 12244,
+          "color": "蓝"
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.173457,
+          "pixels": 12244,
+          "color": "蓝"
+        }
+      ]
+    },
+    {
+      "label": "下探前",
+      "color": "蓝",
+      "at": 2250.335,
+      "pass": true,
+      "frames": [
+        {
+          "aux": false,
+          "ok": false,
+          "mask": 0.8269727,
+          "pixels": 0
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.1765039,
+          "pixels": 13996,
+          "color": "蓝"
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.1765039,
+          "pixels": 13996,
+          "color": "蓝"
+        }
+      ]
+    },
+    {
+      "label": "夹后复核",
+      "color": "蓝",
+      "at": 2260.62,
+      "pass": true,
+      "frames": [
+        {
+          "aux": false,
+          "ok": false,
+          "mask": 0.8227891,
+          "pixels": 0
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.173457,
+          "pixels": 12244,
+          "color": "蓝"
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.173457,
+          "pixels": 12244,
+          "color": "蓝"
+        }
+      ]
+    },
+    {
+      "label": "下探前",
+      "color": "蓝",
+      "at": 2301.935,
+      "pass": true,
+      "frames": [
+        {
+          "aux": false,
+          "ok": false,
+          "mask": 0.8269727,
+          "pixels": 0
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.1765039,
+          "pixels": 13995,
+          "color": "蓝"
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.1765039,
+          "pixels": 13995,
+          "color": "蓝"
+        }
+      ]
+    },
+    {
+      "label": "夹后复核",
+      "color": "蓝",
+      "at": 2312.22,
+      "pass": true,
+      "frames": [
+        {
+          "aux": false,
+          "ok": false,
+          "mask": 0.8227891,
+          "pixels": 0
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.173457,
+          "pixels": 12244,
+          "color": "蓝"
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.173457,
+          "pixels": 12244,
+          "color": "蓝"
+        }
+      ]
+    },
+    {
+      "label": "下探前",
+      "color": "蓝",
+      "at": 2349.145,
+      "pass": true,
+      "frames": [
+        {
+          "aux": false,
+          "ok": false,
+          "mask": 0.8269727,
+          "pixels": 0
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.1765039,
+          "pixels": 13996,
+          "color": "蓝"
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.1765039,
+          "pixels": 13996,
+          "color": "蓝"
+        }
+      ]
+    },
+    {
+      "label": "夹后复核",
+      "color": "蓝",
+      "at": 2359.43,
+      "pass": true,
+      "frames": [
+        {
+          "aux": false,
+          "ok": false,
+          "mask": 0.8227891,
+          "pixels": 0
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.173457,
+          "pixels": 12244,
+          "color": "蓝"
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.173457,
+          "pixels": 12244,
+          "color": "蓝"
+        }
+      ]
+    },
+    {
+      "label": "下探前",
+      "color": "蓝",
+      "at": 2400.745,
+      "pass": true,
+      "frames": [
+        {
+          "aux": false,
+          "ok": false,
+          "mask": 0.8269727,
+          "pixels": 0
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.1765039,
+          "pixels": 13995,
+          "color": "蓝"
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.1765039,
+          "pixels": 13995,
+          "color": "蓝"
+        }
+      ]
+    },
+    {
+      "label": "夹后复核",
+      "color": "蓝",
+      "at": 2411.03,
+      "pass": true,
+      "frames": [
+        {
+          "aux": false,
+          "ok": false,
+          "mask": 0.8227891,
+          "pixels": 0
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.173457,
+          "pixels": 12244,
+          "color": "蓝"
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.173457,
+          "pixels": 12244,
+          "color": "蓝"
+        }
+      ]
+    },
+    {
+      "label": "下探前",
+      "color": "蓝",
+      "at": 2447.955,
+      "pass": true,
+      "frames": [
+        {
+          "aux": false,
+          "ok": false,
+          "mask": 0.8269727,
+          "pixels": 0
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.1765039,
+          "pixels": 13996,
+          "color": "蓝"
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.1765039,
+          "pixels": 13996,
+          "color": "蓝"
+        }
+      ]
+    },
+    {
+      "label": "夹后复核",
+      "color": "蓝",
+      "at": 2458.24,
+      "pass": true,
+      "frames": [
+        {
+          "aux": false,
+          "ok": false,
+          "mask": 0.8227891,
+          "pixels": 0
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.173457,
+          "pixels": 12244,
+          "color": "蓝"
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.173457,
+          "pixels": 12244,
+          "color": "蓝"
+        }
+      ]
+    },
+    {
+      "label": "下探前",
+      "color": "蓝",
+      "at": 2499.555,
+      "pass": true,
+      "frames": [
+        {
+          "aux": false,
+          "ok": false,
+          "mask": 0.8269727,
+          "pixels": 0
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.1765039,
+          "pixels": 13995,
+          "color": "蓝"
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.1765039,
+          "pixels": 13995,
+          "color": "蓝"
+        }
+      ]
+    },
+    {
+      "label": "夹后复核",
+      "color": "蓝",
+      "at": 2509.84,
+      "pass": true,
+      "frames": [
+        {
+          "aux": false,
+          "ok": false,
+          "mask": 0.8227891,
+          "pixels": 0
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.173457,
+          "pixels": 12244,
+          "color": "蓝"
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.173457,
+          "pixels": 12244,
+          "color": "蓝"
+        }
+      ]
+    },
+    {
+      "label": "下探前",
+      "color": "蓝",
+      "at": 2546.765,
+      "pass": true,
+      "frames": [
+        {
+          "aux": false,
+          "ok": false,
+          "mask": 0.8269727,
+          "pixels": 0
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.1765039,
+          "pixels": 13996,
+          "color": "蓝"
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.1765039,
+          "pixels": 13996,
+          "color": "蓝"
+        }
+      ]
+    },
+    {
+      "label": "夹后复核",
+      "color": "蓝",
+      "at": 2557.05,
+      "pass": true,
+      "frames": [
+        {
+          "aux": false,
+          "ok": false,
+          "mask": 0.8227891,
+          "pixels": 0
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.173457,
+          "pixels": 12244,
+          "color": "蓝"
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.173457,
+          "pixels": 12244,
+          "color": "蓝"
+        }
+      ]
+    },
+    {
+      "label": "下探前",
+      "color": "蓝",
+      "at": 2598.365,
+      "pass": true,
+      "frames": [
+        {
+          "aux": false,
+          "ok": false,
+          "mask": 0.8269727,
+          "pixels": 0
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.1765039,
+          "pixels": 13995,
+          "color": "蓝"
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.1765039,
+          "pixels": 13995,
+          "color": "蓝"
+        }
+      ]
+    },
+    {
+      "label": "夹后复核",
+      "color": "蓝",
+      "at": 2608.65,
+      "pass": true,
+      "frames": [
+        {
+          "aux": false,
+          "ok": false,
+          "mask": 0.8227891,
+          "pixels": 0
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.173457,
+          "pixels": 12244,
+          "color": "蓝"
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.173457,
+          "pixels": 12244,
+          "color": "蓝"
+        }
+      ]
+    },
+    {
+      "label": "下探前",
+      "color": "蓝",
+      "at": 2645.575,
+      "pass": true,
+      "frames": [
+        {
+          "aux": false,
+          "ok": false,
+          "mask": 0.8269727,
+          "pixels": 0
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.1765039,
+          "pixels": 13996,
+          "color": "蓝"
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.1765039,
+          "pixels": 13996,
+          "color": "蓝"
+        }
+      ]
+    },
+    {
+      "label": "夹后复核",
+      "color": "蓝",
+      "at": 2655.86,
+      "pass": true,
+      "frames": [
+        {
+          "aux": false,
+          "ok": false,
+          "mask": 0.8227891,
+          "pixels": 0
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.173457,
+          "pixels": 12244,
+          "color": "蓝"
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.173457,
+          "pixels": 12244,
+          "color": "蓝"
+        }
+      ]
+    },
+    {
+      "label": "下探前",
+      "color": "蓝",
+      "at": 2697.175,
+      "pass": true,
+      "frames": [
+        {
+          "aux": false,
+          "ok": false,
+          "mask": 0.8269727,
+          "pixels": 0
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.1765039,
+          "pixels": 13995,
+          "color": "蓝"
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.1765039,
+          "pixels": 13995,
+          "color": "蓝"
+        }
+      ]
+    },
+    {
+      "label": "夹后复核",
+      "color": "蓝",
+      "at": 2707.46,
+      "pass": true,
+      "frames": [
+        {
+          "aux": false,
+          "ok": false,
+          "mask": 0.8227891,
+          "pixels": 0
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.173457,
+          "pixels": 12244,
+          "color": "蓝"
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.173457,
+          "pixels": 12244,
+          "color": "蓝"
+        }
+      ]
+    },
+    {
+      "label": "下探前",
+      "color": "蓝",
+      "at": 2744.385,
+      "pass": true,
+      "frames": [
+        {
+          "aux": false,
+          "ok": false,
+          "mask": 0.8269727,
+          "pixels": 0
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.1765039,
+          "pixels": 13996,
+          "color": "蓝"
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.1765039,
+          "pixels": 13996,
+          "color": "蓝"
+        }
+      ]
+    },
+    {
+      "label": "夹后复核",
+      "color": "蓝",
+      "at": 2754.67,
+      "pass": true,
+      "frames": [
+        {
+          "aux": false,
+          "ok": false,
+          "mask": 0.8227891,
+          "pixels": 0
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.173457,
+          "pixels": 12244,
+          "color": "蓝"
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.173457,
+          "pixels": 12244,
+          "color": "蓝"
+        }
+      ]
+    },
+    {
+      "label": "下探前",
+      "color": "蓝",
+      "at": 2795.985,
+      "pass": true,
+      "frames": [
+        {
+          "aux": false,
+          "ok": false,
+          "mask": 0.8269727,
+          "pixels": 0
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.1765039,
+          "pixels": 13995,
+          "color": "蓝"
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.1765039,
+          "pixels": 13995,
+          "color": "蓝"
+        }
+      ]
+    },
+    {
+      "label": "夹后复核",
+      "color": "蓝",
+      "at": 2806.27,
+      "pass": true,
+      "frames": [
+        {
+          "aux": false,
+          "ok": false,
+          "mask": 0.8227891,
+          "pixels": 0
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.173457,
+          "pixels": 12244,
+          "color": "蓝"
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.173457,
+          "pixels": 12244,
+          "color": "蓝"
+        }
+      ]
+    },
+    {
+      "label": "下探前",
+      "color": "蓝",
+      "at": 2843.195,
+      "pass": true,
+      "frames": [
+        {
+          "aux": false,
+          "ok": false,
+          "mask": 0.8269727,
+          "pixels": 0
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.1765039,
+          "pixels": 13996,
+          "color": "蓝"
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.1765039,
+          "pixels": 13996,
+          "color": "蓝"
+        }
+      ]
+    },
+    {
+      "label": "夹后复核",
+      "color": "蓝",
+      "at": 2853.48,
+      "pass": true,
+      "frames": [
+        {
+          "aux": false,
+          "ok": false,
+          "mask": 0.8227891,
+          "pixels": 0
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.173457,
+          "pixels": 12244,
+          "color": "蓝"
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.173457,
+          "pixels": 12244,
+          "color": "蓝"
+        }
+      ]
+    },
+    {
+      "label": "下探前",
+      "color": "蓝",
+      "at": 2894.795,
+      "pass": true,
+      "frames": [
+        {
+          "aux": false,
+          "ok": false,
+          "mask": 0.8269727,
+          "pixels": 0
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.1765039,
+          "pixels": 13995,
+          "color": "蓝"
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.1765039,
+          "pixels": 13995,
+          "color": "蓝"
+        }
+      ]
+    },
+    {
+      "label": "夹后复核",
+      "color": "蓝",
+      "at": 2905.08,
+      "pass": true,
+      "frames": [
+        {
+          "aux": false,
+          "ok": false,
+          "mask": 0.8227891,
+          "pixels": 0
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.173457,
+          "pixels": 12244,
+          "color": "蓝"
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.173457,
+          "pixels": 12244,
+          "color": "蓝"
+        }
+      ]
+    },
+    {
+      "label": "下探前",
+      "color": "蓝",
+      "at": 2942.005,
+      "pass": true,
+      "frames": [
+        {
+          "aux": false,
+          "ok": false,
+          "mask": 0.8269727,
+          "pixels": 0
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.1765039,
+          "pixels": 13996,
+          "color": "蓝"
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.1765039,
+          "pixels": 13996,
+          "color": "蓝"
+        }
+      ]
+    },
+    {
+      "label": "夹后复核",
+      "color": "蓝",
+      "at": 2952.29,
+      "pass": true,
+      "frames": [
+        {
+          "aux": false,
+          "ok": false,
+          "mask": 0.8227891,
+          "pixels": 0
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.173457,
+          "pixels": 12244,
+          "color": "蓝"
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.173457,
+          "pixels": 12244,
+          "color": "蓝"
+        }
+      ]
+    },
+    {
+      "label": "下探前",
+      "color": "蓝",
+      "at": 2993.605,
+      "pass": true,
+      "frames": [
+        {
+          "aux": false,
+          "ok": false,
+          "mask": 0.8269727,
+          "pixels": 0
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.1765039,
+          "pixels": 13995,
+          "color": "蓝"
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.1765039,
+          "pixels": 13995,
+          "color": "蓝"
+        }
+      ]
+    },
+    {
+      "label": "夹后复核",
+      "color": "蓝",
+      "at": 3003.89,
+      "pass": true,
+      "frames": [
+        {
+          "aux": false,
+          "ok": false,
+          "mask": 0.8227891,
+          "pixels": 0
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.173457,
+          "pixels": 12244,
+          "color": "蓝"
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.173457,
+          "pixels": 12244,
+          "color": "蓝"
+        }
+      ]
+    },
+    {
+      "label": "下探前",
+      "color": "蓝",
+      "at": 3040.815,
+      "pass": true,
+      "frames": [
+        {
+          "aux": false,
+          "ok": false,
+          "mask": 0.8269727,
+          "pixels": 0
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.1765039,
+          "pixels": 13996,
+          "color": "蓝"
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.1765039,
+          "pixels": 13996,
+          "color": "蓝"
+        }
+      ]
+    },
+    {
+      "label": "夹后复核",
+      "color": "蓝",
+      "at": 3051.1,
+      "pass": true,
+      "frames": [
+        {
+          "aux": false,
+          "ok": false,
+          "mask": 0.8227891,
+          "pixels": 0
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.173457,
+          "pixels": 12244,
+          "color": "蓝"
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.173457,
+          "pixels": 12244,
+          "color": "蓝"
+        }
+      ]
+    },
+    {
+      "label": "下探前",
+      "color": "蓝",
+      "at": 3092.415,
+      "pass": true,
+      "frames": [
+        {
+          "aux": false,
+          "ok": false,
+          "mask": 0.8269727,
+          "pixels": 0
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.1765039,
+          "pixels": 13995,
+          "color": "蓝"
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.1765039,
+          "pixels": 13995,
+          "color": "蓝"
+        }
+      ]
+    },
+    {
+      "label": "夹后复核",
+      "color": "蓝",
+      "at": 3102.7,
+      "pass": true,
+      "frames": [
+        {
+          "aux": false,
+          "ok": false,
+          "mask": 0.8227891,
+          "pixels": 0
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.173457,
+          "pixels": 12244,
+          "color": "蓝"
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.173457,
+          "pixels": 12244,
+          "color": "蓝"
+        }
+      ]
+    },
+    {
+      "label": "下探前",
+      "color": "蓝",
+      "at": 3140.425,
+      "pass": true,
+      "frames": [
+        {
+          "aux": false,
+          "ok": false,
+          "mask": 0.8269727,
+          "pixels": 0
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.1765039,
+          "pixels": 13996,
+          "color": "蓝"
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.1765039,
+          "pixels": 13996,
+          "color": "蓝"
+        }
+      ]
+    },
+    {
+      "label": "夹后复核",
+      "color": "蓝",
+      "at": 3150.71,
+      "pass": true,
+      "frames": [
+        {
+          "aux": false,
+          "ok": false,
+          "mask": 0.8227891,
+          "pixels": 0
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.173457,
+          "pixels": 12244,
+          "color": "蓝"
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.173457,
+          "pixels": 12244,
+          "color": "蓝"
+        }
+      ]
+    },
+    {
+      "label": "下探前",
+      "color": "蓝",
+      "at": 3192.025,
+      "pass": true,
+      "frames": [
+        {
+          "aux": false,
+          "ok": false,
+          "mask": 0.8269727,
+          "pixels": 0
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.1765039,
+          "pixels": 13995,
+          "color": "蓝"
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.1765039,
+          "pixels": 13995,
+          "color": "蓝"
+        }
+      ]
+    },
+    {
+      "label": "夹后复核",
+      "color": "蓝",
+      "at": 3202.31,
+      "pass": true,
+      "frames": [
+        {
+          "aux": false,
+          "ok": false,
+          "mask": 0.8227891,
+          "pixels": 0
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.173457,
+          "pixels": 12244,
+          "color": "蓝"
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.173457,
+          "pixels": 12244,
+          "color": "蓝"
+        }
+      ]
+    },
+    {
+      "label": "下探前",
+      "color": "蓝",
+      "at": 3239.235,
+      "pass": true,
+      "frames": [
+        {
+          "aux": false,
+          "ok": false,
+          "mask": 0.8269727,
+          "pixels": 0
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.1765039,
+          "pixels": 13996,
+          "color": "蓝"
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.1765039,
+          "pixels": 13996,
+          "color": "蓝"
+        }
+      ]
+    },
+    {
+      "label": "夹后复核",
+      "color": "蓝",
+      "at": 3249.52,
+      "pass": true,
+      "frames": [
+        {
+          "aux": false,
+          "ok": false,
+          "mask": 0.8227891,
+          "pixels": 0
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.173457,
+          "pixels": 12244,
+          "color": "蓝"
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.173457,
+          "pixels": 12244,
+          "color": "蓝"
+        }
+      ]
+    },
+    {
+      "label": "下探前",
+      "color": "蓝",
+      "at": 3290.835,
+      "pass": true,
+      "frames": [
+        {
+          "aux": false,
+          "ok": false,
+          "mask": 0.8269727,
+          "pixels": 0
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.1765039,
+          "pixels": 13995,
+          "color": "蓝"
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.1765039,
+          "pixels": 13995,
+          "color": "蓝"
+        }
+      ]
+    },
+    {
+      "label": "夹后复核",
+      "color": "蓝",
+      "at": 3301.12,
+      "pass": true,
+      "frames": [
+        {
+          "aux": false,
+          "ok": false,
+          "mask": 0.8227891,
+          "pixels": 0
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.173457,
+          "pixels": 12244,
+          "color": "蓝"
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.173457,
+          "pixels": 12244,
+          "color": "蓝"
+        }
+      ]
+    },
+    {
+      "label": "下探前",
+      "color": "蓝",
+      "at": 3338.045,
+      "pass": true,
+      "frames": [
+        {
+          "aux": false,
+          "ok": false,
+          "mask": 0.8269727,
+          "pixels": 0
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.1765039,
+          "pixels": 13996,
+          "color": "蓝"
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.1765039,
+          "pixels": 13996,
+          "color": "蓝"
+        }
+      ]
+    },
+    {
+      "label": "夹后复核",
+      "color": "蓝",
+      "at": 3348.33,
+      "pass": true,
+      "frames": [
+        {
+          "aux": false,
+          "ok": false,
+          "mask": 0.8227891,
+          "pixels": 0
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.173457,
+          "pixels": 12244,
+          "color": "蓝"
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.173457,
+          "pixels": 12244,
+          "color": "蓝"
+        }
+      ]
+    },
+    {
+      "label": "下探前",
+      "color": "蓝",
+      "at": 3389.6450001,
+      "pass": true,
+      "frames": [
+        {
+          "aux": false,
+          "ok": false,
+          "mask": 0.8269727,
+          "pixels": 0
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.1765039,
+          "pixels": 13995,
+          "color": "蓝"
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.1765039,
+          "pixels": 13995,
+          "color": "蓝"
+        }
+      ]
+    },
+    {
+      "label": "夹后复核",
+      "color": "蓝",
+      "at": 3399.9300001,
+      "pass": true,
+      "frames": [
+        {
+          "aux": false,
+          "ok": false,
+          "mask": 0.8227891,
+          "pixels": 0
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.173457,
+          "pixels": 12244,
+          "color": "蓝"
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.173457,
+          "pixels": 12244,
+          "color": "蓝"
+        }
+      ]
+    },
+    {
+      "label": "下探前",
+      "color": "蓝",
+      "at": 3436.8550001,
+      "pass": true,
+      "frames": [
+        {
+          "aux": false,
+          "ok": false,
+          "mask": 0.8269727,
+          "pixels": 0
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.1765039,
+          "pixels": 13996,
+          "color": "蓝"
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.1765039,
+          "pixels": 13996,
+          "color": "蓝"
+        }
+      ]
+    },
+    {
+      "label": "夹后复核",
+      "color": "蓝",
+      "at": 3447.1400001,
+      "pass": true,
+      "frames": [
+        {
+          "aux": false,
+          "ok": false,
+          "mask": 0.8227891,
+          "pixels": 0
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.173457,
+          "pixels": 12244,
+          "color": "蓝"
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.173457,
+          "pixels": 12244,
+          "color": "蓝"
+        }
+      ]
+    },
+    {
+      "label": "下探前",
+      "color": "蓝",
+      "at": 3488.4550001,
+      "pass": true,
+      "frames": [
+        {
+          "aux": false,
+          "ok": false,
+          "mask": 0.8269727,
+          "pixels": 0
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.1765039,
+          "pixels": 13995,
+          "color": "蓝"
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.1765039,
+          "pixels": 13995,
+          "color": "蓝"
+        }
+      ]
+    },
+    {
+      "label": "夹后复核",
+      "color": "蓝",
+      "at": 3498.7400001,
+      "pass": true,
+      "frames": [
+        {
+          "aux": false,
+          "ok": false,
+          "mask": 0.8227891,
+          "pixels": 0
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.173457,
+          "pixels": 12244,
+          "color": "蓝"
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.173457,
+          "pixels": 12244,
+          "color": "蓝"
+        }
+      ]
+    },
+    {
+      "label": "下探前",
+      "color": "蓝",
+      "at": 3535.6650001,
+      "pass": true,
+      "frames": [
+        {
+          "aux": false,
+          "ok": false,
+          "mask": 0.8269727,
+          "pixels": 0
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.1765039,
+          "pixels": 13996,
+          "color": "蓝"
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.1765039,
+          "pixels": 13996,
+          "color": "蓝"
+        }
+      ]
+    },
+    {
+      "label": "夹后复核",
+      "color": "蓝",
+      "at": 3545.9500001,
+      "pass": true,
+      "frames": [
+        {
+          "aux": false,
+          "ok": false,
+          "mask": 0.8227891,
+          "pixels": 0
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.173457,
+          "pixels": 12244,
+          "color": "蓝"
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.173457,
+          "pixels": 12244,
+          "color": "蓝"
+        }
+      ]
+    },
+    {
+      "label": "下探前",
+      "color": "蓝",
+      "at": 3587.2650001,
+      "pass": true,
+      "frames": [
+        {
+          "aux": false,
+          "ok": false,
+          "mask": 0.8269727,
+          "pixels": 0
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.1765039,
+          "pixels": 13995,
+          "color": "蓝"
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.1765039,
+          "pixels": 13995,
+          "color": "蓝"
+        }
+      ]
+    },
+    {
+      "label": "夹后复核",
+      "color": "蓝",
+      "at": 3597.5500001,
+      "pass": true,
+      "frames": [
+        {
+          "aux": false,
+          "ok": false,
+          "mask": 0.8227891,
+          "pixels": 0
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.173457,
+          "pixels": 12244,
+          "color": "蓝"
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.173457,
+          "pixels": 12244,
+          "color": "蓝"
+        }
+      ]
+    },
+    {
+      "label": "下探前",
+      "color": "蓝",
+      "at": 3634.4750001,
+      "pass": true,
+      "frames": [
+        {
+          "aux": false,
+          "ok": false,
+          "mask": 0.8269727,
+          "pixels": 0
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.1765039,
+          "pixels": 13996,
+          "color": "蓝"
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.1765039,
+          "pixels": 13996,
+          "color": "蓝"
+        }
+      ]
+    },
+    {
+      "label": "夹后复核",
+      "color": "蓝",
+      "at": 3644.7600001,
+      "pass": true,
+      "frames": [
+        {
+          "aux": false,
+          "ok": false,
+          "mask": 0.8227891,
+          "pixels": 0
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.173457,
+          "pixels": 12244,
+          "color": "蓝"
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.173457,
+          "pixels": 12244,
+          "color": "蓝"
+        }
+      ]
+    },
+    {
+      "label": "下探前",
+      "color": "蓝",
+      "at": 3686.0750001,
+      "pass": true,
+      "frames": [
+        {
+          "aux": false,
+          "ok": false,
+          "mask": 0.8269727,
+          "pixels": 0
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.1765039,
+          "pixels": 13995,
+          "color": "蓝"
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.1765039,
+          "pixels": 13995,
+          "color": "蓝"
+        }
+      ]
+    },
+    {
+      "label": "夹后复核",
+      "color": "蓝",
+      "at": 3696.3600001,
+      "pass": true,
+      "frames": [
+        {
+          "aux": false,
+          "ok": false,
+          "mask": 0.8227891,
+          "pixels": 0
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.173457,
+          "pixels": 12244,
+          "color": "蓝"
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.173457,
+          "pixels": 12244,
+          "color": "蓝"
+        }
+      ]
+    },
+    {
+      "label": "下探前",
+      "color": "蓝",
+      "at": 3733.2850001,
+      "pass": true,
+      "frames": [
+        {
+          "aux": false,
+          "ok": false,
+          "mask": 0.8269727,
+          "pixels": 0
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.1765039,
+          "pixels": 13996,
+          "color": "蓝"
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.1765039,
+          "pixels": 13996,
+          "color": "蓝"
+        }
+      ]
+    },
+    {
+      "label": "夹后复核",
+      "color": "蓝",
+      "at": 3743.5700001,
+      "pass": true,
+      "frames": [
+        {
+          "aux": false,
+          "ok": false,
+          "mask": 0.8227891,
+          "pixels": 0
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.173457,
+          "pixels": 12244,
+          "color": "蓝"
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.173457,
+          "pixels": 12244,
+          "color": "蓝"
+        }
+      ]
+    },
+    {
+      "label": "下探前",
+      "color": "蓝",
+      "at": 3784.8850001,
+      "pass": true,
+      "frames": [
+        {
+          "aux": false,
+          "ok": false,
+          "mask": 0.8269727,
+          "pixels": 0
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.1765039,
+          "pixels": 13995,
+          "color": "蓝"
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.1765039,
+          "pixels": 13995,
+          "color": "蓝"
+        }
+      ]
+    },
+    {
+      "label": "夹后复核",
+      "color": "蓝",
+      "at": 3795.1700001,
+      "pass": true,
+      "frames": [
+        {
+          "aux": false,
+          "ok": false,
+          "mask": 0.8227891,
+          "pixels": 0
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.173457,
+          "pixels": 12244,
+          "color": "蓝"
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.173457,
+          "pixels": 12244,
+          "color": "蓝"
+        }
+      ]
+    },
+    {
+      "label": "下探前",
+      "color": "蓝",
+      "at": 3832.0950001,
+      "pass": true,
+      "frames": [
+        {
+          "aux": false,
+          "ok": false,
+          "mask": 0.8269727,
+          "pixels": 0
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.1765039,
+          "pixels": 13996,
+          "color": "蓝"
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.1765039,
+          "pixels": 13996,
+          "color": "蓝"
+        }
+      ]
+    },
+    {
+      "label": "夹后复核",
+      "color": "蓝",
+      "at": 3842.3800001,
+      "pass": true,
+      "frames": [
+        {
+          "aux": false,
+          "ok": false,
+          "mask": 0.8227891,
+          "pixels": 0
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.173457,
+          "pixels": 12244,
+          "color": "蓝"
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.173457,
+          "pixels": 12244,
+          "color": "蓝"
+        }
+      ]
+    },
+    {
+      "label": "下探前",
+      "color": "蓝",
+      "at": 3883.6950001,
+      "pass": true,
+      "frames": [
+        {
+          "aux": false,
+          "ok": false,
+          "mask": 0.8269727,
+          "pixels": 0
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.1765039,
+          "pixels": 13995,
+          "color": "蓝"
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.1765039,
+          "pixels": 13995,
+          "color": "蓝"
+        }
+      ]
+    },
+    {
+      "label": "夹后复核",
+      "color": "蓝",
+      "at": 3893.9800001,
+      "pass": true,
+      "frames": [
+        {
+          "aux": false,
+          "ok": false,
+          "mask": 0.8227891,
+          "pixels": 0
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.173457,
+          "pixels": 12244,
+          "color": "蓝"
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.173457,
+          "pixels": 12244,
+          "color": "蓝"
+        }
+      ]
+    },
+    {
+      "label": "下探前",
+      "color": "蓝",
+      "at": 3930.9050001,
+      "pass": true,
+      "frames": [
+        {
+          "aux": false,
+          "ok": false,
+          "mask": 0.8269727,
+          "pixels": 0
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.1765039,
+          "pixels": 13996,
+          "color": "蓝"
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.1765039,
+          "pixels": 13996,
+          "color": "蓝"
+        }
+      ]
+    },
+    {
+      "label": "夹后复核",
+      "color": "蓝",
+      "at": 3941.1900001,
+      "pass": true,
+      "frames": [
+        {
+          "aux": false,
+          "ok": false,
+          "mask": 0.8227891,
+          "pixels": 0
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.173457,
+          "pixels": 12244,
+          "color": "蓝"
+        },
+        {
+          "aux": true,
+          "ok": true,
+          "mask": 0.173457,
+          "pixels": 12244,
+          "color": "蓝"
+        }
+      ]
+    }
+  ],
+  "events": [
+    {
+      "time": 3399.93,
+      "step": 4,
+      "text": "夹后复核通过 · 辅助相机"
+    },
+    {
+      "time": 3400.33,
+      "step": 5,
+      "text": "配送至书房收货区"
+    },
+    {
+      "time": 3425.415,
+      "step": 5,
+      "text": "交付 · 低速寻找支承"
+    },
+    {
+      "time": 3432.63,
+      "step": 5,
+      "text": "已验收 69 / 80"
+    },
+    {
+      "time": 3433.03,
+      "step": 0,
+      "text": "前往书房收货区 · 第 70 件"
+    },
+    {
+      "time": 3433.03,
+      "step": 1,
+      "text": "检查前排通道和堆叠关系"
+    },
+    {
+      "time": 3433.345,
+      "step": 1,
+      "text": "接近书房收货区 · 蓝色物品"
+    },
+    {
+      "time": 3433.345,
+      "step": 2,
+      "text": "复测蓝色目标 · 计算腕部高度"
+    },
+    {
+      "time": 3436.855,
+      "step": 3,
+      "text": "低速下探 · 双指触测"
+    },
+    {
+      "time": 3441.13,
+      "step": 3,
+      "text": "常规 · 防滑 · 腕部预加载"
+    },
+    {
+      "time": 3441.93,
+      "step": 4,
+      "text": "常规 · 防滑 · 建立夹力"
+    },
+    {
+      "time": 3442.67,
+      "step": 5,
+      "text": "试抬通过 · 提起并后撤"
+    },
+    {
+      "time": 3446.945,
+      "step": 5,
+      "text": "取物完成 · 后撤 300 mm，持稳 1 秒"
+    },
+    {
+      "time": 3446.945,
+      "step": 4,
+      "text": "夹后复核 · 对照颜色、深度与夹爪位置"
+    },
+    {
+      "time": 3447.14,
+      "step": 4,
+      "text": "夹后复核通过 · 辅助相机"
+    },
+    {
+      "time": 3447.54,
+      "step": 5,
+      "text": "配送至客厅取物区"
+    },
+    {
+      "time": 3477.015,
+      "step": 5,
+      "text": "交付 · 低速寻找支承"
+    },
+    {
+      "time": 3484.23,
+      "step": 5,
+      "text": "已验收 70 / 80"
+    },
+    {
+      "time": 3484.63,
+      "step": 0,
+      "text": "前往客厅取物区 · 第 71 件"
+    },
+    {
+      "time": 3484.63,
+      "step": 1,
+      "text": "检查前排通道和堆叠关系"
+    },
+    {
+      "time": 3484.945,
+      "step": 1,
+      "text": "接近客厅取物区 · 蓝色物品"
+    },
+    {
+      "time": 3484.945,
+      "step": 2,
+      "text": "复测蓝色目标 · 计算腕部高度"
+    },
+    {
+      "time": 3488.455,
+      "step": 3,
+      "text": "低速下探 · 双指触测"
+    },
+    {
+      "time": 3492.72,
+      "step": 3,
+      "text": "常规 · 防滑 · 腕部预加载"
+    },
+    {
+      "time": 3493.52,
+      "step": 4,
+      "text": "常规 · 防滑 · 建立夹力"
+    },
+    {
+      "time": 3494.27,
+      "step": 5,
+      "text": "试抬通过 · 提起并后撤"
+    },
+    {
+      "time": 3498.545,
+      "step": 5,
+      "text": "取物完成 · 后撤 300 mm，持稳 1 秒"
+    },
+    {
+      "time": 3498.545,
+      "step": 4,
+      "text": "夹后复核 · 对照颜色、深度与夹爪位置"
+    },
+    {
+      "time": 3498.74,
+      "step": 4,
+      "text": "夹后复核通过 · 辅助相机"
+    },
+    {
+      "time": 3499.14,
+      "step": 5,
+      "text": "配送至书房收货区"
+    },
+    {
+      "time": 3524.225,
+      "step": 5,
+      "text": "交付 · 低速寻找支承"
+    },
+    {
+      "time": 3531.44,
+      "step": 5,
+      "text": "已验收 71 / 80"
+    },
+    {
+      "time": 3531.84,
+      "step": 0,
+      "text": "前往书房收货区 · 第 72 件"
+    },
+    {
+      "time": 3531.84,
+      "step": 1,
+      "text": "检查前排通道和堆叠关系"
+    },
+    {
+      "time": 3532.155,
+      "step": 1,
+      "text": "接近书房收货区 · 蓝色物品"
+    },
+    {
+      "time": 3532.155,
+      "step": 2,
+      "text": "复测蓝色目标 · 计算腕部高度"
+    },
+    {
+      "time": 3535.665,
+      "step": 3,
+      "text": "低速下探 · 双指触测"
+    },
+    {
+      "time": 3539.94,
+      "step": 3,
+      "text": "常规 · 防滑 · 腕部预加载"
+    },
+    {
+      "time": 3540.74,
+      "step": 4,
+      "text": "常规 · 防滑 · 建立夹力"
+    },
+    {
+      "time": 3541.48,
+      "step": 5,
+      "text": "试抬通过 · 提起并后撤"
+    },
+    {
+      "time": 3545.755,
+      "step": 5,
+      "text": "取物完成 · 后撤 300 mm，持稳 1 秒"
+    },
+    {
+      "time": 3545.755,
+      "step": 4,
+      "text": "夹后复核 · 对照颜色、深度与夹爪位置"
+    },
+    {
+      "time": 3545.95,
+      "step": 4,
+      "text": "夹后复核通过 · 辅助相机"
+    },
+    {
+      "time": 3546.35,
+      "step": 5,
+      "text": "配送至客厅取物区"
+    },
+    {
+      "time": 3575.825,
+      "step": 5,
+      "text": "交付 · 低速寻找支承"
+    },
+    {
+      "time": 3583.04,
+      "step": 5,
+      "text": "已验收 72 / 80"
+    },
+    {
+      "time": 3583.44,
+      "step": 0,
+      "text": "前往客厅取物区 · 第 73 件"
+    },
+    {
+      "time": 3583.44,
+      "step": 1,
+      "text": "检查前排通道和堆叠关系"
+    },
+    {
+      "time": 3583.755,
+      "step": 1,
+      "text": "接近客厅取物区 · 蓝色物品"
+    },
+    {
+      "time": 3583.755,
+      "step": 2,
+      "text": "复测蓝色目标 · 计算腕部高度"
+    },
+    {
+      "time": 3587.265,
+      "step": 3,
+      "text": "低速下探 · 双指触测"
+    },
+    {
+      "time": 3591.53,
+      "step": 3,
+      "text": "常规 · 防滑 · 腕部预加载"
+    },
+    {
+      "time": 3592.33,
+      "step": 4,
+      "text": "常规 · 防滑 · 建立夹力"
+    },
+    {
+      "time": 3593.08,
+      "step": 5,
+      "text": "试抬通过 · 提起并后撤"
+    },
+    {
+      "time": 3597.355,
+      "step": 5,
+      "text": "取物完成 · 后撤 300 mm，持稳 1 秒"
+    },
+    {
+      "time": 3597.355,
+      "step": 4,
+      "text": "夹后复核 · 对照颜色、深度与夹爪位置"
+    },
+    {
+      "time": 3597.55,
+      "step": 4,
+      "text": "夹后复核通过 · 辅助相机"
+    },
+    {
+      "time": 3597.95,
+      "step": 5,
+      "text": "配送至书房收货区"
+    },
+    {
+      "time": 3623.035,
+      "step": 5,
+      "text": "交付 · 低速寻找支承"
+    },
+    {
+      "time": 3630.25,
+      "step": 5,
+      "text": "已验收 73 / 80"
+    },
+    {
+      "time": 3630.65,
+      "step": 0,
+      "text": "前往书房收货区 · 第 74 件"
+    },
+    {
+      "time": 3630.65,
+      "step": 1,
+      "text": "检查前排通道和堆叠关系"
+    },
+    {
+      "time": 3630.965,
+      "step": 1,
+      "text": "接近书房收货区 · 蓝色物品"
+    },
+    {
+      "time": 3630.965,
+      "step": 2,
+      "text": "复测蓝色目标 · 计算腕部高度"
+    },
+    {
+      "time": 3634.475,
+      "step": 3,
+      "text": "低速下探 · 双指触测"
+    },
+    {
+      "time": 3638.75,
+      "step": 3,
+      "text": "常规 · 防滑 · 腕部预加载"
+    },
+    {
+      "time": 3639.55,
+      "step": 4,
+      "text": "常规 · 防滑 · 建立夹力"
+    },
+    {
+      "time": 3640.29,
+      "step": 5,
+      "text": "试抬通过 · 提起并后撤"
+    },
+    {
+      "time": 3644.565,
+      "step": 5,
+      "text": "取物完成 · 后撤 300 mm，持稳 1 秒"
+    },
+    {
+      "time": 3644.565,
+      "step": 4,
+      "text": "夹后复核 · 对照颜色、深度与夹爪位置"
+    },
+    {
+      "time": 3644.76,
+      "step": 4,
+      "text": "夹后复核通过 · 辅助相机"
+    },
+    {
+      "time": 3645.16,
+      "step": 5,
+      "text": "配送至客厅取物区"
+    },
+    {
+      "time": 3674.635,
+      "step": 5,
+      "text": "交付 · 低速寻找支承"
+    },
+    {
+      "time": 3681.85,
+      "step": 5,
+      "text": "已验收 74 / 80"
+    },
+    {
+      "time": 3682.25,
+      "step": 0,
+      "text": "前往客厅取物区 · 第 75 件"
+    },
+    {
+      "time": 3682.25,
+      "step": 1,
+      "text": "检查前排通道和堆叠关系"
+    },
+    {
+      "time": 3682.565,
+      "step": 1,
+      "text": "接近客厅取物区 · 蓝色物品"
+    },
+    {
+      "time": 3682.565,
+      "step": 2,
+      "text": "复测蓝色目标 · 计算腕部高度"
+    },
+    {
+      "time": 3686.075,
+      "step": 3,
+      "text": "低速下探 · 双指触测"
+    },
+    {
+      "time": 3690.34,
+      "step": 3,
+      "text": "常规 · 防滑 · 腕部预加载"
+    },
+    {
+      "time": 3691.14,
+      "step": 4,
+      "text": "常规 · 防滑 · 建立夹力"
+    },
+    {
+      "time": 3691.89,
+      "step": 5,
+      "text": "试抬通过 · 提起并后撤"
+    },
+    {
+      "time": 3696.165,
+      "step": 5,
+      "text": "取物完成 · 后撤 300 mm，持稳 1 秒"
+    },
+    {
+      "time": 3696.165,
+      "step": 4,
+      "text": "夹后复核 · 对照颜色、深度与夹爪位置"
+    },
+    {
+      "time": 3696.36,
+      "step": 4,
+      "text": "夹后复核通过 · 辅助相机"
+    },
+    {
+      "time": 3696.76,
+      "step": 5,
+      "text": "配送至书房收货区"
+    },
+    {
+      "time": 3721.845,
+      "step": 5,
+      "text": "交付 · 低速寻找支承"
+    },
+    {
+      "time": 3729.06,
+      "step": 5,
+      "text": "已验收 75 / 80"
+    },
+    {
+      "time": 3729.46,
+      "step": 0,
+      "text": "前往书房收货区 · 第 76 件"
+    },
+    {
+      "time": 3729.46,
+      "step": 1,
+      "text": "检查前排通道和堆叠关系"
+    },
+    {
+      "time": 3729.775,
+      "step": 1,
+      "text": "接近书房收货区 · 蓝色物品"
+    },
+    {
+      "time": 3729.775,
+      "step": 2,
+      "text": "复测蓝色目标 · 计算腕部高度"
+    },
+    {
+      "time": 3733.285,
+      "step": 3,
+      "text": "低速下探 · 双指触测"
+    },
+    {
+      "time": 3737.56,
+      "step": 3,
+      "text": "常规 · 防滑 · 腕部预加载"
+    },
+    {
+      "time": 3738.36,
+      "step": 4,
+      "text": "常规 · 防滑 · 建立夹力"
+    },
+    {
+      "time": 3739.1,
+      "step": 5,
+      "text": "试抬通过 · 提起并后撤"
+    },
+    {
+      "time": 3743.375,
+      "step": 5,
+      "text": "取物完成 · 后撤 300 mm，持稳 1 秒"
+    },
+    {
+      "time": 3743.375,
+      "step": 4,
+      "text": "夹后复核 · 对照颜色、深度与夹爪位置"
+    },
+    {
+      "time": 3743.57,
+      "step": 4,
+      "text": "夹后复核通过 · 辅助相机"
+    },
+    {
+      "time": 3743.97,
+      "step": 5,
+      "text": "配送至客厅取物区"
+    },
+    {
+      "time": 3773.445,
+      "step": 5,
+      "text": "交付 · 低速寻找支承"
+    },
+    {
+      "time": 3780.66,
+      "step": 5,
+      "text": "已验收 76 / 80"
+    },
+    {
+      "time": 3781.06,
+      "step": 0,
+      "text": "前往客厅取物区 · 第 77 件"
+    },
+    {
+      "time": 3781.06,
+      "step": 1,
+      "text": "检查前排通道和堆叠关系"
+    },
+    {
+      "time": 3781.375,
+      "step": 1,
+      "text": "接近客厅取物区 · 蓝色物品"
+    },
+    {
+      "time": 3781.375,
+      "step": 2,
+      "text": "复测蓝色目标 · 计算腕部高度"
+    },
+    {
+      "time": 3784.885,
+      "step": 3,
+      "text": "低速下探 · 双指触测"
+    },
+    {
+      "time": 3789.15,
+      "step": 3,
+      "text": "常规 · 防滑 · 腕部预加载"
+    },
+    {
+      "time": 3789.95,
+      "step": 4,
+      "text": "常规 · 防滑 · 建立夹力"
+    },
+    {
+      "time": 3790.7,
+      "step": 5,
+      "text": "试抬通过 · 提起并后撤"
+    },
+    {
+      "time": 3794.975,
+      "step": 5,
+      "text": "取物完成 · 后撤 300 mm，持稳 1 秒"
+    },
+    {
+      "time": 3794.975,
+      "step": 4,
+      "text": "夹后复核 · 对照颜色、深度与夹爪位置"
+    },
+    {
+      "time": 3795.17,
+      "step": 4,
+      "text": "夹后复核通过 · 辅助相机"
+    },
+    {
+      "time": 3795.57,
+      "step": 5,
+      "text": "配送至书房收货区"
+    },
+    {
+      "time": 3820.655,
+      "step": 5,
+      "text": "交付 · 低速寻找支承"
+    },
+    {
+      "time": 3827.87,
+      "step": 5,
+      "text": "已验收 77 / 80"
+    },
+    {
+      "time": 3828.27,
+      "step": 0,
+      "text": "前往书房收货区 · 第 78 件"
+    },
+    {
+      "time": 3828.27,
+      "step": 1,
+      "text": "检查前排通道和堆叠关系"
+    },
+    {
+      "time": 3828.585,
+      "step": 1,
+      "text": "接近书房收货区 · 蓝色物品"
+    },
+    {
+      "time": 3828.585,
+      "step": 2,
+      "text": "复测蓝色目标 · 计算腕部高度"
+    },
+    {
+      "time": 3832.095,
+      "step": 3,
+      "text": "低速下探 · 双指触测"
+    },
+    {
+      "time": 3836.37,
+      "step": 3,
+      "text": "常规 · 防滑 · 腕部预加载"
+    },
+    {
+      "time": 3837.17,
+      "step": 4,
+      "text": "常规 · 防滑 · 建立夹力"
+    },
+    {
+      "time": 3837.91,
+      "step": 5,
+      "text": "试抬通过 · 提起并后撤"
+    },
+    {
+      "time": 3842.185,
+      "step": 5,
+      "text": "取物完成 · 后撤 300 mm，持稳 1 秒"
+    },
+    {
+      "time": 3842.185,
+      "step": 4,
+      "text": "夹后复核 · 对照颜色、深度与夹爪位置"
+    },
+    {
+      "time": 3842.38,
+      "step": 4,
+      "text": "夹后复核通过 · 辅助相机"
+    },
+    {
+      "time": 3842.78,
+      "step": 5,
+      "text": "配送至客厅取物区"
+    },
+    {
+      "time": 3872.255,
+      "step": 5,
+      "text": "交付 · 低速寻找支承"
+    },
+    {
+      "time": 3879.47,
+      "step": 5,
+      "text": "已验收 78 / 80"
+    },
+    {
+      "time": 3879.87,
+      "step": 0,
+      "text": "前往客厅取物区 · 第 79 件"
+    },
+    {
+      "time": 3879.87,
+      "step": 1,
+      "text": "检查前排通道和堆叠关系"
+    },
+    {
+      "time": 3880.185,
+      "step": 1,
+      "text": "接近客厅取物区 · 蓝色物品"
+    },
+    {
+      "time": 3880.185,
+      "step": 2,
+      "text": "复测蓝色目标 · 计算腕部高度"
+    },
+    {
+      "time": 3883.695,
+      "step": 3,
+      "text": "低速下探 · 双指触测"
+    },
+    {
+      "time": 3887.96,
+      "step": 3,
+      "text": "常规 · 防滑 · 腕部预加载"
+    },
+    {
+      "time": 3888.76,
+      "step": 4,
+      "text": "常规 · 防滑 · 建立夹力"
+    },
+    {
+      "time": 3889.51,
+      "step": 5,
+      "text": "试抬通过 · 提起并后撤"
+    },
+    {
+      "time": 3893.785,
+      "step": 5,
+      "text": "取物完成 · 后撤 300 mm，持稳 1 秒"
+    },
+    {
+      "time": 3893.785,
+      "step": 4,
+      "text": "夹后复核 · 对照颜色、深度与夹爪位置"
+    },
+    {
+      "time": 3893.98,
+      "step": 4,
+      "text": "夹后复核通过 · 辅助相机"
+    },
+    {
+      "time": 3894.38,
+      "step": 5,
+      "text": "配送至书房收货区"
+    },
+    {
+      "time": 3919.465,
+      "step": 5,
+      "text": "交付 · 低速寻找支承"
+    },
+    {
+      "time": 3926.68,
+      "step": 5,
+      "text": "已验收 79 / 80"
+    },
+    {
+      "time": 3927.08,
+      "step": 0,
+      "text": "前往书房收货区 · 第 80 件"
+    },
+    {
+      "time": 3927.08,
+      "step": 1,
+      "text": "检查前排通道和堆叠关系"
+    },
+    {
+      "time": 3927.395,
+      "step": 1,
+      "text": "接近书房收货区 · 蓝色物品"
+    },
+    {
+      "time": 3927.395,
+      "step": 2,
+      "text": "复测蓝色目标 · 计算腕部高度"
+    },
+    {
+      "time": 3930.905,
+      "step": 3,
+      "text": "低速下探 · 双指触测"
+    },
+    {
+      "time": 3935.18,
+      "step": 3,
+      "text": "常规 · 防滑 · 腕部预加载"
+    },
+    {
+      "time": 3935.98,
+      "step": 4,
+      "text": "常规 · 防滑 · 建立夹力"
+    },
+    {
+      "time": 3936.72,
+      "step": 5,
+      "text": "试抬通过 · 提起并后撤"
+    },
+    {
+      "time": 3940.995,
+      "step": 5,
+      "text": "取物完成 · 后撤 300 mm，持稳 1 秒"
+    },
+    {
+      "time": 3940.995,
+      "step": 4,
+      "text": "夹后复核 · 对照颜色、深度与夹爪位置"
+    },
+    {
+      "time": 3941.19,
+      "step": 4,
+      "text": "夹后复核通过 · 辅助相机"
+    },
+    {
+      "time": 3941.59,
+      "step": 5,
+      "text": "配送至客厅取物区"
+    },
+    {
+      "time": 3971.065,
+      "step": 5,
+      "text": "交付 · 低速寻找支承"
+    },
+    {
+      "time": 3978.28,
+      "step": 5,
+      "text": "已验收 80 / 80"
+    },
+    {
+      "time": 3978.68,
+      "step": 5,
+      "text": "任务结束 · 返回客厅起点"
+    },
+    {
+      "time": 3985.02,
+      "step": 6,
+      "text": "全部交付 · 已返回客厅"
+    }
+  ],
+  "routes": [
+    {
+      "at": 0,
+      "load": false,
+      "path": [
+        [
+          1.43,
+          1.57
+        ],
+        [
+          1.82,
+          1.762
+        ]
+      ]
+    },
+    {
+      "at": 3.295,
+      "load": false,
+      "path": [
+        [
+          1.82,
+          1.762
+        ],
+        [
+          1.82,
+          1.762
+        ]
+      ]
+    },
+    {
+      "at": 18.475,
+      "load": true,
+      "path": [
+        [
+          1.9697959,
+          1.762
+        ],
+        [
+          4.35,
+          1.75
+        ],
+        [
+          5.45,
+          2.65
+        ],
+        [
+          5.97,
+          3.802
+        ]
+      ]
+    },
+    {
+      "at": 50.19,
+      "load": false,
+      "path": [
+        [
+          5.97,
+          3.802
+        ],
+        [
+          5.97,
+          3.802
+        ]
+      ]
+    },
+    {
+      "at": 50.505,
+      "load": false,
+      "path": [
+        [
+          5.97,
+          3.802
+        ],
+        [
+          5.97,
+          3.802
+        ]
+      ]
+    },
+    {
+      "at": 65.685,
+      "load": true,
+      "path": [
+        [
+          6.1197959,
+          3.802
+        ],
+        [
+          4.85,
+          2.05
+        ],
+        [
+          3.95,
+          1.75
+        ],
+        [
+          1.82,
+          1.762
+        ]
+      ]
+    },
+    {
+      "at": 101.79,
+      "load": false,
+      "path": [
+        [
+          1.82,
+          1.762
+        ],
+        [
+          1.82,
+          1.762
+        ]
+      ]
+    },
+    {
+      "at": 102.105,
+      "load": false,
+      "path": [
+        [
+          1.82,
+          1.762
+        ],
+        [
+          1.82,
+          1.762
+        ]
+      ]
+    },
+    {
+      "at": 117.285,
+      "load": true,
+      "path": [
+        [
+          1.9697959,
+          1.762
+        ],
+        [
+          4.35,
+          1.75
+        ],
+        [
+          5.45,
+          2.65
+        ],
+        [
+          5.97,
+          3.802
+        ]
+      ]
+    },
+    {
+      "at": 149,
+      "load": false,
+      "path": [
+        [
+          5.97,
+          3.802
+        ],
+        [
+          5.97,
+          3.802
+        ]
+      ]
+    },
+    {
+      "at": 149.315,
+      "load": false,
+      "path": [
+        [
+          5.97,
+          3.802
+        ],
+        [
+          5.97,
+          3.802
+        ]
+      ]
+    },
+    {
+      "at": 164.495,
+      "load": true,
+      "path": [
+        [
+          6.1197959,
+          3.802
+        ],
+        [
+          4.85,
+          2.05
+        ],
+        [
+          3.95,
+          1.75
+        ],
+        [
+          1.82,
+          1.762
+        ]
+      ]
+    },
+    {
+      "at": 200.6,
+      "load": false,
+      "path": [
+        [
+          1.82,
+          1.762
+        ],
+        [
+          1.82,
+          1.762
+        ]
+      ]
+    },
+    {
+      "at": 200.915,
+      "load": false,
+      "path": [
+        [
+          1.82,
+          1.762
+        ],
+        [
+          1.82,
+          1.762
+        ]
+      ]
+    },
+    {
+      "at": 216.095,
+      "load": true,
+      "path": [
+        [
+          1.9697959,
+          1.762
+        ],
+        [
+          4.35,
+          1.75
+        ],
+        [
+          5.45,
+          2.65
+        ],
+        [
+          5.97,
+          3.802
+        ]
+      ]
+    },
+    {
+      "at": 247.81,
+      "load": false,
+      "path": [
+        [
+          5.97,
+          3.802
+        ],
+        [
+          5.97,
+          3.802
+        ]
+      ]
+    },
+    {
+      "at": 248.125,
+      "load": false,
+      "path": [
+        [
+          5.97,
+          3.802
+        ],
+        [
+          5.97,
+          3.802
+        ]
+      ]
+    },
+    {
+      "at": 263.305,
+      "load": true,
+      "path": [
+        [
+          6.1197959,
+          3.802
+        ],
+        [
+          4.85,
+          2.05
+        ],
+        [
+          3.95,
+          1.75
+        ],
+        [
+          1.82,
+          1.762
+        ]
+      ]
+    },
+    {
+      "at": 299.41,
+      "load": false,
+      "path": [
+        [
+          1.82,
+          1.762
+        ],
+        [
+          1.82,
+          1.762
+        ]
+      ]
+    },
+    {
+      "at": 299.725,
+      "load": false,
+      "path": [
+        [
+          1.82,
+          1.762
+        ],
+        [
+          1.82,
+          1.762
+        ]
+      ]
+    },
+    {
+      "at": 314.905,
+      "load": true,
+      "path": [
+        [
+          1.9697959,
+          1.762
+        ],
+        [
+          4.35,
+          1.75
+        ],
+        [
+          5.45,
+          2.65
+        ],
+        [
+          5.97,
+          3.802
+        ]
+      ]
+    },
+    {
+      "at": 346.62,
+      "load": false,
+      "path": [
+        [
+          5.97,
+          3.802
+        ],
+        [
+          5.97,
+          3.802
+        ]
+      ]
+    },
+    {
+      "at": 346.935,
+      "load": false,
+      "path": [
+        [
+          5.97,
+          3.802
+        ],
+        [
+          5.97,
+          3.802
+        ]
+      ]
+    },
+    {
+      "at": 362.115,
+      "load": true,
+      "path": [
+        [
+          6.1197959,
+          3.802
+        ],
+        [
+          4.85,
+          2.05
+        ],
+        [
+          3.95,
+          1.75
+        ],
+        [
+          1.82,
+          1.762
+        ]
+      ]
+    },
+    {
+      "at": 398.22,
+      "load": false,
+      "path": [
+        [
+          1.82,
+          1.762
+        ],
+        [
+          1.82,
+          1.762
+        ]
+      ]
+    },
+    {
+      "at": 398.535,
+      "load": false,
+      "path": [
+        [
+          1.82,
+          1.762
+        ],
+        [
+          1.82,
+          1.762
+        ]
+      ]
+    },
+    {
+      "at": 413.715,
+      "load": true,
+      "path": [
+        [
+          1.9697959,
+          1.762
+        ],
+        [
+          4.35,
+          1.75
+        ],
+        [
+          5.45,
+          2.65
+        ],
+        [
+          5.97,
+          3.802
+        ]
+      ]
+    },
+    {
+      "at": 445.43,
+      "load": false,
+      "path": [
+        [
+          5.97,
+          3.802
+        ],
+        [
+          5.97,
+          3.802
+        ]
+      ]
+    },
+    {
+      "at": 445.745,
+      "load": false,
+      "path": [
+        [
+          5.97,
+          3.802
+        ],
+        [
+          5.97,
+          3.802
+        ]
+      ]
+    },
+    {
+      "at": 460.925,
+      "load": true,
+      "path": [
+        [
+          6.1197959,
+          3.802
+        ],
+        [
+          4.85,
+          2.05
+        ],
+        [
+          3.95,
+          1.75
+        ],
+        [
+          1.82,
+          1.762
+        ]
+      ]
+    },
+    {
+      "at": 497.03,
+      "load": false,
+      "path": [
+        [
+          1.82,
+          1.762
+        ],
+        [
+          1.82,
+          1.762
+        ]
+      ]
+    },
+    {
+      "at": 497.345,
+      "load": false,
+      "path": [
+        [
+          1.82,
+          1.762
+        ],
+        [
+          1.82,
+          1.762
+        ]
+      ]
+    },
+    {
+      "at": 512.525,
+      "load": true,
+      "path": [
+        [
+          1.9697959,
+          1.762
+        ],
+        [
+          4.35,
+          1.75
+        ],
+        [
+          5.45,
+          2.65
+        ],
+        [
+          5.97,
+          3.802
+        ]
+      ]
+    },
+    {
+      "at": 544.24,
+      "load": false,
+      "path": [
+        [
+          5.97,
+          3.802
+        ],
+        [
+          5.97,
+          3.802
+        ]
+      ]
+    },
+    {
+      "at": 544.555,
+      "load": false,
+      "path": [
+        [
+          5.97,
+          3.802
+        ],
+        [
+          5.97,
+          3.802
+        ]
+      ]
+    },
+    {
+      "at": 559.735,
+      "load": true,
+      "path": [
+        [
+          6.1197959,
+          3.802
+        ],
+        [
+          4.85,
+          2.05
+        ],
+        [
+          3.95,
+          1.75
+        ],
+        [
+          1.82,
+          1.762
+        ]
+      ]
+    },
+    {
+      "at": 595.84,
+      "load": false,
+      "path": [
+        [
+          1.82,
+          1.762
+        ],
+        [
+          1.82,
+          1.762
+        ]
+      ]
+    },
+    {
+      "at": 596.155,
+      "load": false,
+      "path": [
+        [
+          1.82,
+          1.762
+        ],
+        [
+          1.82,
+          1.762
+        ]
+      ]
+    },
+    {
+      "at": 611.335,
+      "load": true,
+      "path": [
+        [
+          1.9697959,
+          1.762
+        ],
+        [
+          4.35,
+          1.75
+        ],
+        [
+          5.45,
+          2.65
+        ],
+        [
+          5.97,
+          3.802
+        ]
+      ]
+    },
+    {
+      "at": 643.05,
+      "load": false,
+      "path": [
+        [
+          5.97,
+          3.802
+        ],
+        [
+          5.97,
+          3.802
+        ]
+      ]
+    },
+    {
+      "at": 643.365,
+      "load": false,
+      "path": [
+        [
+          5.97,
+          3.802
+        ],
+        [
+          5.97,
+          3.802
+        ]
+      ]
+    },
+    {
+      "at": 658.545,
+      "load": true,
+      "path": [
+        [
+          6.1197959,
+          3.802
+        ],
+        [
+          4.85,
+          2.05
+        ],
+        [
+          3.95,
+          1.75
+        ],
+        [
+          1.82,
+          1.762
+        ]
+      ]
+    },
+    {
+      "at": 694.65,
+      "load": false,
+      "path": [
+        [
+          1.82,
+          1.762
+        ],
+        [
+          1.82,
+          1.762
+        ]
+      ]
+    },
+    {
+      "at": 694.965,
+      "load": false,
+      "path": [
+        [
+          1.82,
+          1.762
+        ],
+        [
+          1.82,
+          1.762
+        ]
+      ]
+    },
+    {
+      "at": 710.145,
+      "load": true,
+      "path": [
+        [
+          1.9697959,
+          1.762
+        ],
+        [
+          4.35,
+          1.75
+        ],
+        [
+          5.45,
+          2.65
+        ],
+        [
+          5.97,
+          3.802
+        ]
+      ]
+    },
+    {
+      "at": 741.86,
+      "load": false,
+      "path": [
+        [
+          5.97,
+          3.802
+        ],
+        [
+          5.97,
+          3.802
+        ]
+      ]
+    },
+    {
+      "at": 742.175,
+      "load": false,
+      "path": [
+        [
+          5.97,
+          3.802
+        ],
+        [
+          5.97,
+          3.802
+        ]
+      ]
+    },
+    {
+      "at": 757.355,
+      "load": true,
+      "path": [
+        [
+          6.1197959,
+          3.802
+        ],
+        [
+          4.85,
+          2.05
+        ],
+        [
+          3.95,
+          1.75
+        ],
+        [
+          1.82,
+          1.762
+        ]
+      ]
+    },
+    {
+      "at": 793.46,
+      "load": false,
+      "path": [
+        [
+          1.82,
+          1.762
+        ],
+        [
+          1.82,
+          1.762
+        ]
+      ]
+    },
+    {
+      "at": 793.775,
+      "load": false,
+      "path": [
+        [
+          1.82,
+          1.762
+        ],
+        [
+          1.82,
+          1.762
+        ]
+      ]
+    },
+    {
+      "at": 808.955,
+      "load": true,
+      "path": [
+        [
+          1.9697959,
+          1.762
+        ],
+        [
+          4.35,
+          1.75
+        ],
+        [
+          5.45,
+          2.65
+        ],
+        [
+          5.97,
+          3.802
+        ]
+      ]
+    },
+    {
+      "at": 840.67,
+      "load": false,
+      "path": [
+        [
+          5.97,
+          3.802
+        ],
+        [
+          5.97,
+          3.802
+        ]
+      ]
+    },
+    {
+      "at": 840.985,
+      "load": false,
+      "path": [
+        [
+          5.97,
+          3.802
+        ],
+        [
+          5.97,
+          3.802
+        ]
+      ]
+    },
+    {
+      "at": 856.165,
+      "load": true,
+      "path": [
+        [
+          6.1197959,
+          3.802
+        ],
+        [
+          4.85,
+          2.05
+        ],
+        [
+          3.95,
+          1.75
+        ],
+        [
+          1.82,
+          1.762
+        ]
+      ]
+    },
+    {
+      "at": 892.27,
+      "load": false,
+      "path": [
+        [
+          1.82,
+          1.762
+        ],
+        [
+          1.82,
+          1.762
+        ]
+      ]
+    },
+    {
+      "at": 892.585,
+      "load": false,
+      "path": [
+        [
+          1.82,
+          1.762
+        ],
+        [
+          1.82,
+          1.762
+        ]
+      ]
+    },
+    {
+      "at": 907.765,
+      "load": true,
+      "path": [
+        [
+          1.9697959,
+          1.762
+        ],
+        [
+          4.35,
+          1.75
+        ],
+        [
+          5.45,
+          2.65
+        ],
+        [
+          5.97,
+          3.802
+        ]
+      ]
+    },
+    {
+      "at": 939.48,
+      "load": false,
+      "path": [
+        [
+          5.97,
+          3.802
+        ],
+        [
+          5.97,
+          3.802
+        ]
+      ]
+    },
+    {
+      "at": 939.795,
+      "load": false,
+      "path": [
+        [
+          5.97,
+          3.802
+        ],
+        [
+          5.97,
+          3.802
+        ]
+      ]
+    },
+    {
+      "at": 954.975,
+      "load": true,
+      "path": [
+        [
+          6.1197959,
+          3.802
+        ],
+        [
+          4.85,
+          2.05
+        ],
+        [
+          3.95,
+          1.75
+        ],
+        [
+          1.82,
+          1.762
+        ]
+      ]
+    },
+    {
+      "at": 991.08,
+      "load": false,
+      "path": [
+        [
+          1.82,
+          1.762
+        ],
+        [
+          1.82,
+          1.762
+        ]
+      ]
+    },
+    {
+      "at": 991.395,
+      "load": false,
+      "path": [
+        [
+          1.82,
+          1.762
+        ],
+        [
+          1.82,
+          1.762
+        ]
+      ]
+    },
+    {
+      "at": 1006.575,
+      "load": true,
+      "path": [
+        [
+          1.9697959,
+          1.762
+        ],
+        [
+          4.35,
+          1.75
+        ],
+        [
+          5.45,
+          2.65
+        ],
+        [
+          5.97,
+          3.802
+        ]
+      ]
+    },
+    {
+      "at": 1038.29,
+      "load": false,
+      "path": [
+        [
+          5.97,
+          3.802
+        ],
+        [
+          5.97,
+          3.802
+        ]
+      ]
+    },
+    {
+      "at": 1038.605,
+      "load": false,
+      "path": [
+        [
+          5.97,
+          3.802
+        ],
+        [
+          5.97,
+          3.802
+        ]
+      ]
+    },
+    {
+      "at": 1053.785,
+      "load": true,
+      "path": [
+        [
+          6.1197959,
+          3.802
+        ],
+        [
+          4.85,
+          2.05
+        ],
+        [
+          3.95,
+          1.75
+        ],
+        [
+          1.82,
+          1.762
+        ]
+      ]
+    },
+    {
+      "at": 1089.89,
+      "load": false,
+      "path": [
+        [
+          1.82,
+          1.762
+        ],
+        [
+          1.82,
+          1.762
+        ]
+      ]
+    },
+    {
+      "at": 1090.205,
+      "load": false,
+      "path": [
+        [
+          1.82,
+          1.762
+        ],
+        [
+          1.82,
+          1.762
+        ]
+      ]
+    },
+    {
+      "at": 1105.385,
+      "load": true,
+      "path": [
+        [
+          1.9697959,
+          1.762
+        ],
+        [
+          4.35,
+          1.75
+        ],
+        [
+          5.45,
+          2.65
+        ],
+        [
+          5.97,
+          3.802
+        ]
+      ]
+    },
+    {
+      "at": 1137.1,
+      "load": false,
+      "path": [
+        [
+          5.97,
+          3.802
+        ],
+        [
+          5.97,
+          3.802
+        ]
+      ]
+    },
+    {
+      "at": 1137.415,
+      "load": false,
+      "path": [
+        [
+          5.97,
+          3.802
+        ],
+        [
+          5.97,
+          3.802
+        ]
+      ]
+    },
+    {
+      "at": 1152.595,
+      "load": true,
+      "path": [
+        [
+          6.1197959,
+          3.802
+        ],
+        [
+          4.85,
+          2.05
+        ],
+        [
+          3.95,
+          1.75
+        ],
+        [
+          1.82,
+          1.762
+        ]
+      ]
+    },
+    {
+      "at": 1188.7,
+      "load": false,
+      "path": [
+        [
+          1.82,
+          1.762
+        ],
+        [
+          1.82,
+          1.762
+        ]
+      ]
+    },
+    {
+      "at": 1189.015,
+      "load": false,
+      "path": [
+        [
+          1.82,
+          1.762
+        ],
+        [
+          1.82,
+          1.762
+        ]
+      ]
+    },
+    {
+      "at": 1204.195,
+      "load": true,
+      "path": [
+        [
+          1.9697959,
+          1.762
+        ],
+        [
+          4.35,
+          1.75
+        ],
+        [
+          5.45,
+          2.65
+        ],
+        [
+          5.97,
+          3.802
+        ]
+      ]
+    },
+    {
+      "at": 1235.91,
+      "load": false,
+      "path": [
+        [
+          5.97,
+          3.802
+        ],
+        [
+          5.97,
+          3.802
+        ]
+      ]
+    },
+    {
+      "at": 1236.225,
+      "load": false,
+      "path": [
+        [
+          5.97,
+          3.802
+        ],
+        [
+          5.97,
+          3.802
+        ]
+      ]
+    },
+    {
+      "at": 1251.405,
+      "load": true,
+      "path": [
+        [
+          6.1197959,
+          3.802
+        ],
+        [
+          4.85,
+          2.05
+        ],
+        [
+          3.95,
+          1.75
+        ],
+        [
+          1.82,
+          1.762
+        ]
+      ]
+    },
+    {
+      "at": 1287.51,
+      "load": false,
+      "path": [
+        [
+          1.82,
+          1.762
+        ],
+        [
+          1.82,
+          1.762
+        ]
+      ]
+    },
+    {
+      "at": 1287.825,
+      "load": false,
+      "path": [
+        [
+          1.82,
+          1.762
+        ],
+        [
+          1.82,
+          1.762
+        ]
+      ]
+    },
+    {
+      "at": 1303.005,
+      "load": true,
+      "path": [
+        [
+          1.9697959,
+          1.762
+        ],
+        [
+          4.35,
+          1.75
+        ],
+        [
+          5.45,
+          2.65
+        ],
+        [
+          5.97,
+          3.802
+        ]
+      ]
+    },
+    {
+      "at": 1334.72,
+      "load": false,
+      "path": [
+        [
+          5.97,
+          3.802
+        ],
+        [
+          5.97,
+          3.802
+        ]
+      ]
+    },
+    {
+      "at": 1335.035,
+      "load": false,
+      "path": [
+        [
+          5.97,
+          3.802
+        ],
+        [
+          5.97,
+          3.802
+        ]
+      ]
+    },
+    {
+      "at": 1350.215,
+      "load": true,
+      "path": [
+        [
+          6.1197959,
+          3.802
+        ],
+        [
+          4.85,
+          2.05
+        ],
+        [
+          3.95,
+          1.75
+        ],
+        [
+          1.82,
+          1.762
+        ]
+      ]
+    },
+    {
+      "at": 1386.32,
+      "load": false,
+      "path": [
+        [
+          1.82,
+          1.762
+        ],
+        [
+          1.82,
+          1.762
+        ]
+      ]
+    },
+    {
+      "at": 1386.635,
+      "load": false,
+      "path": [
+        [
+          1.82,
+          1.762
+        ],
+        [
+          1.82,
+          1.762
+        ]
+      ]
+    },
+    {
+      "at": 1401.815,
+      "load": true,
+      "path": [
+        [
+          1.9697959,
+          1.762
+        ],
+        [
+          4.35,
+          1.75
+        ],
+        [
+          5.45,
+          2.65
+        ],
+        [
+          5.97,
+          3.802
+        ]
+      ]
+    },
+    {
+      "at": 1433.53,
+      "load": false,
+      "path": [
+        [
+          5.97,
+          3.802
+        ],
+        [
+          5.97,
+          3.802
+        ]
+      ]
+    },
+    {
+      "at": 1433.845,
+      "load": false,
+      "path": [
+        [
+          5.97,
+          3.802
+        ],
+        [
+          5.97,
+          3.802
+        ]
+      ]
+    },
+    {
+      "at": 1449.025,
+      "load": true,
+      "path": [
+        [
+          6.1197959,
+          3.802
+        ],
+        [
+          4.85,
+          2.05
+        ],
+        [
+          3.95,
+          1.75
+        ],
+        [
+          1.82,
+          1.762
+        ]
+      ]
+    },
+    {
+      "at": 1485.13,
+      "load": false,
+      "path": [
+        [
+          1.82,
+          1.762
+        ],
+        [
+          1.82,
+          1.762
+        ]
+      ]
+    },
+    {
+      "at": 1485.445,
+      "load": false,
+      "path": [
+        [
+          1.82,
+          1.762
+        ],
+        [
+          1.82,
+          1.762
+        ]
+      ]
+    },
+    {
+      "at": 1500.625,
+      "load": true,
+      "path": [
+        [
+          1.9697959,
+          1.762
+        ],
+        [
+          4.35,
+          1.75
+        ],
+        [
+          5.45,
+          2.65
+        ],
+        [
+          5.97,
+          3.802
+        ]
+      ]
+    },
+    {
+      "at": 1532.34,
+      "load": false,
+      "path": [
+        [
+          5.97,
+          3.802
+        ],
+        [
+          5.97,
+          3.802
+        ]
+      ]
+    },
+    {
+      "at": 1532.655,
+      "load": false,
+      "path": [
+        [
+          5.97,
+          3.802
+        ],
+        [
+          5.97,
+          3.802
+        ]
+      ]
+    },
+    {
+      "at": 1547.835,
+      "load": true,
+      "path": [
+        [
+          6.1197959,
+          3.802
+        ],
+        [
+          4.85,
+          2.05
+        ],
+        [
+          3.95,
+          1.75
+        ],
+        [
+          1.82,
+          1.762
+        ]
+      ]
+    },
+    {
+      "at": 1595.715,
+      "load": true,
+      "path": [
+        [
+          1.7452398,
+          1.762
+        ],
+        [
+          1.82,
+          1.762
+        ]
+      ]
+    },
+    {
+      "at": 1606.44,
+      "load": false,
+      "path": [
+        [
+          1.82,
+          1.762
+        ],
+        [
+          1.82,
+          1.762
+        ]
+      ]
+    },
+    {
+      "at": 1606.755,
+      "load": false,
+      "path": [
+        [
+          1.82,
+          1.762
+        ],
+        [
+          1.82,
+          1.762
+        ]
+      ]
+    },
+    {
+      "at": 1621.935,
+      "load": true,
+      "path": [
+        [
+          1.9697959,
+          1.762
+        ],
+        [
+          4.35,
+          1.75
+        ],
+        [
+          5.45,
+          2.65
+        ],
+        [
+          5.97,
+          3.802
+        ]
+      ]
+    },
+    {
+      "at": 1653.65,
+      "load": false,
+      "path": [
+        [
+          5.97,
+          3.802
+        ],
+        [
+          5.97,
+          3.802
+        ]
+      ]
+    },
+    {
+      "at": 1653.965,
+      "load": false,
+      "path": [
+        [
+          5.97,
+          3.802
+        ],
+        [
+          5.97,
+          3.802
+        ]
+      ]
+    },
+    {
+      "at": 1669.145,
+      "load": true,
+      "path": [
+        [
+          6.1197959,
+          3.802
+        ],
+        [
+          4.85,
+          2.05
+        ],
+        [
+          3.95,
+          1.75
+        ],
+        [
+          1.82,
+          1.762
+        ]
+      ]
+    },
+    {
+      "at": 1705.25,
+      "load": false,
+      "path": [
+        [
+          1.82,
+          1.762
+        ],
+        [
+          1.82,
+          1.762
+        ]
+      ]
+    },
+    {
+      "at": 1705.565,
+      "load": false,
+      "path": [
+        [
+          1.82,
+          1.762
+        ],
+        [
+          1.82,
+          1.762
+        ]
+      ]
+    },
+    {
+      "at": 1720.745,
+      "load": true,
+      "path": [
+        [
+          1.9697959,
+          1.762
+        ],
+        [
+          4.35,
+          1.75
+        ],
+        [
+          5.45,
+          2.65
+        ],
+        [
+          5.97,
+          3.802
+        ]
+      ]
+    },
+    {
+      "at": 1752.46,
+      "load": false,
+      "path": [
+        [
+          5.97,
+          3.802
+        ],
+        [
+          5.97,
+          3.802
+        ]
+      ]
+    },
+    {
+      "at": 1752.775,
+      "load": false,
+      "path": [
+        [
+          5.97,
+          3.802
+        ],
+        [
+          5.97,
+          3.802
+        ]
+      ]
+    },
+    {
+      "at": 1767.955,
+      "load": true,
+      "path": [
+        [
+          6.1197959,
+          3.802
+        ],
+        [
+          4.85,
+          2.05
+        ],
+        [
+          3.95,
+          1.75
+        ],
+        [
+          1.82,
+          1.762
+        ]
+      ]
+    },
+    {
+      "at": 1804.06,
+      "load": false,
+      "path": [
+        [
+          1.82,
+          1.762
+        ],
+        [
+          1.82,
+          1.762
+        ]
+      ]
+    },
+    {
+      "at": 1804.375,
+      "load": false,
+      "path": [
+        [
+          1.82,
+          1.762
+        ],
+        [
+          1.82,
+          1.762
+        ]
+      ]
+    },
+    {
+      "at": 1819.555,
+      "load": true,
+      "path": [
+        [
+          1.9697959,
+          1.762
+        ],
+        [
+          4.35,
+          1.75
+        ],
+        [
+          5.45,
+          2.65
+        ],
+        [
+          5.97,
+          3.802
+        ]
+      ]
+    },
+    {
+      "at": 1851.27,
+      "load": false,
+      "path": [
+        [
+          5.97,
+          3.802
+        ],
+        [
+          5.97,
+          3.802
+        ]
+      ]
+    },
+    {
+      "at": 1851.585,
+      "load": false,
+      "path": [
+        [
+          5.97,
+          3.802
+        ],
+        [
+          5.97,
+          3.802
+        ]
+      ]
+    },
+    {
+      "at": 1866.765,
+      "load": true,
+      "path": [
+        [
+          6.1197959,
+          3.802
+        ],
+        [
+          4.85,
+          2.05
+        ],
+        [
+          3.95,
+          1.75
+        ],
+        [
+          1.82,
+          1.762
+        ]
+      ]
+    },
+    {
+      "at": 1902.87,
+      "load": false,
+      "path": [
+        [
+          1.82,
+          1.762
+        ],
+        [
+          1.82,
+          1.762
+        ]
+      ]
+    },
+    {
+      "at": 1903.185,
+      "load": false,
+      "path": [
+        [
+          1.82,
+          1.762
+        ],
+        [
+          1.82,
+          1.762
+        ]
+      ]
+    },
+    {
+      "at": 1918.365,
+      "load": true,
+      "path": [
+        [
+          1.9697959,
+          1.762
+        ],
+        [
+          4.35,
+          1.75
+        ],
+        [
+          5.45,
+          2.65
+        ],
+        [
+          5.97,
+          3.802
+        ]
+      ]
+    },
+    {
+      "at": 1950.08,
+      "load": false,
+      "path": [
+        [
+          5.97,
+          3.802
+        ],
+        [
+          5.97,
+          3.802
+        ]
+      ]
+    },
+    {
+      "at": 1950.395,
+      "load": false,
+      "path": [
+        [
+          5.97,
+          3.802
+        ],
+        [
+          5.97,
+          3.802
+        ]
+      ]
+    },
+    {
+      "at": 1965.575,
+      "load": true,
+      "path": [
+        [
+          6.1197959,
+          3.802
+        ],
+        [
+          4.85,
+          2.05
+        ],
+        [
+          3.95,
+          1.75
+        ],
+        [
+          1.82,
+          1.762
+        ]
+      ]
+    },
+    {
+      "at": 2001.68,
+      "load": false,
+      "path": [
+        [
+          1.82,
+          1.762
+        ],
+        [
+          1.82,
+          1.762
+        ]
+      ]
+    },
+    {
+      "at": 2001.995,
+      "load": false,
+      "path": [
+        [
+          1.82,
+          1.762
+        ],
+        [
+          1.82,
+          1.762
+        ]
+      ]
+    },
+    {
+      "at": 2017.175,
+      "load": true,
+      "path": [
+        [
+          1.9697959,
+          1.762
+        ],
+        [
+          4.35,
+          1.75
+        ],
+        [
+          5.45,
+          2.65
+        ],
+        [
+          5.97,
+          3.802
+        ]
+      ]
+    },
+    {
+      "at": 2048.89,
+      "load": false,
+      "path": [
+        [
+          5.97,
+          3.802
+        ],
+        [
+          5.97,
+          3.802
+        ]
+      ]
+    },
+    {
+      "at": 2049.205,
+      "load": false,
+      "path": [
+        [
+          5.97,
+          3.802
+        ],
+        [
+          5.97,
+          3.802
+        ]
+      ]
+    },
+    {
+      "at": 2064.385,
+      "load": true,
+      "path": [
+        [
+          6.1197959,
+          3.802
+        ],
+        [
+          4.85,
+          2.05
+        ],
+        [
+          3.95,
+          1.75
+        ],
+        [
+          1.82,
+          1.762
+        ]
+      ]
+    },
+    {
+      "at": 2100.49,
+      "load": false,
+      "path": [
+        [
+          1.82,
+          1.762
+        ],
+        [
+          1.82,
+          1.762
+        ]
+      ]
+    },
+    {
+      "at": 2100.805,
+      "load": false,
+      "path": [
+        [
+          1.82,
+          1.762
+        ],
+        [
+          1.82,
+          1.762
+        ]
+      ]
+    },
+    {
+      "at": 2115.985,
+      "load": true,
+      "path": [
+        [
+          1.9697959,
+          1.762
+        ],
+        [
+          4.35,
+          1.75
+        ],
+        [
+          5.45,
+          2.65
+        ],
+        [
+          5.97,
+          3.802
+        ]
+      ]
+    },
+    {
+      "at": 2147.7,
+      "load": false,
+      "path": [
+        [
+          5.97,
+          3.802
+        ],
+        [
+          5.97,
+          3.802
+        ]
+      ]
+    },
+    {
+      "at": 2148.015,
+      "load": false,
+      "path": [
+        [
+          5.97,
+          3.802
+        ],
+        [
+          5.97,
+          3.802
+        ]
+      ]
+    },
+    {
+      "at": 2163.195,
+      "load": true,
+      "path": [
+        [
+          6.1197959,
+          3.802
+        ],
+        [
+          4.85,
+          2.05
+        ],
+        [
+          3.95,
+          1.75
+        ],
+        [
+          1.82,
+          1.762
+        ]
+      ]
+    },
+    {
+      "at": 2199.3,
+      "load": false,
+      "path": [
+        [
+          1.82,
+          1.762
+        ],
+        [
+          1.82,
+          1.762
+        ]
+      ]
+    },
+    {
+      "at": 2199.615,
+      "load": false,
+      "path": [
+        [
+          1.82,
+          1.762
+        ],
+        [
+          1.82,
+          1.762
+        ]
+      ]
+    },
+    {
+      "at": 2214.795,
+      "load": true,
+      "path": [
+        [
+          1.9697959,
+          1.762
+        ],
+        [
+          4.35,
+          1.75
+        ],
+        [
+          5.45,
+          2.65
+        ],
+        [
+          5.97,
+          3.802
+        ]
+      ]
+    },
+    {
+      "at": 2246.51,
+      "load": false,
+      "path": [
+        [
+          5.97,
+          3.802
+        ],
+        [
+          5.97,
+          3.802
+        ]
+      ]
+    },
+    {
+      "at": 2246.825,
+      "load": false,
+      "path": [
+        [
+          5.97,
+          3.802
+        ],
+        [
+          5.97,
+          3.802
+        ]
+      ]
+    },
+    {
+      "at": 2262.005,
+      "load": true,
+      "path": [
+        [
+          6.1197959,
+          3.802
+        ],
+        [
+          4.85,
+          2.05
+        ],
+        [
+          3.95,
+          1.75
+        ],
+        [
+          1.82,
+          1.762
+        ]
+      ]
+    },
+    {
+      "at": 2298.11,
+      "load": false,
+      "path": [
+        [
+          1.82,
+          1.762
+        ],
+        [
+          1.82,
+          1.762
+        ]
+      ]
+    },
+    {
+      "at": 2298.425,
+      "load": false,
+      "path": [
+        [
+          1.82,
+          1.762
+        ],
+        [
+          1.82,
+          1.762
+        ]
+      ]
+    },
+    {
+      "at": 2313.605,
+      "load": true,
+      "path": [
+        [
+          1.9697959,
+          1.762
+        ],
+        [
+          4.35,
+          1.75
+        ],
+        [
+          5.45,
+          2.65
+        ],
+        [
+          5.97,
+          3.802
+        ]
+      ]
+    },
+    {
+      "at": 2345.32,
+      "load": false,
+      "path": [
+        [
+          5.97,
+          3.802
+        ],
+        [
+          5.97,
+          3.802
+        ]
+      ]
+    },
+    {
+      "at": 2345.635,
+      "load": false,
+      "path": [
+        [
+          5.97,
+          3.802
+        ],
+        [
+          5.97,
+          3.802
+        ]
+      ]
+    },
+    {
+      "at": 2360.815,
+      "load": true,
+      "path": [
+        [
+          6.1197959,
+          3.802
+        ],
+        [
+          4.85,
+          2.05
+        ],
+        [
+          3.95,
+          1.75
+        ],
+        [
+          1.82,
+          1.762
+        ]
+      ]
+    },
+    {
+      "at": 2396.92,
+      "load": false,
+      "path": [
+        [
+          1.82,
+          1.762
+        ],
+        [
+          1.82,
+          1.762
+        ]
+      ]
+    },
+    {
+      "at": 2397.235,
+      "load": false,
+      "path": [
+        [
+          1.82,
+          1.762
+        ],
+        [
+          1.82,
+          1.762
+        ]
+      ]
+    },
+    {
+      "at": 2412.415,
+      "load": true,
+      "path": [
+        [
+          1.9697959,
+          1.762
+        ],
+        [
+          4.35,
+          1.75
+        ],
+        [
+          5.45,
+          2.65
+        ],
+        [
+          5.97,
+          3.802
+        ]
+      ]
+    },
+    {
+      "at": 2444.13,
+      "load": false,
+      "path": [
+        [
+          5.97,
+          3.802
+        ],
+        [
+          5.97,
+          3.802
+        ]
+      ]
+    },
+    {
+      "at": 2444.445,
+      "load": false,
+      "path": [
+        [
+          5.97,
+          3.802
+        ],
+        [
+          5.97,
+          3.802
+        ]
+      ]
+    },
+    {
+      "at": 2459.625,
+      "load": true,
+      "path": [
+        [
+          6.1197959,
+          3.802
+        ],
+        [
+          4.85,
+          2.05
+        ],
+        [
+          3.95,
+          1.75
+        ],
+        [
+          1.82,
+          1.762
+        ]
+      ]
+    },
+    {
+      "at": 2495.73,
+      "load": false,
+      "path": [
+        [
+          1.82,
+          1.762
+        ],
+        [
+          1.82,
+          1.762
+        ]
+      ]
+    },
+    {
+      "at": 2496.045,
+      "load": false,
+      "path": [
+        [
+          1.82,
+          1.762
+        ],
+        [
+          1.82,
+          1.762
+        ]
+      ]
+    },
+    {
+      "at": 2511.225,
+      "load": true,
+      "path": [
+        [
+          1.9697959,
+          1.762
+        ],
+        [
+          4.35,
+          1.75
+        ],
+        [
+          5.45,
+          2.65
+        ],
+        [
+          5.97,
+          3.802
+        ]
+      ]
+    },
+    {
+      "at": 2542.94,
+      "load": false,
+      "path": [
+        [
+          5.97,
+          3.802
+        ],
+        [
+          5.97,
+          3.802
+        ]
+      ]
+    },
+    {
+      "at": 2543.255,
+      "load": false,
+      "path": [
+        [
+          5.97,
+          3.802
+        ],
+        [
+          5.97,
+          3.802
+        ]
+      ]
+    },
+    {
+      "at": 2558.435,
+      "load": true,
+      "path": [
+        [
+          6.1197959,
+          3.802
+        ],
+        [
+          4.85,
+          2.05
+        ],
+        [
+          3.95,
+          1.75
+        ],
+        [
+          1.82,
+          1.762
+        ]
+      ]
+    },
+    {
+      "at": 2594.54,
+      "load": false,
+      "path": [
+        [
+          1.82,
+          1.762
+        ],
+        [
+          1.82,
+          1.762
+        ]
+      ]
+    },
+    {
+      "at": 2594.855,
+      "load": false,
+      "path": [
+        [
+          1.82,
+          1.762
+        ],
+        [
+          1.82,
+          1.762
+        ]
+      ]
+    },
+    {
+      "at": 2610.035,
+      "load": true,
+      "path": [
+        [
+          1.9697959,
+          1.762
+        ],
+        [
+          4.35,
+          1.75
+        ],
+        [
+          5.45,
+          2.65
+        ],
+        [
+          5.97,
+          3.802
+        ]
+      ]
+    },
+    {
+      "at": 2641.75,
+      "load": false,
+      "path": [
+        [
+          5.97,
+          3.802
+        ],
+        [
+          5.97,
+          3.802
+        ]
+      ]
+    },
+    {
+      "at": 2642.065,
+      "load": false,
+      "path": [
+        [
+          5.97,
+          3.802
+        ],
+        [
+          5.97,
+          3.802
+        ]
+      ]
+    },
+    {
+      "at": 2657.245,
+      "load": true,
+      "path": [
+        [
+          6.1197959,
+          3.802
+        ],
+        [
+          4.85,
+          2.05
+        ],
+        [
+          3.95,
+          1.75
+        ],
+        [
+          1.82,
+          1.762
+        ]
+      ]
+    },
+    {
+      "at": 2693.35,
+      "load": false,
+      "path": [
+        [
+          1.82,
+          1.762
+        ],
+        [
+          1.82,
+          1.762
+        ]
+      ]
+    },
+    {
+      "at": 2693.665,
+      "load": false,
+      "path": [
+        [
+          1.82,
+          1.762
+        ],
+        [
+          1.82,
+          1.762
+        ]
+      ]
+    },
+    {
+      "at": 2708.845,
+      "load": true,
+      "path": [
+        [
+          1.9697959,
+          1.762
+        ],
+        [
+          4.35,
+          1.75
+        ],
+        [
+          5.45,
+          2.65
+        ],
+        [
+          5.97,
+          3.802
+        ]
+      ]
+    },
+    {
+      "at": 2740.56,
+      "load": false,
+      "path": [
+        [
+          5.97,
+          3.802
+        ],
+        [
+          5.97,
+          3.802
+        ]
+      ]
+    },
+    {
+      "at": 2740.875,
+      "load": false,
+      "path": [
+        [
+          5.97,
+          3.802
+        ],
+        [
+          5.97,
+          3.802
+        ]
+      ]
+    },
+    {
+      "at": 2756.055,
+      "load": true,
+      "path": [
+        [
+          6.1197959,
+          3.802
+        ],
+        [
+          4.85,
+          2.05
+        ],
+        [
+          3.95,
+          1.75
+        ],
+        [
+          1.82,
+          1.762
+        ]
+      ]
+    },
+    {
+      "at": 2792.16,
+      "load": false,
+      "path": [
+        [
+          1.82,
+          1.762
+        ],
+        [
+          1.82,
+          1.762
+        ]
+      ]
+    },
+    {
+      "at": 2792.475,
+      "load": false,
+      "path": [
+        [
+          1.82,
+          1.762
+        ],
+        [
+          1.82,
+          1.762
+        ]
+      ]
+    },
+    {
+      "at": 2807.655,
+      "load": true,
+      "path": [
+        [
+          1.9697959,
+          1.762
+        ],
+        [
+          4.35,
+          1.75
+        ],
+        [
+          5.45,
+          2.65
+        ],
+        [
+          5.97,
+          3.802
+        ]
+      ]
+    },
+    {
+      "at": 2839.37,
+      "load": false,
+      "path": [
+        [
+          5.97,
+          3.802
+        ],
+        [
+          5.97,
+          3.802
+        ]
+      ]
+    },
+    {
+      "at": 2839.685,
+      "load": false,
+      "path": [
+        [
+          5.97,
+          3.802
+        ],
+        [
+          5.97,
+          3.802
+        ]
+      ]
+    },
+    {
+      "at": 2854.865,
+      "load": true,
+      "path": [
+        [
+          6.1197959,
+          3.802
+        ],
+        [
+          4.85,
+          2.05
+        ],
+        [
+          3.95,
+          1.75
+        ],
+        [
+          1.82,
+          1.762
+        ]
+      ]
+    },
+    {
+      "at": 2890.97,
+      "load": false,
+      "path": [
+        [
+          1.82,
+          1.762
+        ],
+        [
+          1.82,
+          1.762
+        ]
+      ]
+    },
+    {
+      "at": 2891.285,
+      "load": false,
+      "path": [
+        [
+          1.82,
+          1.762
+        ],
+        [
+          1.82,
+          1.762
+        ]
+      ]
+    },
+    {
+      "at": 2906.465,
+      "load": true,
+      "path": [
+        [
+          1.9697959,
+          1.762
+        ],
+        [
+          4.35,
+          1.75
+        ],
+        [
+          5.45,
+          2.65
+        ],
+        [
+          5.97,
+          3.802
+        ]
+      ]
+    },
+    {
+      "at": 2938.18,
+      "load": false,
+      "path": [
+        [
+          5.97,
+          3.802
+        ],
+        [
+          5.97,
+          3.802
+        ]
+      ]
+    },
+    {
+      "at": 2938.495,
+      "load": false,
+      "path": [
+        [
+          5.97,
+          3.802
+        ],
+        [
+          5.97,
+          3.802
+        ]
+      ]
+    },
+    {
+      "at": 2953.675,
+      "load": true,
+      "path": [
+        [
+          6.1197959,
+          3.802
+        ],
+        [
+          4.85,
+          2.05
+        ],
+        [
+          3.95,
+          1.75
+        ],
+        [
+          1.82,
+          1.762
+        ]
+      ]
+    },
+    {
+      "at": 2989.78,
+      "load": false,
+      "path": [
+        [
+          1.82,
+          1.762
+        ],
+        [
+          1.82,
+          1.762
+        ]
+      ]
+    },
+    {
+      "at": 2990.095,
+      "load": false,
+      "path": [
+        [
+          1.82,
+          1.762
+        ],
+        [
+          1.82,
+          1.762
+        ]
+      ]
+    },
+    {
+      "at": 3005.275,
+      "load": true,
+      "path": [
+        [
+          1.9697959,
+          1.762
+        ],
+        [
+          4.35,
+          1.75
+        ],
+        [
+          5.45,
+          2.65
+        ],
+        [
+          5.97,
+          3.802
+        ]
+      ]
+    },
+    {
+      "at": 3036.99,
+      "load": false,
+      "path": [
+        [
+          5.97,
+          3.802
+        ],
+        [
+          5.97,
+          3.802
+        ]
+      ]
+    },
+    {
+      "at": 3037.305,
+      "load": false,
+      "path": [
+        [
+          5.97,
+          3.802
+        ],
+        [
+          5.97,
+          3.802
+        ]
+      ]
+    },
+    {
+      "at": 3052.485,
+      "load": true,
+      "path": [
+        [
+          6.1197959,
+          3.802
+        ],
+        [
+          4.85,
+          2.05
+        ],
+        [
+          3.95,
+          1.75
+        ],
+        [
+          1.82,
+          1.762
+        ]
+      ]
+    },
+    {
+      "at": 3088.59,
+      "load": false,
+      "path": [
+        [
+          1.82,
+          1.762
+        ],
+        [
+          1.82,
+          1.762
+        ]
+      ]
+    },
+    {
+      "at": 3088.905,
+      "load": false,
+      "path": [
+        [
+          1.82,
+          1.762
+        ],
+        [
+          1.82,
+          1.762
+        ]
+      ]
+    },
+    {
+      "at": 3104.085,
+      "load": true,
+      "path": [
+        [
+          1.9697959,
+          1.762
+        ],
+        [
+          4.35,
+          1.75
+        ],
+        [
+          5.45,
+          2.65
+        ],
+        [
+          5.97,
+          3.802
+        ]
+      ]
+    },
+    {
+      "at": 3135.8,
+      "load": false,
+      "path": [
+        [
+          5.97,
+          3.802
+        ],
+        [
+          5.97,
+          3.802
+        ]
+      ]
+    },
+    {
+      "at": 3136.915,
+      "load": false,
+      "path": [
+        [
+          5.97,
+          3.802
+        ],
+        [
+          5.97,
+          3.802
+        ]
+      ]
+    },
+    {
+      "at": 3152.095,
+      "load": true,
+      "path": [
+        [
+          6.1197959,
+          3.802
+        ],
+        [
+          4.85,
+          2.05
+        ],
+        [
+          3.95,
+          1.75
+        ],
+        [
+          1.82,
+          1.762
+        ]
+      ]
+    },
+    {
+      "at": 3188.2,
+      "load": false,
+      "path": [
+        [
+          1.82,
+          1.762
+        ],
+        [
+          1.82,
+          1.762
+        ]
+      ]
+    },
+    {
+      "at": 3188.515,
+      "load": false,
+      "path": [
+        [
+          1.82,
+          1.762
+        ],
+        [
+          1.82,
+          1.762
+        ]
+      ]
+    },
+    {
+      "at": 3203.695,
+      "load": true,
+      "path": [
+        [
+          1.9697959,
+          1.762
+        ],
+        [
+          4.35,
+          1.75
+        ],
+        [
+          5.45,
+          2.65
+        ],
+        [
+          5.97,
+          3.802
+        ]
+      ]
+    },
+    {
+      "at": 3235.41,
+      "load": false,
+      "path": [
+        [
+          5.97,
+          3.802
+        ],
+        [
+          5.97,
+          3.802
+        ]
+      ]
+    },
+    {
+      "at": 3235.725,
+      "load": false,
+      "path": [
+        [
+          5.97,
+          3.802
+        ],
+        [
+          5.97,
+          3.802
+        ]
+      ]
+    },
+    {
+      "at": 3250.905,
+      "load": true,
+      "path": [
+        [
+          6.1197959,
+          3.802
+        ],
+        [
+          4.85,
+          2.05
+        ],
+        [
+          3.95,
+          1.75
+        ],
+        [
+          1.82,
+          1.762
+        ]
+      ]
+    },
+    {
+      "at": 3287.01,
+      "load": false,
+      "path": [
+        [
+          1.82,
+          1.762
+        ],
+        [
+          1.82,
+          1.762
+        ]
+      ]
+    },
+    {
+      "at": 3287.325,
+      "load": false,
+      "path": [
+        [
+          1.82,
+          1.762
+        ],
+        [
+          1.82,
+          1.762
+        ]
+      ]
+    },
+    {
+      "at": 3302.505,
+      "load": true,
+      "path": [
+        [
+          1.9697959,
+          1.762
+        ],
+        [
+          4.35,
+          1.75
+        ],
+        [
+          5.45,
+          2.65
+        ],
+        [
+          5.97,
+          3.802
+        ]
+      ]
+    },
+    {
+      "at": 3334.22,
+      "load": false,
+      "path": [
+        [
+          5.97,
+          3.802
+        ],
+        [
+          5.97,
+          3.802
+        ]
+      ]
+    },
+    {
+      "at": 3334.535,
+      "load": false,
+      "path": [
+        [
+          5.97,
+          3.802
+        ],
+        [
+          5.97,
+          3.802
+        ]
+      ]
+    },
+    {
+      "at": 3349.715,
+      "load": true,
+      "path": [
+        [
+          6.1197959,
+          3.802
+        ],
+        [
+          4.85,
+          2.05
+        ],
+        [
+          3.95,
+          1.75
+        ],
+        [
+          1.82,
+          1.762
+        ]
+      ]
+    },
+    {
+      "at": 3385.8200001,
+      "load": false,
+      "path": [
+        [
+          1.82,
+          1.762
+        ],
+        [
+          1.82,
+          1.762
+        ]
+      ]
+    },
+    {
+      "at": 3386.1350001,
+      "load": false,
+      "path": [
+        [
+          1.82,
+          1.762
+        ],
+        [
+          1.82,
+          1.762
+        ]
+      ]
+    },
+    {
+      "at": 3401.3150001,
+      "load": true,
+      "path": [
+        [
+          1.9697959,
+          1.762
+        ],
+        [
+          4.35,
+          1.75
+        ],
+        [
+          5.45,
+          2.65
+        ],
+        [
+          5.97,
+          3.802
+        ]
+      ]
+    },
+    {
+      "at": 3433.0300001,
+      "load": false,
+      "path": [
+        [
+          5.97,
+          3.802
+        ],
+        [
+          5.97,
+          3.802
+        ]
+      ]
+    },
+    {
+      "at": 3433.3450001,
+      "load": false,
+      "path": [
+        [
+          5.97,
+          3.802
+        ],
+        [
+          5.97,
+          3.802
+        ]
+      ]
+    },
+    {
+      "at": 3448.5250001,
+      "load": true,
+      "path": [
+        [
+          6.1197959,
+          3.802
+        ],
+        [
+          4.85,
+          2.05
+        ],
+        [
+          3.95,
+          1.75
+        ],
+        [
+          1.82,
+          1.762
+        ]
+      ]
+    },
+    {
+      "at": 3484.6300001,
+      "load": false,
+      "path": [
+        [
+          1.82,
+          1.762
+        ],
+        [
+          1.82,
+          1.762
+        ]
+      ]
+    },
+    {
+      "at": 3484.9450001,
+      "load": false,
+      "path": [
+        [
+          1.82,
+          1.762
+        ],
+        [
+          1.82,
+          1.762
+        ]
+      ]
+    },
+    {
+      "at": 3500.1250001,
+      "load": true,
+      "path": [
+        [
+          1.9697959,
+          1.762
+        ],
+        [
+          4.35,
+          1.75
+        ],
+        [
+          5.45,
+          2.65
+        ],
+        [
+          5.97,
+          3.802
+        ]
+      ]
+    },
+    {
+      "at": 3531.8400001,
+      "load": false,
+      "path": [
+        [
+          5.97,
+          3.802
+        ],
+        [
+          5.97,
+          3.802
+        ]
+      ]
+    },
+    {
+      "at": 3532.1550001,
+      "load": false,
+      "path": [
+        [
+          5.97,
+          3.802
+        ],
+        [
+          5.97,
+          3.802
+        ]
+      ]
+    },
+    {
+      "at": 3547.3350001,
+      "load": true,
+      "path": [
+        [
+          6.1197959,
+          3.802
+        ],
+        [
+          4.85,
+          2.05
+        ],
+        [
+          3.95,
+          1.75
+        ],
+        [
+          1.82,
+          1.762
+        ]
+      ]
+    },
+    {
+      "at": 3583.4400001,
+      "load": false,
+      "path": [
+        [
+          1.82,
+          1.762
+        ],
+        [
+          1.82,
+          1.762
+        ]
+      ]
+    },
+    {
+      "at": 3583.7550001,
+      "load": false,
+      "path": [
+        [
+          1.82,
+          1.762
+        ],
+        [
+          1.82,
+          1.762
+        ]
+      ]
+    },
+    {
+      "at": 3598.9350001,
+      "load": true,
+      "path": [
+        [
+          1.9697959,
+          1.762
+        ],
+        [
+          4.35,
+          1.75
+        ],
+        [
+          5.45,
+          2.65
+        ],
+        [
+          5.97,
+          3.802
+        ]
+      ]
+    },
+    {
+      "at": 3630.6500001,
+      "load": false,
+      "path": [
+        [
+          5.97,
+          3.802
+        ],
+        [
+          5.97,
+          3.802
+        ]
+      ]
+    },
+    {
+      "at": 3630.9650001,
+      "load": false,
+      "path": [
+        [
+          5.97,
+          3.802
+        ],
+        [
+          5.97,
+          3.802
+        ]
+      ]
+    },
+    {
+      "at": 3646.1450001,
+      "load": true,
+      "path": [
+        [
+          6.1197959,
+          3.802
+        ],
+        [
+          4.85,
+          2.05
+        ],
+        [
+          3.95,
+          1.75
+        ],
+        [
+          1.82,
+          1.762
+        ]
+      ]
+    },
+    {
+      "at": 3682.2500001,
+      "load": false,
+      "path": [
+        [
+          1.82,
+          1.762
+        ],
+        [
+          1.82,
+          1.762
+        ]
+      ]
+    },
+    {
+      "at": 3682.5650001,
+      "load": false,
+      "path": [
+        [
+          1.82,
+          1.762
+        ],
+        [
+          1.82,
+          1.762
+        ]
+      ]
+    },
+    {
+      "at": 3697.7450001,
+      "load": true,
+      "path": [
+        [
+          1.9697959,
+          1.762
+        ],
+        [
+          4.35,
+          1.75
+        ],
+        [
+          5.45,
+          2.65
+        ],
+        [
+          5.97,
+          3.802
+        ]
+      ]
+    },
+    {
+      "at": 3729.4600001,
+      "load": false,
+      "path": [
+        [
+          5.97,
+          3.802
+        ],
+        [
+          5.97,
+          3.802
+        ]
+      ]
+    },
+    {
+      "at": 3729.7750001,
+      "load": false,
+      "path": [
+        [
+          5.97,
+          3.802
+        ],
+        [
+          5.97,
+          3.802
+        ]
+      ]
+    },
+    {
+      "at": 3744.9550001,
+      "load": true,
+      "path": [
+        [
+          6.1197959,
+          3.802
+        ],
+        [
+          4.85,
+          2.05
+        ],
+        [
+          3.95,
+          1.75
+        ],
+        [
+          1.82,
+          1.762
+        ]
+      ]
+    },
+    {
+      "at": 3781.0600001,
+      "load": false,
+      "path": [
+        [
+          1.82,
+          1.762
+        ],
+        [
+          1.82,
+          1.762
+        ]
+      ]
+    },
+    {
+      "at": 3781.3750001,
+      "load": false,
+      "path": [
+        [
+          1.82,
+          1.762
+        ],
+        [
+          1.82,
+          1.762
+        ]
+      ]
+    },
+    {
+      "at": 3796.5550001,
+      "load": true,
+      "path": [
+        [
+          1.9697959,
+          1.762
+        ],
+        [
+          4.35,
+          1.75
+        ],
+        [
+          5.45,
+          2.65
+        ],
+        [
+          5.97,
+          3.802
+        ]
+      ]
+    },
+    {
+      "at": 3828.2700001,
+      "load": false,
+      "path": [
+        [
+          5.97,
+          3.802
+        ],
+        [
+          5.97,
+          3.802
+        ]
+      ]
+    },
+    {
+      "at": 3828.5850001,
+      "load": false,
+      "path": [
+        [
+          5.97,
+          3.802
+        ],
+        [
+          5.97,
+          3.802
+        ]
+      ]
+    },
+    {
+      "at": 3843.7650001,
+      "load": true,
+      "path": [
+        [
+          6.1197959,
+          3.802
+        ],
+        [
+          4.85,
+          2.05
+        ],
+        [
+          3.95,
+          1.75
+        ],
+        [
+          1.82,
+          1.762
+        ]
+      ]
+    },
+    {
+      "at": 3879.8700001,
+      "load": false,
+      "path": [
+        [
+          1.82,
+          1.762
+        ],
+        [
+          1.82,
+          1.762
+        ]
+      ]
+    },
+    {
+      "at": 3880.1850001,
+      "load": false,
+      "path": [
+        [
+          1.82,
+          1.762
+        ],
+        [
+          1.82,
+          1.762
+        ]
+      ]
+    },
+    {
+      "at": 3895.3650001,
+      "load": true,
+      "path": [
+        [
+          1.9697959,
+          1.762
+        ],
+        [
+          4.35,
+          1.75
+        ],
+        [
+          5.45,
+          2.65
+        ],
+        [
+          5.97,
+          3.802
+        ]
+      ]
+    },
+    {
+      "at": 3927.0800001,
+      "load": false,
+      "path": [
+        [
+          5.97,
+          3.802
+        ],
+        [
+          5.97,
+          3.802
+        ]
+      ]
+    },
+    {
+      "at": 3927.3950001,
+      "load": false,
+      "path": [
+        [
+          5.97,
+          3.802
+        ],
+        [
+          5.97,
+          3.802
+        ]
+      ]
+    },
+    {
+      "at": 3942.5750001,
+      "load": true,
+      "path": [
+        [
+          6.1197959,
+          3.802
+        ],
+        [
+          4.85,
+          2.05
+        ],
+        [
+          3.95,
+          1.75
+        ],
+        [
+          1.82,
+          1.762
+        ]
+      ]
+    },
+    {
+      "at": 3978.6800001,
+      "load": false,
+      "path": [
+        [
+          1.82,
+          1.762
+        ],
+        [
+          1.43,
+          1.57
+        ]
+      ]
+    }
+  ],
+  "signals": [
+    {
+      "name": "深度中断",
+      "at": 2.18
+    },
+    {
+      "name": "失持制动",
+      "at": 1574.78,
+      "uid": 1,
+      "last": {
+        "x": 2.3621342,
+        "y": 1.98,
+        "top": 0.1719036
+      }
+    },
+    {
+      "name": "拾回确认",
+      "at": 1594.73,
+      "uid": 1
+    },
+    {
+      "name": "深度中断",
+      "at": 3135.8
+    }
+  ]
+}
