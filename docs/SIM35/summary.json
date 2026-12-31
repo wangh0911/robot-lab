@@ -1,0 +1,118 @@
+{
+  "random": {
+    "cases": 500,
+    "found": 500,
+    "delivered": 487,
+    "successPct": 97.4,
+    "reasons": {
+      "全部交付 · 已返回客厅": 487,
+      "接近或配送路径不可达": 13
+    },
+    "starts": {
+      "卧室": 126,
+      "客厅": 125,
+      "书房": 124,
+      "厨房": 125
+    },
+    "rejected": [
+      21,
+      56,
+      161,
+      189,
+      196,
+      224,
+      259,
+      294,
+      392,
+      399,
+      427,
+      462,
+      497
+    ],
+    "steps": 9163294,
+    "seconds": 45816.47,
+    "distanceM": 7463.39,
+    "waits": 230,
+    "fusedMeanMm": 0.4813,
+    "odometryMeanMm": 461.9048,
+    "maxPlacementMm": 7.59153,
+    "collisions": 0,
+    "wrong": 0
+  },
+  "clutter": {
+    "cases": 100,
+    "found": 100,
+    "delivered": 97,
+    "successPct": 97.0,
+    "reasons": {
+      "全部交付 · 已返回客厅": 97,
+      "接近或配送路径不可达": 3
+    },
+    "starts": {
+      "书房": 26,
+      "卧室": 26,
+      "客厅": 24,
+      "厨房": 24
+    },
+    "rejected": [
+      532,
+      567,
+      595
+    ],
+    "steps": 1900035,
+    "seconds": 9500.175,
+    "distanceM": 1572.9,
+    "waits": 20,
+    "fusedMeanMm": 0.4842,
+    "odometryMeanMm": 468.7253,
+    "maxPlacementMm": 6.79831,
+    "collisions": 0,
+    "wrong": 0
+  },
+  "soak": {
+    "id": "soak",
+    "seed": 35,
+    "home": "客厅",
+    "signature": "afc3b4f4c70cded5",
+    "goal": 3,
+    "surface": "混合",
+    "status": "ok",
+    "reason": "全部交付 · 已返回客厅",
+    "requests": 200,
+    "completed": 200,
+    "found": 200,
+    "searches": 200,
+    "memory": 199,
+    "forgot": 0,
+    "restored": 0,
+    "pairs": 0,
+    "checks": 200,
+    "collisions": 0,
+    "wrong": 0,
+    "worstMm": 4.84231,
+    "slipMm": 0.48127,
+    "distance": 1479.50985,
+    "seconds": 11254.38,
+    "physics": 2250876,
+    "samples": 2250876,
+    "meanMm": 0.43976,
+    "peakMm": 3.70936,
+    "encoderMm": 3112.20605,
+    "scans": 225088,
+    "fixes": 225088,
+    "waits": 2,
+    "replans": 0,
+    "minGap": 0.12767
+  },
+  "demo": {
+    "search": "全部交付 · 已返回客厅",
+    "memory": "全部交付 · 已返回客厅",
+    "restore": "全部交付 · 已返回客厅",
+    "two": "全部交付 · 已返回客厅",
+    "tray": "全部交付 · 已返回客厅",
+    "chain": "全部交付 · 已返回客厅",
+    "replan": "全部交付 · 已返回客厅",
+    "ambiguous": "多个相似目标，请指定左侧或右侧",
+    "loss": "定位超时 · 制动待援"
+  }
+}

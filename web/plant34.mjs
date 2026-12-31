@@ -11,12 +11,49 @@ export class Plant extends Trial {
     // The kinematic pad has no normal load sensor in Rapier. Use the compliant
     // model's per-pad normal force and integrate the net Coulomb shear impulse.
     // Native pad friction is zero to avoid applying both laws. No pose constraint.
-    const t = this.held
+    this.applyGrip(this.held, this.arm, this.hand)
+    if (this.partner) this.applyGrip(this.partner, 1 - this.arm, this.partnerHand)
+    for (const [i, a] of this.arms.entries())
+      for (const j of ph.jaws[i]) {
+        const { pos, rot } = gripper(p, i, a.angle, j.sign * spread(a.gap), a.slide)
+        j.body.setNextKinematicTranslation(pos)
+        j.body.setNextKinematicRotation(rot)
+      }
+    this.lastYaw = p.a
+    ph.world.step()
+    const items = this.items
+    for (const t of items) {
+      t[t === this.partner ? 'otherContacts' : 'contacts'] = ph.jaws[
+        t === this.partner ? 1 - this.arm : (this.arm ?? 0)
+      ].filter((j) => ph.touching(t.cube, j.col)).length
+      t.supported =
+        ph.touching(t.cube, ph.floor) ||
+        this.blocks.some((c) => ph.touching(t.cube, c)) ||
+        items.some(
+          (o) => o !== t && o.body.translation().y < t.body.translation().y && ph.touching(t.cube, o.cube),
+        )
+      if (
+        ph.touching(ph.hull, t.cube) ||
+        ph.jaws[t === this.partner ? this.arm : 1 - (this.arm ?? 0)].some((j) => ph.touching(t.cube, j.col))
+      )
+        this.bump++
+    }
+    if (
+      this.blocks.some(
+        (c) => ph.touching(ph.hull, c) || ph.jaws.some((pair) => pair.some((j) => ph.touching(c, j.col))),
+      )
+    )
+      this.bump++
+    if (this.bump) throw Error('底盘或非工作夹爪碰到物品')
+  }
+  applyGrip(t, arm, hand) {
+    const ph = this.physics,
+      p = this.p
     if (t) t.body.resetForces(true)
-    if (this.lifting && t?.contacts === 2 && this.hand) {
-      const a = this.arms[this.arm],
-        mid = gripper(p, this.arm, a.angle, 0, a.slide).pos
-      const old = ph.jaws[this.arm].map((j) => j.body.translation())
+    if (this.lifting && t && (t === this.partner ? t.otherContacts : t.contacts) === 2 && hand) {
+      const a = this.arms[arm],
+        mid = gripper(p, arm, a.angle, 0, a.slide).pos
+      const old = ph.jaws[arm].map((j) => j.body.translation())
       const along = Math.cos(p.a),
         side = -Math.sin(p.a),
         v = t.body.linvel(),
@@ -30,7 +67,7 @@ export class Plant extends Trial {
         mass * ((delta('x') / 0.005 - v.x + ex * 22) * along + (delta('z') / 0.005 - v.z + ez * 22) * side)
       const vertical =
         mass * (delta('y') / 0.005 - v.y + 9.81 * 0.005 + ((old[0].y + old[1].y) * 0.5 - offset.y) * 22)
-      const limit = 2 * Math.min(...this.hand.forces) * t.cube.friction() * 0.005
+      const limit = 2 * Math.min(...hand.forces) * t.cube.friction() * 0.005
       const ratio = Math.min(1, limit / Math.max(1e-9, Math.hypot(tangent, vertical)))
       // Rolling resistance at the two compliant pads. Use only the residual
       // friction budget after supporting gravity and translational acceleration.
@@ -57,35 +94,5 @@ export class Plant extends Trial {
         true,
       )
     }
-    for (const [i, a] of this.arms.entries())
-      for (const j of ph.jaws[i]) {
-        const { pos, rot } = gripper(p, i, a.angle, j.sign * spread(a.gap), a.slide)
-        j.body.setNextKinematicTranslation(pos)
-        j.body.setNextKinematicRotation(rot)
-      }
-    this.lastYaw = p.a
-    ph.world.step()
-    const items = this.items
-    for (const t of items) {
-      t.contacts = ph.jaws[this.arm ?? 0].filter((j) => ph.touching(t.cube, j.col)).length
-      t.supported =
-        ph.touching(t.cube, ph.floor) ||
-        this.blocks.some((c) => ph.touching(t.cube, c)) ||
-        items.some(
-          (o) => o !== t && o.body.translation().y < t.body.translation().y && ph.touching(t.cube, o.cube),
-        )
-      if (
-        ph.touching(ph.hull, t.cube) ||
-        ph.jaws[1 - (this.arm ?? 0)].some((j) => ph.touching(t.cube, j.col))
-      )
-        this.bump++
-    }
-    if (
-      this.blocks.some(
-        (c) => ph.touching(ph.hull, c) || ph.jaws.some((pair) => pair.some((j) => ph.touching(c, j.col))),
-      )
-    )
-      this.bump++
-    if (this.bump) throw Error('底盘或非工作夹爪碰到物品')
   }
 }

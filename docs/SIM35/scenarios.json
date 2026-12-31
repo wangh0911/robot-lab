@@ -1,0 +1,825 @@
+[
+  {
+    "id": "search",
+    "seed": 35,
+    "home": "厨房",
+    "signature": "2cd3aed286bf4fcf",
+    "goal": 3,
+    "surface": "混合",
+    "status": "ok",
+    "reason": "全部交付 · 已返回客厅",
+    "requests": 1,
+    "completed": 1,
+    "found": 1,
+    "searches": 7,
+    "memory": 0,
+    "forgot": 0,
+    "restored": 0,
+    "pairs": 0,
+    "checks": 1,
+    "collisions": 0,
+    "wrong": 0,
+    "worstMm": 0.96953,
+    "slipMm": 0.44363,
+    "distance": 18.14519,
+    "seconds": 108.41,
+    "physics": 21682,
+    "samples": 21682,
+    "meanMm": 0.4847,
+    "peakMm": 2.45061,
+    "encoderMm": 224.72804,
+    "scans": 2169,
+    "fixes": 2169,
+    "waits": 3,
+    "replans": 0,
+    "minGap": 0.0532,
+    "ledger": [
+      {
+        "uid": 1,
+        "body": 0,
+        "color": "蓝",
+        "observed": "蓝",
+        "from": "厨房",
+        "to": "书房交付点",
+        "actual": "蓝",
+        "at": 85.86,
+        "reason": "交付",
+        "error": 0.96953,
+        "visual": 0.88128,
+        "trial": 3.32256,
+        "height": 0,
+        "grams": 68.09378,
+        "arm": 0,
+        "query": "蓝色方盒"
+      }
+    ],
+    "events": [
+      {
+        "time": 59.175,
+        "step": 5,
+        "text": "交付 · 书房交付点"
+      },
+      {
+        "time": 60.16,
+        "step": 1,
+        "text": "动态避让 · 制动等待通过"
+      },
+      {
+        "time": 62.405,
+        "step": 1,
+        "text": "通道恢复 · 继续跟踪路线"
+      },
+      {
+        "time": 78.645,
+        "step": 5,
+        "text": "交付 · 低速寻找支承"
+      },
+      {
+        "time": 85.86,
+        "step": 5,
+        "text": "全部验收 · 返回客厅"
+      },
+      {
+        "time": 108.41,
+        "step": 6,
+        "text": "全部交付 · 已返回客厅"
+      }
+    ]
+  },
+  {
+    "id": "memory",
+    "seed": 35,
+    "home": "厨房",
+    "signature": "e9398ffb1746277e",
+    "goal": 3,
+    "surface": "混合",
+    "status": "ok",
+    "reason": "全部交付 · 已返回客厅",
+    "requests": 1,
+    "completed": 1,
+    "found": 1,
+    "searches": 8,
+    "memory": 0,
+    "forgot": 1,
+    "restored": 0,
+    "pairs": 0,
+    "checks": 1,
+    "collisions": 0,
+    "wrong": 0,
+    "worstMm": 1.32205,
+    "slipMm": 0.4056,
+    "distance": 18.88074,
+    "seconds": 107.625,
+    "physics": 21525,
+    "samples": 21525,
+    "meanMm": 0.49433,
+    "peakMm": 2.43601,
+    "encoderMm": 208.6736,
+    "scans": 2153,
+    "fixes": 2153,
+    "waits": 0,
+    "replans": 0,
+    "minGap": 1.3315,
+    "ledger": [
+      {
+        "uid": 1,
+        "body": 0,
+        "color": "蓝",
+        "observed": "蓝",
+        "from": "厨房",
+        "to": "书房交付点",
+        "actual": "蓝",
+        "at": 85.025,
+        "reason": "交付",
+        "error": 1.32205,
+        "visual": 1.07151,
+        "trial": 3.32652,
+        "height": 0,
+        "grams": 68.09378,
+        "arm": 0,
+        "query": "蓝色方盒"
+      }
+    ],
+    "events": [
+      {
+        "time": 59.995,
+        "step": 4,
+        "text": "夹后复核 · 对照颜色、深度与夹爪位置"
+      },
+      {
+        "time": 60.19,
+        "step": 4,
+        "text": "夹后复核通过 · 辅助相机"
+      },
+      {
+        "time": 60.59,
+        "step": 5,
+        "text": "交付 · 书房交付点"
+      },
+      {
+        "time": 77.81,
+        "step": 5,
+        "text": "交付 · 低速寻找支承"
+      },
+      {
+        "time": 85.025,
+        "step": 5,
+        "text": "全部验收 · 返回客厅"
+      },
+      {
+        "time": 107.625,
+        "step": 6,
+        "text": "全部交付 · 已返回客厅"
+      }
+    ]
+  },
+  {
+    "id": "restore",
+    "seed": 35,
+    "home": "客厅",
+    "signature": "147cf3ce347d0c57",
+    "goal": 3,
+    "surface": "混合",
+    "status": "ok",
+    "reason": "全部交付 · 已返回客厅",
+    "requests": 1,
+    "completed": 1,
+    "found": 1,
+    "searches": 1,
+    "memory": 0,
+    "forgot": 0,
+    "restored": 1,
+    "pairs": 0,
+    "checks": 3,
+    "collisions": 0,
+    "wrong": 0,
+    "worstMm": 4.1044,
+    "slipMm": 0.35839,
+    "distance": 17.78359,
+    "seconds": 151.505,
+    "physics": 30301,
+    "samples": 30301,
+    "meanMm": 0.41854,
+    "peakMm": 2.13908,
+    "encoderMm": 529.4932,
+    "scans": 3031,
+    "fixes": 3031,
+    "waits": 0,
+    "replans": 0,
+    "minGap": null,
+    "ledger": [
+      {
+        "uid": 2,
+        "body": 1,
+        "color": "紫",
+        "observed": "紫",
+        "from": "客厅",
+        "to": "临时区",
+        "actual": "紫",
+        "at": 38.195,
+        "reason": "临时安放",
+        "error": 1.1205,
+        "visual": 1.24958,
+        "trial": 3.26388,
+        "height": 0,
+        "grams": 68.09378,
+        "arm": 1,
+        "query": "紫色方盒"
+      },
+      {
+        "uid": 1,
+        "body": 0,
+        "color": "蓝",
+        "observed": "蓝",
+        "from": "客厅",
+        "to": "书房交付点",
+        "actual": "蓝",
+        "at": 93.15,
+        "reason": "交付",
+        "error": 1.28351,
+        "visual": 1.11088,
+        "trial": 3.32249,
+        "height": 0,
+        "grams": 68.09378,
+        "arm": 0,
+        "query": "蓝色方盒"
+      },
+      {
+        "uid": 2,
+        "body": 1,
+        "color": "紫",
+        "observed": "紫",
+        "from": "客厅",
+        "to": "原支承点",
+        "actual": "紫",
+        "at": 146.105,
+        "reason": "归位",
+        "error": 4.1044,
+        "visual": 4.13141,
+        "trial": 3.32218,
+        "height": 0.10985,
+        "grams": 68.09378,
+        "arm": 1,
+        "query": "紫色方盒"
+      }
+    ],
+    "events": [
+      {
+        "time": 127.22,
+        "step": 4,
+        "text": "夹后复核 · 对照颜色、深度与夹爪位置"
+      },
+      {
+        "time": 127.415,
+        "step": 4,
+        "text": "夹后复核通过 · 辅助相机"
+      },
+      {
+        "time": 127.815,
+        "step": 5,
+        "text": "归位 · 原支承点"
+      },
+      {
+        "time": 139.51,
+        "step": 5,
+        "text": "归位 · 低速寻找支承"
+      },
+      {
+        "time": 146.105,
+        "step": 5,
+        "text": "全部验收 · 返回客厅"
+      },
+      {
+        "time": 151.505,
+        "step": 6,
+        "text": "全部交付 · 已返回客厅"
+      }
+    ]
+  },
+  {
+    "id": "two",
+    "seed": 35,
+    "home": "客厅",
+    "signature": "89e1d3f5f12e8f8a",
+    "goal": 3,
+    "surface": "混合",
+    "status": "ok",
+    "reason": "全部交付 · 已返回客厅",
+    "requests": 1,
+    "completed": 2,
+    "found": 1,
+    "searches": 1,
+    "memory": 0,
+    "forgot": 0,
+    "restored": 0,
+    "pairs": 1,
+    "checks": 2,
+    "collisions": 0,
+    "wrong": 0,
+    "worstMm": 1.51717,
+    "slipMm": 0.36195,
+    "distance": 12.60523,
+    "seconds": 77.185,
+    "physics": 15437,
+    "samples": 15437,
+    "meanMm": 0.47749,
+    "peakMm": 2.29151,
+    "encoderMm": 220.85659,
+    "scans": 1544,
+    "fixes": 1544,
+    "waits": 0,
+    "replans": 0,
+    "minGap": null,
+    "ledger": [
+      {
+        "uid": 1,
+        "body": 0,
+        "color": "蓝",
+        "observed": "蓝",
+        "from": "客厅",
+        "to": "书房交付点",
+        "actual": "蓝",
+        "at": 54.245,
+        "reason": "交付",
+        "error": 1.33928,
+        "visual": 1.0348,
+        "trial": 3.32701,
+        "height": 0,
+        "grams": 68.09378,
+        "arm": 0,
+        "query": "蓝色方盒"
+      },
+      {
+        "uid": 2,
+        "body": 1,
+        "color": "青",
+        "observed": "青",
+        "from": "客厅",
+        "to": "书房交付点",
+        "actual": "青",
+        "at": 54.245,
+        "reason": "交付",
+        "error": 1.51717,
+        "visual": 1.41466,
+        "trial": 3.32701,
+        "height": 0,
+        "grams": 68,
+        "arm": 1,
+        "query": "青色方盒"
+      }
+    ],
+    "events": [
+      {
+        "time": 21.15,
+        "step": 4,
+        "text": "夹后复核通过 · 辅助相机"
+      },
+      {
+        "time": 21.745,
+        "step": 4,
+        "text": "双臂夹后复核通过"
+      },
+      {
+        "time": 21.745,
+        "step": 5,
+        "text": "交付 · 书房交付点"
+      },
+      {
+        "time": 47.03,
+        "step": 5,
+        "text": "交付 · 低速寻找支承"
+      },
+      {
+        "time": 54.56,
+        "step": 5,
+        "text": "全部验收 · 返回客厅"
+      },
+      {
+        "time": 77.185,
+        "step": 6,
+        "text": "全部交付 · 已返回客厅"
+      }
+    ]
+  },
+  {
+    "id": "tray",
+    "seed": 35,
+    "home": "客厅",
+    "signature": "15761fb8e78c5672",
+    "goal": 3,
+    "surface": "混合",
+    "status": "ok",
+    "reason": "全部交付 · 已返回客厅",
+    "requests": 1,
+    "completed": 1,
+    "found": 1,
+    "searches": 1,
+    "memory": 0,
+    "forgot": 0,
+    "restored": 0,
+    "pairs": 1,
+    "checks": 2,
+    "collisions": 0,
+    "wrong": 0,
+    "worstMm": 1.39341,
+    "slipMm": 0.47235,
+    "distance": 12.60513,
+    "seconds": 77.185,
+    "physics": 15437,
+    "samples": 15437,
+    "meanMm": 0.47603,
+    "peakMm": 2.29393,
+    "encoderMm": 220.60606,
+    "scans": 1544,
+    "fixes": 1544,
+    "waits": 0,
+    "replans": 0,
+    "minGap": null,
+    "ledger": [
+      {
+        "uid": 1,
+        "body": 0,
+        "color": "蓝",
+        "observed": "蓝",
+        "from": "客厅",
+        "to": "书房交付点",
+        "actual": "蓝",
+        "at": 54.31,
+        "reason": "交付",
+        "error": 1.30907,
+        "visual": 1.11014,
+        "trial": 3.16415,
+        "height": 0,
+        "grams": 68.09378,
+        "arm": 0,
+        "query": "蓝色方盒"
+      },
+      {
+        "uid": 2,
+        "body": 1,
+        "color": "青",
+        "observed": "青",
+        "from": "客厅",
+        "to": "书房交付点",
+        "actual": "青",
+        "at": 54.31,
+        "reason": "交付",
+        "error": 1.39341,
+        "visual": 1.12261,
+        "trial": 3.16415,
+        "height": 0,
+        "grams": 68,
+        "arm": 1,
+        "query": "青色方盒"
+      }
+    ],
+    "events": [
+      {
+        "time": 21.155,
+        "step": 4,
+        "text": "夹后复核通过 · 辅助相机"
+      },
+      {
+        "time": 21.75,
+        "step": 4,
+        "text": "双臂夹后复核通过"
+      },
+      {
+        "time": 21.75,
+        "step": 5,
+        "text": "交付 · 书房交付点"
+      },
+      {
+        "time": 47.1,
+        "step": 5,
+        "text": "交付 · 低速寻找支承"
+      },
+      {
+        "time": 54.625,
+        "step": 5,
+        "text": "全部验收 · 返回客厅"
+      },
+      {
+        "time": 77.185,
+        "step": 6,
+        "text": "全部交付 · 已返回客厅"
+      }
+    ]
+  },
+  {
+    "id": "chain",
+    "seed": 35,
+    "home": "客厅",
+    "signature": "46ab65ad878ac8b9",
+    "goal": 3,
+    "surface": "混合",
+    "status": "ok",
+    "reason": "全部交付 · 已返回客厅",
+    "requests": 3,
+    "completed": 3,
+    "found": 3,
+    "searches": 9,
+    "memory": 0,
+    "forgot": 0,
+    "restored": 0,
+    "pairs": 0,
+    "checks": 3,
+    "collisions": 0,
+    "wrong": 0,
+    "worstMm": 4.11317,
+    "slipMm": 2.00673,
+    "distance": 32.25207,
+    "seconds": 214.7,
+    "physics": 42940,
+    "samples": 42940,
+    "meanMm": 0.48482,
+    "peakMm": 2.7213,
+    "encoderMm": 541.96633,
+    "scans": 4294,
+    "fixes": 4294,
+    "waits": 0,
+    "replans": 0,
+    "minGap": null,
+    "ledger": [
+      {
+        "uid": 1,
+        "body": 0,
+        "color": "蓝",
+        "observed": "蓝",
+        "from": "客厅",
+        "to": "书房交付点",
+        "actual": "蓝",
+        "at": 53.715,
+        "reason": "交付",
+        "error": 1.54692,
+        "visual": 1.46907,
+        "trial": 3.32701,
+        "height": 0,
+        "grams": 68.09378,
+        "arm": 0,
+        "query": "蓝色方盒"
+      },
+      {
+        "uid": 2,
+        "body": 1,
+        "color": "绿",
+        "observed": "绿",
+        "from": "厨房",
+        "to": "客厅交付点",
+        "actual": "绿",
+        "at": 120.45,
+        "reason": "交付",
+        "error": 4.11317,
+        "visual": 4.17771,
+        "trial": 2.98741,
+        "height": 319.68597,
+        "grams": 58.10398,
+        "arm": 0,
+        "query": "绿色圆罐"
+      },
+      {
+        "uid": 3,
+        "body": 2,
+        "color": "红",
+        "observed": "红",
+        "from": "卧室",
+        "to": "厨房交付点",
+        "actual": "红",
+        "at": 195.255,
+        "reason": "交付",
+        "error": 0.39287,
+        "visual": 0.27241,
+        "trial": 3.25774,
+        "height": 134.94436,
+        "grams": 68.09378,
+        "arm": 1,
+        "query": "红色方盒"
+      }
+    ],
+    "events": [
+      {
+        "time": 158.895,
+        "step": 4,
+        "text": "夹后复核 · 对照颜色、深度与夹爪位置"
+      },
+      {
+        "time": 159.025,
+        "step": 4,
+        "text": "夹后复核通过 · 头部相机"
+      },
+      {
+        "time": 159.425,
+        "step": 5,
+        "text": "交付 · 厨房交付点"
+      },
+      {
+        "time": 188.035,
+        "step": 5,
+        "text": "交付 · 低速寻找支承"
+      },
+      {
+        "time": 195.255,
+        "step": 5,
+        "text": "全部验收 · 返回客厅"
+      },
+      {
+        "time": 214.7,
+        "step": 6,
+        "text": "全部交付 · 已返回客厅"
+      }
+    ]
+  },
+  {
+    "id": "replan",
+    "seed": 35,
+    "home": "厨房",
+    "signature": "d06b75402f935e46",
+    "goal": 3,
+    "surface": "混合",
+    "status": "ok",
+    "reason": "全部交付 · 已返回客厅",
+    "requests": 1,
+    "completed": 1,
+    "found": 1,
+    "searches": 7,
+    "memory": 0,
+    "forgot": 0,
+    "restored": 0,
+    "pairs": 0,
+    "checks": 1,
+    "collisions": 0,
+    "wrong": 0,
+    "worstMm": 0.72723,
+    "slipMm": 0.37625,
+    "distance": 18.82083,
+    "seconds": 108.135,
+    "physics": 21627,
+    "samples": 21627,
+    "meanMm": 0.48945,
+    "peakMm": 2.16153,
+    "encoderMm": 350.31657,
+    "scans": 2163,
+    "fixes": 2163,
+    "waits": 0,
+    "replans": 1,
+    "minGap": null,
+    "ledger": [
+      {
+        "uid": 1,
+        "body": 0,
+        "color": "蓝",
+        "observed": "蓝",
+        "from": "厨房",
+        "to": "书房交付点",
+        "actual": "蓝",
+        "at": 84.035,
+        "reason": "交付",
+        "error": 0.72723,
+        "visual": 0.55806,
+        "trial": 3.30882,
+        "height": 0,
+        "grams": 68.09378,
+        "arm": 0,
+        "query": "蓝色方盒"
+      }
+    ],
+    "events": [
+      {
+        "time": 58.96,
+        "step": 4,
+        "text": "夹后复核 · 对照颜色、深度与夹爪位置"
+      },
+      {
+        "time": 59.155,
+        "step": 4,
+        "text": "夹后复核通过 · 辅助相机"
+      },
+      {
+        "time": 59.555,
+        "step": 5,
+        "text": "交付 · 书房交付点"
+      },
+      {
+        "time": 76.82,
+        "step": 5,
+        "text": "交付 · 低速寻找支承"
+      },
+      {
+        "time": 84.035,
+        "step": 5,
+        "text": "全部验收 · 返回客厅"
+      },
+      {
+        "time": 108.135,
+        "step": 6,
+        "text": "全部交付 · 已返回客厅"
+      }
+    ]
+  },
+  {
+    "id": "ambiguous",
+    "seed": 35,
+    "home": "客厅",
+    "signature": "5afae5c36b781e98",
+    "goal": 3,
+    "surface": "混合",
+    "status": "stop",
+    "reason": "多个相似目标，请指定左侧或右侧",
+    "requests": 1,
+    "completed": 0,
+    "found": 0,
+    "searches": 1,
+    "memory": 0,
+    "forgot": 0,
+    "restored": 0,
+    "pairs": 0,
+    "checks": 0,
+    "collisions": 0,
+    "wrong": 0,
+    "worstMm": 0,
+    "slipMm": 0,
+    "distance": 0.04806,
+    "seconds": 4.625,
+    "physics": 925,
+    "samples": 925,
+    "meanMm": 0.36732,
+    "peakMm": 1.05574,
+    "encoderMm": 1.7104,
+    "scans": 93,
+    "fixes": 93,
+    "waits": 0,
+    "replans": 0,
+    "minGap": null,
+    "ledger": [],
+    "events": [
+      {
+        "time": 0,
+        "step": -1,
+        "text": "等待本次任务授权"
+      },
+      {
+        "time": 0,
+        "step": 0,
+        "text": "搜索 · 客厅 / 蓝色方盒"
+      },
+      {
+        "time": 4.625,
+        "step": 6,
+        "text": "多个相似目标，请指定左侧或右侧"
+      }
+    ]
+  },
+  {
+    "id": "loss",
+    "seed": 35,
+    "home": "厨房",
+    "signature": "8fafcd86335587e6",
+    "goal": 3,
+    "surface": "混合",
+    "status": "stop",
+    "reason": "定位超时 · 制动待援",
+    "requests": 1,
+    "completed": 0,
+    "found": 0,
+    "searches": 0,
+    "memory": 0,
+    "forgot": 0,
+    "restored": 0,
+    "pairs": 0,
+    "checks": 0,
+    "collisions": 0,
+    "wrong": 0,
+    "worstMm": 0,
+    "slipMm": 0,
+    "distance": 0.03867,
+    "seconds": 1.8,
+    "physics": 360,
+    "samples": 360,
+    "meanMm": 0.37069,
+    "peakMm": 0.77309,
+    "encoderMm": 0.46383,
+    "scans": 24,
+    "fixes": 24,
+    "waits": 0,
+    "replans": 0,
+    "minGap": null,
+    "ledger": [],
+    "events": [
+      {
+        "time": 0,
+        "step": -1,
+        "text": "等待本次任务授权"
+      },
+      {
+        "time": 0,
+        "step": 0,
+        "text": "搜索 · 客厅 / 蓝色方盒"
+      },
+      {
+        "time": 1.8,
+        "step": 6,
+        "text": "定位超时 · 制动待援"
+      }
+    ]
+  }
+]

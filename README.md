@@ -1,8 +1,12 @@
 # 小砾 · 履带机器人软件实验室
 
-**开发版** · [版本切换与历史来源](VERSIONS.md) · [SIM 34 发行分支](https://github.com/wangh0911/robot-lab/tree/sim/34)
+**SIM 35 · 真实家庭环境自主作业**　[设计与使用指南](docs/SIM35/设计评审.md) · [试验汇总](docs/SIM35/summary.json) · [版本索引](VERSIONS.md)
 
-使用 Python 3.10+ 在本目录运行 `python -X utf8 Start34.py`。没有 WebGL 2 时可加 `--cpu`。默认仅运行本地软件仿真。旧版离线 ZIP 未纳入 Git，可切换到对应分支查看随包文件和启动说明。
+使用 Python 3.10+ 双击 `Start35.cmd` 或在本目录运行 `python -X utf8 Start35.py`。默认打开 [三维家庭实验室](http://127.0.0.1:8796/lab35.html)，无 WebGL 2 时使用 `Start35CPU.cmd`。仅运行本机仿真，默认关闭联网视觉。
+
+先体验「跨房寻物」，再切换「搬开与归位」「双臂共抬托盘」「临时封路」。可编辑房间并保存、加载场景和取送回放。切换版本前请保存本地修改。
+
+![小砾 SIM 35 三维实验室](docs/SIM35/home.png)
 
 [SIM 34 · 全屋连续取送](docs/SIM34/设计评审.md) · [进入实验室](http://127.0.0.1:8795/lab34.html) · [软件三维](http://127.0.0.1:8795/lab34.html?cpu=1) · [测试汇总](docs/SIM34/全屋连续验证.csv) · [版本分支](https://github.com/wangh0911/robot-lab/tree/sim/34) · 启动用 `python -X utf8 Start34.py`，默认离线。
 

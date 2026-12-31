@@ -410,6 +410,7 @@ export class Trial extends Flat {
     this.grasping = true
     const width = tactile(ph, path.arm, touched, 66 + 62 * a.gap)
     guard(width && Math.abs(width - path.w) < 4.5, '开度与视觉不一致')
+    if (this.seatPads) yield* this.seatPads(a, width, touched)
     this.material = adapt(this.probe(touched))
     const m = this.material
     this.phase(3, m.label + ' · 腕部预加载')

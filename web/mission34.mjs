@@ -85,7 +85,7 @@ export class Mission extends House {
         if (this.lifting && !this.releasing) {
           const t = this.held,
             u = t.body.translation(),
-            v = gripper(this.p, 0, this.arms[0].angle, 0, this.arms[0].slide).pos
+            v = gripper(this.p, this.arm, this.arms[this.arm].angle, 0, this.arms[this.arm].slide).pos
           const slip = Math.hypot(u.x - v.x, u.y - v.y, u.z - v.z)
           if (!this.falling) s.slip = Math.max(s.slip, slip)
           if (t.contacts !== 2 || slip > 0.006) {
@@ -237,13 +237,20 @@ export class Mission extends House {
     this.resetHand()
     this.phase(2, '复测' + color + '色目标 · 计算腕部高度')
     const target = (this.target = yield* this.measure(s, color))
-    const path = (this.path = solve(target)),
-      a = this.arms[0]
+    this.checkCategory?.(target)
+    const path = (this.path = solve(target, this.sideApproach || false)),
+      a = this.arms[this.arm]
+    if (this.arm === 1 && !this.sideApproach) {
+      path.arm = 1
+      path.y += 0.436
+      path.pre.y = path.y
+    }
     this.objectHeight = target.top - target.bottom
     // Straight final approach from the local staging lane. Resolve small lateral errors first.
-    if (Math.abs(path.y - this.p.y) > 0.001) yield* this.go(path.pre, 0)
+    if (this.sideApproach) yield* this.go(path.pre, path.a)
+    else if (Math.abs(path.y - this.p.y) > 0.001) yield* this.go(path.pre, 0)
     if (path.angle) yield* this.joint(a, path.angle, 0)
-    yield* this.drive(path.x - this.p.x, 0.15)
+    yield* this.drive(this.sideApproach ? this.sideApproach * (path.y - this.p.y) : path.x - this.p.x, 0.15)
     check(yield* this.review('下探前', target), '近距视角均不足，拒绝下探')
     this.picking = true
     yield* super.pick(a, path)
@@ -265,7 +272,7 @@ export class Mission extends House {
     yield* this.wait(0.4)
   }
   *release(to, color, reason) {
-    const a = this.arms[0],
+    const a = this.arms[this.arm],
       t = this.held
     this.phase(5, reason + ' · 低速寻找支承')
     // Approach the floor under feedback; never open the jaws until supported.
@@ -309,7 +316,7 @@ export class Mission extends House {
     this.resetHand()
   }
   *drop() {
-    const a = this.arms[0],
+    const a = this.arms[this.arm],
       t = this.held
     this.phase(4, '失持注入 · 指距意外张开')
     this.falling = true
@@ -318,7 +325,7 @@ export class Mission extends House {
     yield* this.recover()
   }
   *recover() {
-    const a = this.arms[0],
+    const a = this.arms[this.arm],
       t = this.held
     check(this.monitor === 'loss', '未检测到物品脱离')
     this.signals.push({ name: '失持制动', at: this.time, uid: t.uid, last: this.lostAt })
@@ -358,7 +365,7 @@ export class Mission extends House {
       if (this.mode === 'again') yield* this.drop()
     }
     this.phase(5, (temp ? '搬至' : '配送至') + z.name)
-    const a = this.arms[0]
+    const a = this.arms[this.arm]
     yield* this.joint(a, 0, 0.115, 0.055)
     yield* this.nav(pre(z))
     this.aim({ ...z, top: 0.07 })
