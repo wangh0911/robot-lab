@@ -1,0 +1,72 @@
+import {chromium} from 'playwright-core'
+import assert from 'node:assert/strict'
+import {mkdirSync} from 'node:fs'
+mkdirSync('tmp',{recursive:true})
+const root=process.env.LAB_URL||'http://127.0.0.1:8784/'
+for(const cpu of [true,false]){
+ const b=await chromium.launch({channel:'chrome',args:cpu?['--disable-webgl']:['--enable-unsafe-swiftshader','--use-angle=swiftshader']})
+ try{
+  const page=await b.newPage({viewport:{width:1370,height:1100}})
+  const errors=[]
+  page.setDefaultTimeout(18000)
+  page.on('pageerror',e=>{console.error(e);errors.push(e.message)})
+  page.on('response',r=>{if(r.status()>=400)errors.push(r.url())})
+  await page.goto(root+'lab30.html')
+  await page.waitForSelector('#cursor',{state:'attached'})
+  assert.match(await page.innerText('#engine'),cpu?/CPU/:/WebGL/)
+  const summary=()=>page.innerText('#summary')
+  assert.match(await summary(),/送达并释放/)
+  assert.match(await page.innerText('#info'),/137 \/ 150/)
+  await page.screenshot({path:'tmp/30lab'+Number(cpu)+'.png'})
+  await page.click('[data-v="1"]')
+  await page.click('[data-v="2"]')
+  await page.click('[data-v="0"]')
+  await page.click('#chapters button')
+  await page.click('#run')
+  await page.waitForFunction(()=>Number(document.querySelector('#time').value)>1)
+  await page.click('#run')
+  await page.locator('#time').fill('27')
+  assert.match(await page.innerText('#phase'),/越障/)
+  if(cpu){
+   await page.selectOption('#second','box')
+   assert.match(await summary(),/150 g/)
+   await page.click('[data-p="wet"]')
+   assert.match(await summary(),/保压/)
+   await page.click('[data-p="pulse"]')
+   assert.match(await summary(),/送达/)
+   await page.selectOption('#active','0')
+   assert.match(await summary(),/失持/)
+   await page.selectOption('#mode','right')
+   await page.selectOption('#fault','lost')
+   assert.match(await summary(),/右臂.*丢失/)
+   await page.click('[data-p="pair"]')
+   const [down]=await Promise.all([page.waitForEvent('download'),page.click('#export')])
+   assert.equal(await down.failure(),null)
+   await page.setViewportSize({width:390,height:844})
+   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
+   await page.setViewportSize({width:1370,height:940})
+  }
+  await page.goto(root+'dispatch30.html'+(cpu?'?cpu=1':''))
+  const wait=s=>page.waitForFunction(s=>document.getElementById('state')?.textContent.includes(s),s,{timeout:24000})
+  await wait('等待授权')
+  await page.selectOption('#speed','16')
+  if(cpu){
+   await page.click('#go')
+   await page.waitForFunction(()=>!document.querySelector('#disconnect').disabled,null,{timeout:32000})
+   await page.click('#disconnect')
+   await wait('急停锁定')
+   assert.match(await page.innerText('#grip30'),/测力反馈丢失/)
+   await page.click('#reset')
+   await page.click('#restart')
+   await wait('等待授权')
+  }
+  await page.click('#go')
+  await page.waitForFunction(()=>document.getElementById('face28')?.textContent.includes('寻找'))
+  await page.click('#stop')
+  await wait('已暂停')
+  await page.click('#estop')
+  await wait('急停锁定')
+  console.log(cpu?'CPU':'GL',await page.innerText('#backend'),await page.innerText('#state'))
+  assert.deepEqual(errors,[])
+ }finally{await b.close()}
+}

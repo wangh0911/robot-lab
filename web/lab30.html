@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>小砾 · 灵巧手实验室 / SIM 30</title><link rel="icon" href="data:,"><link rel="stylesheet" href="lab30.css"></head>
+<body><header><nav><strong><i>◉ ◉</i> 小砾 <small> / SIM 30</small></strong><a href="lab29.html">履带试验场</a><a id="room" href="dispatch30.html">全屋配送 ↗</a></nav></header>
+<main>
+<div class="lead"><div><small>XL650　 /　 P9　 +　 GRIP LAB</small><h1>灵巧手实验室</h1></div><p>三分区柔性指垫　/　双腕分时升降　/　越障主动增力</p></div>
+<div class="grid">
+<section class="scene">
+<div class="bar"><div id="views"><button data-v="0" aria-pressed="true">跟随</button><button data-v="1">左爪</button><button data-v="2">右爪</button><button data-v="3">全景</button></div><small id="engine">正在加载模型…</small></div>
+<div class="world"><canvas id="world" aria-label="小砾机械臂与越障三维回放"></canvas><b id="phase">计算中</b><span id="pose"></span></div>
+<div class="play"><button id="run" disabled>▶ 播放</button><input type="range" id="time" aria-label="回放进度" step=".005" min="0" value="0"><span id="sec"></span><select id="rate" aria-label="速度"><option value=".25">¼×</option><option value="1">1×</option><option value="2">2×</option><option value="4" selected>4×</option><option value="8">8×</option></select></div>
+<div class="bar"><div id="chapters"></div><button id="export">轨迹 CSV ↓</button></div>
+</section>
+<section class="config"><h2>试验配置</h2><div id="quick"><button data-p="pair">双臂越障</button><button data-p="pulse">冲击对照</button><button data-p="wet">湿滑保护</button></div>
+<form id="form">
+<label>机械臂<select id="mode"></select></label><label id="primary">主夹爪<select id="key"></select></label>
+<label>右爪副物品<select id="second"></select></label><label>取物横偏 / mm<select id="offset"></select></label>
+<label>路面<select id="floor"></select></label><label>障碍<select id="kind"></select></label>
+<label>高度 / mm<select id="height"></select></label><label>目标速度 / m·s⁻¹<select id="speed"></select></label>
+<label>故障注入<select id="fault"></select></label><label>防滑控制<select id="active"><option value="1">主动增力</option><option value="0">固定目标力</option></select></label>
+<label class="gate"><input id="routeCheck" type="checkbox" checked>路线预检 · 取消勾选可做极限仿真</label><button id="calculate">重新计算并播放</button></form>
+<p id="info"></p><div id="summary" role="status">计算中…</div>
+</section></div>
+<div class="instruments"><section><div class="bar"><h2>指尖测力</h2><small>每指 3 区 · 模拟值</small></div><div id="hands"></div></section>
+<section><div class="bar"><h2>主夹爪力曲线 <small>N</small></h2><small><em>━━</em> 弱侧　 ┄ 目标</small></div><svg viewBox="0 0 500 132" id="chart" role="img" aria-label="弱侧指力和指令曲线"></svg><p id="margin"></p></section></div>
+<section class="evidence"><h2>软件验证记录</h2><div id="results"></div><div id="files"></div>
+<p>试验台按已知轮廓和质量计算，彩色区域表示接触负载。球体滚转、包装破坏及失电后的保持时间尚未验证。双臂总载荷上限 150 g。这里使用可撤式虚拟托台，路段终点停车后提供支承。全屋环境使用独立平面地图和杯盒视觉识别，单次配送一件。</p>
+<p>仅仿真 · 180 MPa 为项目轮轴估算筛选值 · 所有接触与材料参数待实测 · 未放行制造</p></section>
+</main><script type="module" src="desk30.mjs"></script></body></html>
