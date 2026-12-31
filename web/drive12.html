@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>小砾 · 底盘精准运动 / SIM 12</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="bench09.css" />
+    <link rel="stylesheet" href="drive11.css" />
+    <link rel="stylesheet" href="drive12.css" />
+  </head>
+  <body>
+    <header>
+      <div class="wrap row">
+        <a class="brand" href="/">◈　小砾　/　SIM 12</a>
+        <div class="row">
+          <a href="drive11.html">双履带试验</a><button id="save" disabled>导出轨迹 ↓</button
+          ><a href="/?precision=1" id="room12">进入房间导航　↗</a>
+        </div>
+      </div>
+    </header>
+    <main class="wrap">
+      <div class="row lead">
+        <div>
+          <small>MOTION LAB　 /　 ENCODER + IMU</small>
+          <h1>底盘精准运动</h1>
+        </div>
+        <div class="flag">●　纯软件　 ·　 Rapier 3D　 /　 <span id="engine">载入中</span></div>
+      </div>
+      <div class="layout">
+        <section class="panel">
+          <div class="row title">
+            <h2 id="route">轨迹回放</h2>
+            <div id="views" class="tabs">
+              <button data-view="orbit">跟随</button
+              ><button data-view="wide" aria-pressed="true">全景</button
+              ><button data-view="top">俯视</button>
+            </div>
+          </div>
+          <div class="stage">
+            <canvas id="scene" aria-label="三维履带底盘、目标路线与实际轨迹"></canvas>
+            <div id="liveMode">计算中…</div>
+            <div class="key12">
+              <span>规划</span><span>实际</span
+              ><label><input type="checkbox" id="showRaw" />纯编码器</label>
+            </div>
+          </div>
+          <div class="row playback">
+            <button id="play" class="primary" disabled>▶　播放</button
+            ><button id="reset" aria-label="回到起点">↺</button
+            ><input id="timeline" type="range" min="0" value="0" aria-label="回放进度" /><output
+              id="time"
+            ></output
+            ><select aria-label="倍速" id="rate">
+              <option value=".5">0.5×</option>
+              <option value="1">1×</option>
+              <option value="2">2×</option>
+              <option value="4" selected>4×</option>
+              <option value="8">8×</option>
+            </select>
+          </div>
+          <div class="readings">
+            <div>实际 X / Y <em>m</em><b id="xy"></b><span id="estimate"></span></div>
+            <div>累计转角 <em>°</em><b id="angleLive"></b><span id="yaw"></span></div>
+            <div>定位误差 <em>mm</em><b id="err"></b><span id="raw"></span></div>
+            <div>左 / 右 <em>rpm</em><b id="speeds"></b><span id="power"></span></div>
+          </div>
+        </section>
+        <section class="panel config">
+          <div class="row title">
+            <h2>试验路线</h2>
+            <button id="restore">恢复默认</button>
+          </div>
+          <div class="inputs">
+            <div id="patterns">
+              <button data-kind="line"><i>⟶</i>定距</button
+              ><button data-kind="turn"><i>↺</i>转角</button
+              ><button data-kind="arc"><i>◜</i>圆弧</button
+              ><button data-kind="s"><i>∿</i>S 形</button
+              ><button data-kind="rectangle"><i>▭</i>矩形</button
+              ><button data-kind="eight"><i>∞</i>八字</button>
+            </div>
+            <div id="spec">
+              <label id="lengthRow"
+                >距离 m<input id="distance" type="number" step=".01" min="-3" max="3" required
+              /></label>
+              <label id="angleRow"
+                >转角 °<input id="angle" type="number" step=".1" min="-360" max="360" required
+              /></label>
+              <label id="radiusRow"
+                >半径 m<input id="radius" type="number" step=".01" min=".35" max=".85" required
+              /></label>
+              <span id="hint"></span>
+            </div>
+            <label id="speedRow"
+              >速度上限 <output id="speedOut"></output
+              ><input id="speed" type="range" min="8" max="24"
+            /></label>
+            <label
+              >右电机衰减 <output id="lossOut"></output
+              ><input id="loss" type="range" min="0" max="25"
+            /></label>
+            <label
+              >右侧平移滑移 <output id="slipOut"></output
+              ><input id="slip" type="range" min="0" max="15"
+            /></label>
+            <button class="primary" id="run">运行试验</button>
+            <div id="status" role="status">计算中…</div>
+          </div>
+        </section>
+      </div>
+      <section class="panel summary">
+        <div class="row title">
+          <h2>定位误差分析</h2>
+          <span id="conditions"></span>
+        </div>
+        <div class="report">
+          <div>
+            <div class="row">
+              <strong id="plotTitle">位置误差 · mm</strong>
+              <div class="tabs">
+                <button id="fusion" aria-pressed="true">融合</button><button id="both">对照</button
+                ><button id="heading">航向</button>
+              </div>
+            </div>
+            <canvas id="plot" aria-label="定位误差随时间变化"></canvas>
+          </div>
+          <div>
+            <table>
+              <thead>
+                <tr>
+                  <th>位置估计方式</th>
+                  <th>均方根</th>
+                  <th>峰值</th>
+                  <th>终点</th>
+                </tr>
+              </thead>
+              <tbody id="stats"></tbody>
+            </table>
+            <div id="finding"></div>
+            <p id="outcome"></p>
+          </div>
+        </div>
+      </section>
+      <details class="panel">
+        <summary>如何看懂试验并接入房间导航</summary>
+        <p>
+          默认预览八字路线。点击「运行试验」从头播放，支持拖动进度条、空格暂停、Esc
+          暂停。地面显示整条已计算轨迹，实际轨迹与规划重叠时可看到深色虚线边。全景会将八字沿长轴横向摆放，坐标始终以起点为原点、初始车头方向为
+          +X。跟随视角可以拖动旋转和滚轮缩放。
+        </p>
+        <p>
+          定位误差是估计位置与 Rapier
+          物理真值的平面距离。两种估计使用同一次运动的传感器记录。终点偏差衡量车身是否到达设定目标，闭合路线还要检查回到起点的偏移和累计转角。试验模拟右侧电机性能下降，前后平移时右履带持续滑移，原地转向不叠加该滑移。
+        </p>
+        <p>
+          点击「进入房间导航」，在原三维车间的「精准底盘」面板授权定距和转角，也可输入“前进50厘米”“右转90度”。自主导航请点地图设目标，按原流程授权行驶或单次到达。房间使用固定
+          12% 衰减与 8% 滑移，独立于本页设置。整个试验只使用软件。
+        </p>
+      </details>
+    </main>
+    <script type="module" src="desk12.mjs"></script>
+  </body>
+</html>

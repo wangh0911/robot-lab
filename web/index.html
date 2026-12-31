@@ -1,0 +1,404 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>小砾 · 机器人实验室</title>
+    <link rel="stylesheet" href="lab.css" />
+    <link rel="stylesheet" href="studio.css" />
+    <link rel="stylesheet" href="mapping.css" />
+    <link rel="stylesheet" href="hardware.css" />
+    <link rel="stylesheet" href="electronics.css" />
+    <link rel="stylesheet" href="bench.css" />
+    <link rel="icon" href="data:," />
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <div class="brand">
+          <svg viewBox="0 0 40 40" width="40" height="40" fill="none">
+            <rect width="40" height="40" rx="12" fill="#123c48" />
+            <path d="M20 8v5M7 19v7m26-7v7" stroke="#67f2cd" stroke-width="3" />
+            <rect x="10" y="12" width="20" height="17" rx="6" stroke="white" stroke-width="2.5" />
+            <path d="M16 19v4m8-4v4" stroke="#67f2cd" stroke-width="3" stroke-linecap="round" />
+          </svg>
+          <div>小砾 <b>机器人实验室</b><small>ROVER LAB　 /　 SIM 12</small></div>
+        </div>
+        <div class="top"><a id="preciseLink" href="drive12.html">精准运动</a><a href="drive11.html" id="tracksLink" target="_blank" rel="noopener">双履带</a><a href="wiring.html" id="wiringLink" target="_blank" rel="noopener">接线台</a>
+          <span class="muted" id="online">本地仿真</span><button id="guide">操作指南</button
+          ><button id="restart">重置场景</button
+          ><button class="danger" id="estop">◉　紧急停止 <kbd>Esc</kbd></button>
+        </div>
+      </div>
+    </header>
+    <main>
+      <section class="column">
+        <article class="twin">
+          <div class="heading">
+            <h2>三维车间</h2>
+            <span class="badge physics">Rapier 3D</span>
+            <div class="spacer"></div>
+            <div class="segments" id="views">
+              <button class="selected">跟随</button><button>全景</button><button>夹爪</button
+              ><button>头部视野</button>
+            </div>
+          </div>
+          <div class="viewer">
+            <canvas id="robot"></canvas
+            ><span id="viewlabel"
+              ><span id="lensName">CAM 01　/　跟随</span><span id="backend">加载中</span></span
+            ><span id="viewhint">拖动旋转 · 滚轮缩放</span><button id="capture" hidden>拍照</button>
+            <label id="radarToggle"><input type="checkbox" checked id="radar" /> 雷达叠加</label>
+            <div id="voiceBanner" role="status" hidden></div>
+            <div class="readout" id="readout" hidden></div>
+            <button id="expand">放大画面</button>
+            <div hidden id="fallback" role="alert">
+              <strong id="viewError"></strong>
+              <p id="viewReason"></p>
+              <button id="reloadView">重新加载并重置场景</button>
+            </div>
+          </div>
+          <div class="taskbar">
+            <button id="survey" class="primary" title="模拟一次语音授权，探索可通行区域后自动停车">
+              <svg width="17" height="17" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <circle cx="10" cy="10" r="8.5" stroke="currentColor" stroke-width="1.4" />
+                <path d="M14.8 5.2 11.6 11.6 5.2 14.8 8.4 8.4Z" fill="currentColor" /></svg
+              ><span id="surveyName">授权探索</span>
+            </button>
+            <button id="taskMic" title="录制语音指令" aria-label="录制语音指令">
+              <svg
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.9"
+                stroke-linecap="round"
+                aria-hidden="true"
+              >
+                <rect x="8.5" y="2" width="7" height="13" rx="3.5" />
+                <path d="M5 11.5a7 7 0 0014 0M12 18.5V22M9 22h6" />
+              </svg>
+            </button>
+            <button id="demo" class="primary" disabled>▶　授权绕障抓取</button>
+            <div class="steps">
+              <b id="stepName">单次演示</b>
+              <div id="timeline">绕障行驶　›　对准　›　夹起　›　放回</div>
+            </div>
+            <button id="rate" title="切换仿真速度">1× 速度</button
+            ><button id="cancel">■　停车</button>
+          </div>
+          <div class="pose">
+            <span>左履带 <b id="l"></b></span><span>右履带 <b id="r"></b></span><span id="xy"></span>
+          </div>
+        </article>
+        <article id="benchPanel" hidden>
+          <div class="heading"><h2>样机台架</h2><span class="badge" id="kState"></span><span class="muted">#4755 · 6533 计数/转</span></div>
+          <div class="benchActions"><button class="primary" id="powerUp">吸合 K1</button><button id="powerCut">断开 K1</button><span id="benchHint"></span></div>
+        </article>
+        <article id="controller" aria-label="电控实验"></article>
+        <article id="rig" aria-label="硬件实验"></article>
+        <article class="lens">
+          <div class="visionBox">
+            <canvas id="rgbd" width="640" height="400" aria-label="头部相机最近一次识别画面"></canvas
+            ><span id="source">RGB-D　/　待采集</span>
+          </div>
+          <div class="results">
+            <div class="lensbar">
+              <h2>头部视觉</h2>
+              <span class="badge">本地 CNN</span>
+            </div>
+            <strong id="detection">等待拍摄</strong>
+            <p id="estimate">搜索和抓取前自动拍摄，也可调整云台后手动识别地面物品。</p>
+            <button id="infer">拍摄识别</button>
+          </div>
+        </article>
+        <article class="voice">
+          <div class="heading">
+            <h2>语音与对话</h2>
+            <span class="muted" id="engine">文字模拟</span>
+            <div class="spacer"></div>
+            <label><input type="checkbox" id="speak" /> 播报</label
+            ><button id="settings" class="plain">云端设置</button>
+          </div>
+          <form id="commands">
+            <button type="button" id="listen" title="点击开始录音，再点识别">语音</button
+            ><input
+              id="input"
+              autocomplete="off"
+              placeholder="输入模拟口令，试试「你面前有什么？」"
+              maxlength="500"
+            /><button class="primary">发送</button>
+          </form>
+          <div id="chips">
+            <button>规划路线</button><button>授权行驶</button><button>停车</button
+            ><button>你看到什么颜色？</button><button hidden>授权到达</button>
+          </div>
+          <div id="reply" role="status"></div>
+          <div id="recent" aria-label="此前事件" hidden></div>
+        </article>
+      </section>
+      <section class="column">
+        <article class="map">
+          <div class="heading">
+            <h2 id="mapTitle">激光建图</h2>
+            <span class="badge" id="state"></span>
+            <div class="spacer"></div>
+            <div class="segments" id="tools">
+              <button class="selected">设目标</button><button>加障碍</button><button>看栅格</button>
+            </div>
+          </div>
+          <div class="stage">
+            <canvas id="map" aria-label="点击设置导航目标或障碍"></canvas>
+            <div class="mapnote" id="tip">点击地图设置目标</div>
+            <span id="coord"></span>
+          </div>
+          <div class="scanStats" id="scanStats">
+            <div class="scanStat"><span>已观测</span><b id="coverage">—</b></div>
+            <progress id="coverageBar" max="100" value="0" aria-label="已观测区域百分比"></progress>
+            <div class="scanStat" title="与已有墙面匹配的有效激光点比例">
+              <span>匹配</span><b id="match">—</b>
+            </div>
+            <div class="scanStat"><span>改道</span><b id="reroutes">0</b></div>
+          </div>
+          <div class="metrics">
+            <div><span id="routeTitle">剩余路线</span><b id="route"></b></div>
+            <div>前方测距<b id="front"></b></div>
+            <div>后方测距<b id="back"></b></div>
+            <div>航向角<b id="yaw"></b></div>
+            <div>车速<b id="velocity"></b></div>
+          </div>
+          <div id="mapShelf">
+            <div class="mapButtons">
+              <button id="saveMap" title="把当前栅格写入本地存档，再次保存会更新该存档">
+                保存地图
+              </button>
+              <button id="loadMap" title="读取本地地图，用当前扫描重新定位">读取定位</button>
+              <button id="locate" title="放弃里程预测，使用当前扫描在整张地图中匹配">重新定位</button>
+              <button id="newMap" title="从当前位置重新扫描，保留房间和本地存档">重新建图</button>
+            </div>
+            <div id="mapNote" role="status">360° 雷达 · 5 cm 栅格 · 正在检查本地地图</div>
+          </div>
+        </article>
+        <article class="dispatch">
+          <div class="heading">
+            <h2>房间与配送</h2>
+            <span class="badge" id="inventory">0 件</span>
+            <div class="spacer"></div>
+            <button id="visionDemo" class="primary" title="重置并放入可抓取的杯子和盒子">
+              杯盒示例</button
+            ><button id="sample" title="重置房间，放入两件货物和两个收货点">方块示例</button>
+          </div>
+          <div class="kit">
+            <div id="palette">
+              <button data-key="杯">杯子</button><button data-key="盒">盒子</button>
+              <button data-key="障碍">＋ 障碍</button>
+              <button data-key="红" style="--swatch: #e74039">红块</button>
+              <button data-key="蓝" style="--swatch: #1974ee">蓝块</button>
+              <button data-key="绿" style="--swatch: #0ba96e">绿块</button>
+              <button data-key="黄" style="--swatch: #ffb500">黄块</button>
+              <button data-key="擦除">擦除</button>
+              <button data-key="一">① 一号点</button>
+              <button data-key="二">② 二号点</button>
+              <button data-key="三">③ 三号点</button>
+              <button id="done">完成</button>
+            </div>
+            <p id="editHint">选工具，在全景地面或地图点按摆放。再放可移动。</p>
+            <div class="order">
+              小砾，把
+              <select id="goods" aria-label="要送的物品">
+                <option>杯子</option>
+                <option>盒子</option>
+                <option>红色方块</option>
+                <option>蓝色方块</option>
+                <option>绿色方块</option>
+                <option>黄色方块</option>
+              </select>
+              送到
+              <select id="destination" aria-label="收货点">
+                <option>一号点</option>
+                <option>二号点</option>
+                <option>三号点</option>
+              </select>
+            </div>
+            <div class="dispatchActions">
+              <button id="talk" class="primary">语音指令</button><button id="sendJob">模拟口令</button
+              ><button id="resume">继续配送</button>
+            </div>
+            <p id="jobMessage" role="status">先选杯盒示例，或摆放物品与收货点。</p>
+          </div>
+        </article>
+        <article class="control">
+          <nav id="tabs">
+            <button class="active">底盘</button><button>双臂</button><button>云台</button
+            ><button>实验</button>
+          </nav>
+          <div class="panel">
+            <div class="line">
+              限速<input id="speed" type="range" min="6" max="40" value="28" /><b id="speedval"
+                >0.28 m/s</b
+              >
+            </div>
+            <div class="drive">
+              <div class="pad">
+                <button data-drive="前进">↑</button><button data-drive="左转">←</button
+                ><button data-drive="停车">停</button><button data-drive="右转">→</button
+                ><button data-drive="后退">↓</button>
+              </div>
+              <div class="runs">
+                <button class="primary" id="go">授权行驶　0.6 m</button
+                ><button id="clear">清除临时障碍</button><small>方向键可接管 · 空格停车</small>
+              </div>
+            </div>
+          </div>
+          <div class="panel" hidden id="arms"></div>
+          <div class="panel" hidden>
+            <div class="line">
+              水平<input id="pan" type="range" min="-95" max="95" value="0" /><b id="panval"></b>
+            </div>
+            <div class="line">
+              俯仰<input id="tilt" type="range" min="-45" max="35" value="0" /><b id="tiltval"></b>
+            </div>
+            <button id="home">云台回正</button> <button id="see">识别物体与颜色</button>
+            <p class="muted">根据仿真物体位置、视角和遮挡判断可见性。</p>
+          </div>
+          <div class="panel" hidden>
+            <div class="line">
+              <label><input id="full" type="checkbox" /> 开放单次到点测试</label
+              ><button class="primary" id="arrive" disabled>授权到达</button>
+            </div>
+            <div class="line">
+              <label><input id="sensor" type="checkbox" /> 雷达失联</label
+              ><label><input id="load" type="checkbox" /> 手臂过载</label>
+            </div>
+            <div class="line">
+              <button id="block">在路线前方放障碍</button><button id="unblock">移除障碍</button>
+            </div>
+            <div class="line">
+              <label><input id="preset" type="checkbox" />预设地图（重置场景）</label>
+              <button id="losePose">模拟定位丢失</button>
+            </div>
+            <small>探索、配送与单次到点可在授权范围内改道。故障、失去定位或无路可走时停车。</small>
+          </div>
+          <div class="bottom">
+            <span id="demoSlot"></span>
+            <button class="plain" id="logs">查看事件记录 ↗</button
+            ><button class="plain" id="reset" disabled>解除急停</button>
+          </div>
+        </article>
+      </section>
+    </main>
+    <dialog id="modal">
+      <div class="heading">
+        <h2 id="title"></h2>
+        <div class="spacer"></div>
+        <button id="close">关闭</button>
+      </div>
+      <div class="inner">
+        <section id="instructions">
+          <h3>SIM 12 · 精准运动</h3>
+          <p>页顶「精准运动」进入带定位误差分析的路线试验。选择「房间导航」启用同一套双电机与陀螺仪仿真，支持前进50厘米、右转90度等口令。设定地图目标后仍需逐次授权。</p>
+          <h3>SIM 11 · 双履带直线试验</h3>
+          <p>点页顶「双履带」，独立查看同 PWM、双路 PI 和航向纠偏三组轨迹。可调整电机衰减、打滑比例或模拟编码器断线。只做软件试验，原有台架不受影响。</p>
+          <h3>SIM 10 · 单电机闭环调速</h3>
+          <p>点页顶「单电机」进入独立测试页，对照开环与 PI 调速，完成三档标定或导入 CSV。默认纯软件演练，授权只允许单次短点动。实板通过 USB-to-UART 使用专用固件与独立硬件急停，三维车间、语音和云端不能驱动实物。</p>
+          <h3>SIM 08 · 电控接线台</h3>
+          <p>从页顶「接线台」可查看 44 针排布、分批采购和电源估算。进入三维台架后使用 6533 计数/转，先加载示例，再点「吸合 K1」，最后授权动作。断开 K1、急停或重置场景会撤销动力。普通模式沿用 2048 计数/转。</p>
+          <h3>电控实验</h3>
+          <p>每 20 ms 运行一次 C 控制固件。勾选「右驱动衰减 25%」，关闭 PI，按「授权直行 1.2 秒」。记下偏航后重置场景，保留衰减，打开 PI 再试。重置会清空房间布置。硬件实验保留最近四次结果。</p>
+          <p>打开「曲线与故障」。损坏一帧会被拒收，连续断开串口 100 ms 会锁止。左编码器失联和右电机堵转需要在驱动时测试。撤销故障开关，等有效停车帧到达，再点「电控复位」。急停需单独解除。电控 CSV 保留最近 3000 个采样点，重置前请先导出。</p>
+          <h3>硬件实验</h3>
+          <p>默认保留基准条件。点击「湿滑地面」后，点「授权前进 1.2 秒」观察左右滑移产生的偏转。打开「参数与曲线」可调节打滑、测距扰动和配重，查看电量及定位误差，导出最近 3000 个采样点。应用参数、重置或重载示例前请先导出。</p>
+          <p>选择「超载试验」后载入杯盒示例，模拟送杯。负载超限会锁止，点「卸下配重」再「继续配送」。模拟低电后点「模拟换电」，需重新授权。空格停车，Esc 急停。重置场景保留电量、参数和急停锁定。重新打开页面可恢复默认条件。</p>
+          <h3>第一次激光建图</h3>
+          <p>
+            房间尺寸和起点已标定。右侧只显示测到的区域，三维车间供你布置和对照。按「授权探索」模拟一次语音授权，或点「语音指令」说「小砾，开始探索」，再点结束。到达观察点后会选择新的方向，探索结束自动停车。建图本身不会启动履带。
+          </p>
+          <p>
+            深色为未知，蓝绿色为已观测空地，浅蓝为墙面回波，橙色为低位回波，紫色菱形是当前观察点。点「看栅格」查车身安全区。「已观测」按全图统计，柜体内部和盲区会保留未知。「匹配」是有效扫描点与地图重合的比例。
+          </p>
+          <p>
+            点击「保存地图」更新本地存档。下次打开时自动用实时扫描匹配，不会自动行驶。地图只包含栅格和墙面测量，不保存物品、收货点、摆设或机器人位置。点「重新建图」可保留房间从当前位置开始。也可在「实验」中模拟定位丢失，再点「重新定位」。
+          </p>
+          <p>
+            选「杯盒示例」会重置房间和活动地图，存档保留。可以先探索，也可以直接发配送口令，小砾会先探明可用路线再抓取。传统工位抓放使用预设地图。
+          </p>
+          <p>
+            <b>画面模式</b>　左上角显示当前渲染方式。默认优先使用 WebGL 2，无法使用时自动改用软件
+            3D。软件模式使用同一个物理场景与头部识别模型，显示分辨率和光影会有所降低。
+          </p>
+          <p>
+            <b>视觉取送</b
+            >　点「杯盒示例」会重置房间。点「语音指令」，说「小砾，请把杯子送到一号点」，也可说「小砾，把盒子送到二号点」。点「模拟口令」可用当前选择模拟发令。
+          </p>
+          <p>
+            观察「头部视觉」的彩色画面、识别框、模型分数和位置估计。模型只识别地面可搬运物品，柜上陈列品不可抓取。看不清会继续搜索，近距离复核不通过会停止。两个示例按钮都会清空已有布置。
+          </p>
+          <p>
+            <b>房间与配送</b
+            >　载入示例，或选工具在全景地面、地图上点按。每个工具对应一件物品，重复摆放可移动。用擦除移除自定义物体，完成可退出编辑。示例和重置会清空当前布置。
+          </p>
+          <p>
+            在本地模式点击「语音指令」，说「小砾，把红色方块送到一号点」，再点结束。也可选颜色和点位后点「模拟口令」。机器人会转身搜索、绕障、下探取物、送达后退。只授权这一趟。蓝块送二号点可观察换位搜索。
+          </p>
+          <p>
+            自主建图时，新障碍挡住路线会触发制动和改道。无路可走、出现故障或切出窗口会暂停。排除原因后说「小砾，继续配送」。按空格停车，Esc
+            急停。重置场景可放弃任务。形状识别采用本地神经网络，收货点为地面标记。
+          </p>
+          <h3>三维物理演示</h3>
+          <p>
+            点击控制区底部的「预设抓放演示」会重置当前房间并切换到预设地图。已在预设地图起点时可按「授权绕障抓取」。没有临时障碍时系统会先放一个橙色箱子。小砾会绕过障碍，靠近取物台，用右爪夹起绿色试块，停留后放回。按「停车」或
+            Esc 可中断，再次演示请重置场景。
+          </p>
+          <p>
+            跟随、全景、夹爪和头部视野共用同一房间。拖动画面旋转，滚轮缩放。演示默认在靠近工位时切到夹爪视角，手动选择视角可取消自动切镜。双臂面板可分别摆放试块，等试块落稳后再闭合。
+          </p>
+          <h3>01　先看清，再出发</h3>
+          <p>
+            小砾站在 8 × 5.4
+            米的模拟车间。点击空地固定目标，绿色路线是建议路径。切换到「看栅格」检查已观测区域和禁行边界。规划不会启动履带。
+          </p>
+          <h3>02　走一段或完成一次实验</h3>
+          <p>
+            输入「授权行驶」或点击同名按钮模拟语音，每次最多走 0.6
+            米。要测试整段路线，打开「实验」→「开放单次到点测试」，再发「授权到达」。途中放障碍，观察自动改道。分段模式需重新授权才能继续。
+          </p>
+          <h3>03　接管与急停</h3>
+          <p>
+            方向键或方向按钮发出一次短动作，空格停车。Esc
+            锁定驱动，右下角可解除。离开页面会停车。重置场景不会解除急停。
+          </p>
+          <h3>04　试试手眼配合</h3>
+          <p>
+            切换到头部视野拍照。打开双臂面板，依次摆放试块、闭合、抬起、放下、张开。每步等动作完成，清空试块后可移动。
+          </p>
+          <h3>05　和小砾说话</h3>
+          <p>
+            点击语音开始录音，再点结束。离线语音请带唤醒词，例如「小砾，前进」「小砾，抬起左臂」「小砾，向右看」。停车、急停免唤醒。文字可省略唤醒词。云端仅用于问答，不能驱动电机。
+          </p>
+        </section>
+        <section id="history" hidden></section>
+        <section id="cloud" hidden>
+          <label><input type="checkbox" id="mock" /> 本地模拟云端问答（规则回复，无需密钥）</label>
+          <label><input type="checkbox" id="outage" disabled /> 模拟下一次请求断网</label>
+          <p>试问「你面前有什么」再问「它是什么颜色」。模拟时不会联网，回复没有运动权限。</p>
+          <p id="available"></p>
+          <p>
+            默认仅在本机运行。复制 cloud.example.json 为
+            cloud.local.json，填写兼容服务的地址、密钥和模型名，再刷新页面。密钥只在本地后端读取。
+          </p>
+          <label><input type="checkbox" id="network" /> 云端对话（发送文字与最近三轮问答）</label>
+          <label><input type="checkbox" id="picture" /> 随问题发送模拟头部照片</label>
+          <label
+            ><input type="checkbox" id="remoteVoice" /> 云端语音识别（上传录音，仅用于问答）</label
+          >
+          <label><input type="checkbox" id="remoteTTS" /> 云端语音播报（发送回答文字）</label>
+          <p>
+            勾选云端对话后，输入框仅用于问答。运动请使用本地按钮，或关闭云端对话。断开云端时清空对话上下文。
+          </p>
+        </section>
+      </div>
+    </dialog>
+    <script type="module" src="app.mjs"></script>
+  </body>
+</html>

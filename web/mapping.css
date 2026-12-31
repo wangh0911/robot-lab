@@ -1,0 +1,435 @@
+/* The two live views share the top row; scene editing and vision stay side-by-side. */
+:root {
+  --window-h: clamp(363px, 51vh, 590px);
+}
+.twin,
+.map {
+  order: -4;
+}
+.mapping .viewer {
+  height: var(--window-h);
+}
+.mapping .map {
+  display: flex;
+  flex-direction: column;
+}
+.mapping .stage {
+  height: calc(var(--window-h) - 91px);
+  min-height: 272px;
+}
+.mapping .twin,
+.mapping .map {
+  min-width: 0;
+}
+.mapping .map .heading {
+  gap: 8px;
+  padding: 10px 13px;
+}
+.mapping .map .heading h2 {
+  white-space: nowrap;
+}
+#survey {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 44px;
+  padding: 0 19px;
+}
+#demoSlot button {
+  padding: 7px 9px;
+  font-size: 12px;
+  color: var(--teal);
+}
+#radarToggle {
+  position: absolute;
+  bottom: 14px;
+  left: 14px;
+  gap: 6px;
+  font-size: 12px;
+  color: #f2fbfd;
+  border-radius: 7px;
+  border: 1px solid #ffffff40;
+  background: #102938cd;
+  padding: 7px 10px;
+}
+#radarToggle input {
+  margin: 0;
+  accent-color: #0a9882;
+}
+#radarToggle:has(+ .readout:not([hidden])) {
+  display: none;
+}
+.scanStats,
+.scanStat {
+  display: flex;
+  align-items: center;
+}
+.scanStats {
+  justify-content: space-between;
+  gap: 14px;
+  min-height: 38px;
+  padding: 8px 16px;
+  background: #162f41;
+  border-top: 1px solid #61829642;
+  color: #b8ced8;
+  font-size: 12px;
+}
+.scanStat {
+  gap: 7px;
+  white-space: nowrap;
+}
+.scanStat b {
+  font:
+    600 13px Consolas,
+    'Microsoft Yahei',
+    monospace;
+  color: #edfafa;
+}
+#coverage {
+  color: #81f4ca;
+}
+#coverageBar {
+  height: 5px;
+  min-width: 28px;
+  max-width: 140px;
+  flex: 1;
+  appearance: none;
+  border: none;
+  overflow: hidden;
+  background: #375767;
+  border-radius: 20px;
+  accent-color: #62e6bf;
+}
+#coverageBar::-webkit-progress-bar {
+  background: #375767;
+}
+#coverageBar::-webkit-progress-value {
+  background: #62e6bf;
+  border-radius: 20px;
+}
+#coverageBar::-moz-progress-bar {
+  background: #62e6bf;
+}
+#mapShelf {
+  padding: 10px 13px 11px;
+  border-top: 1px solid #e1ebef;
+}
+.mapButtons {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 7px;
+}
+.mapButtons button {
+  font-size: 13px;
+  padding: 7px 1px;
+}
+#mapNote {
+  margin-top: 7px;
+  font-size: 12px;
+  color: #516f7e;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+#mapNote:before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  background: #109782;
+  display: inline-block;
+  border-radius: 100%;
+  margin-right: 7px;
+  vertical-align: 2px;
+}
+.mapping .map .metrics {
+  padding: 11px 9px;
+}
+.mapping .metrics div {
+  padding-left: 6px;
+}
+.mapping .mapnote {
+  font-size: 11px;
+}
+#state {
+  white-space: nowrap;
+}
+#mapTitle {
+  white-space: nowrap;
+}
+@media (min-width: 891px) {
+  .mapping main {
+    grid-template-columns: minmax(0, 1.74fr) minmax(403px, 1fr);
+  }
+  .mapping .twin {
+    display: flex;
+    flex-direction: column;
+  }
+  .mapping .twin:not(.expanded .twin) .viewer {
+    flex: 1 0 var(--window-h);
+  }
+  .mapping .twin .heading,
+  .mapping .map .heading {
+    height: 56px;
+  }
+  .expanded.mapping .viewer {
+    height: auto;
+    flex: 1;
+  }
+  .mapping .map .stage {
+    flex: 1 0 calc(var(--window-h) - 67px);
+  }
+}
+@media (max-width: 1100px) {
+  .mapping main {
+    grid-template-columns: minmax(0, 1.4fr) minmax(365px, 1fr);
+  }
+  .mapping .map .heading {
+    padding: 9px;
+    gap: 6px;
+  }
+  #survey {
+    padding: 0 12px;
+  }
+  .scanStats {
+    padding: 8px 10px;
+    gap: 10px;
+  }
+  .mapping .map .segments button {
+    padding: 6px;
+  }
+  .mapping .map .heading h2 {
+    font-size: 16px;
+  }
+  .mapping .map .badge {
+    font-size: 11px;
+    padding: 5px;
+  }
+}
+@media (max-width: 890px) {
+  .twin {
+    order: -6;
+  }
+  .map {
+    order: -5;
+  }
+  .dispatch {
+    order: -4;
+  }
+  .lens {
+    order: -3;
+  }
+  .control {
+    order: -2;
+  }
+  .voice {
+    order: -1;
+  }
+  .mapping .viewer {
+    height: clamp(260px, 56vw, 475px);
+  }
+  .mapping .stage {
+    height: clamp(286px, 68vw, 450px);
+  }
+  .expanded.mapping .viewer {
+    height: auto;
+    flex: 1;
+  }
+  .map .metrics div {
+    min-width: 0;
+  }
+  .scanStats {
+    gap: 12px;
+    justify-content: space-around;
+  }
+}
+@media (max-width: 570px) {
+  .mapping .twin .steps {
+    display: flex;
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 2px;
+  }
+  #survey {
+    height: 37px;
+    font-size: 13px;
+    padding: 0 11px;
+  }
+  .mapping #timeline {
+    font-size: 11px;
+  }
+  #radarToggle {
+    bottom: 8px;
+    left: 8px;
+    padding: 6px 7px;
+    font-size: 11px;
+  }
+  #mapShelf {
+    padding: 9px;
+  }
+  .scanStats {
+    gap: 8px;
+  }
+  .scanStat {
+    gap: 4px;
+  }
+  .mapButtons {
+    gap: 5px;
+  }
+  .mapButtons button {
+    font-size: 12px;
+  }
+  #mapNote {
+    font-size: 11px;
+  }
+  .mapping .map .heading {
+    padding: 8px 7px;
+    gap: 4px;
+  }
+  #mapTitle {
+    font-size: 15px;
+  }
+  .mapping .map .segments button {
+    padding: 5px;
+    font-size: 12px;
+  }
+  .mapping .map .badge {
+    font-size: 11px;
+  }
+  .mapping .metrics b {
+    font-size: 12px;
+  }
+  .mapping .metrics i {
+    font-size: 9px;
+  }
+  .mapping .map .metrics {
+    padding: 9px 4px;
+  }
+  #demoSlot button,
+  .bottom .plain {
+    padding: 6px;
+    font-size: 12px;
+  }
+  .mapping .bottom {
+    padding: 8px 7px;
+    gap: 6px;
+  }
+}
+@media (max-width: 364px) {
+  .scanStats {
+    font-size: 11px;
+    gap: 6px;
+  }
+  .scanStat b {
+    font-size: 11px;
+  }
+  #state:before {
+    display: none;
+  }
+  .mapping .map .segments button {
+    padding: 4px 3px;
+    font-size: 11px;
+  }
+  #demoSlot button,
+  .bottom .plain {
+    font-size: 11px;
+    padding: 4px 2px;
+  }
+}
+
+#taskMic {
+  height: 44px;
+  width: 42px;
+  display: grid;
+  place-content: center;
+  color: #087c72;
+  background: #f1fcfa;
+  border-color: #b1d7d2;
+  padding: 0;
+}
+#taskMic.danger {
+  background: #c83642;
+  color: white;
+  border-color: #ba3038;
+}
+#recent {
+  padding: 4px 18px 16px;
+  color: #526b7a;
+  font-size: 12px;
+  line-height: 1.55;
+}
+#recent div {
+  display: flex;
+  gap: 12px;
+  align-items: baseline;
+  padding: 6px 0;
+  border-top: 1px solid #eaf0f2;
+}
+#recent time {
+  color: #607d89;
+  min-width: 52px;
+  font:
+    12px Consolas,
+    monospace;
+}
+@media (max-width: 1100px) {
+  .taskbar {
+    gap: 8px;
+  }
+  #survey {
+    padding: 0 9px;
+  }
+  #taskMic {
+    width: 36px;
+  }
+}
+@media (max-width: 570px) {
+  .taskbar {
+    grid-template-columns: 1fr auto auto auto;
+  }
+  .steps {
+    grid-column: span 4;
+  }
+  #taskMic {
+    height: 37px;
+    width: 34px;
+  }
+  .mapping .taskbar {
+    gap: 6px;
+  }
+}
+@media (max-width: 360px) {
+  #survey {
+    font-size: 12px;
+    gap: 5px;
+    padding: 0 6px;
+  }
+  #rate {
+    font-size: 11px;
+  }
+}
+
+#voiceBanner {
+  position: absolute;
+  top: 59px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: 90%;
+  padding: 8px 15px;
+  border-radius: 9px;
+  background: #0e2838ed;
+  color: #edfafa;
+  font-size: 13px;
+  line-height: 1.5;
+  text-align: center;
+  pointer-events: none;
+}
+#voiceBanner:before {
+  content: '';
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 8px;
+  border-radius: 50%;
+  background: #ff896a;
+}

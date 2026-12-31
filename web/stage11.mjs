@@ -101,6 +101,7 @@ export function stage(initial, onMode, forceCPU) {
   add(scene, new T.DirectionalLight(0xfff8e9, 2.36), 3, 6, 4)
   const lab = group(scene)
   box(lab, 0x9bb2bc, 14, 0.08, 14, 1, -0.045, 0, 0)
+  const wallStart = lab.children.length
   for (const sign of [-1, 1]) {
     box(lab, 0x506a7b, 6, 0.22, 0.06, 1, 0.11, sign * 2.22, 0)
     box(lab, 0x91b2c3, 6, 1.4, 0.04, 1, 0.91, sign * 2.22, 0)
@@ -173,13 +174,24 @@ export function stage(initial, onMode, forceCPU) {
         ground.material.dispose()
         ground.geometry.dispose()
       }
-      ground = plane(scene, 6, 5, plate(runs))
-      ground.position.set(1, 0, 0)
-      posts.forEach((m, i) =>
-        m.position.set(i < 2 ? 0 : runs[0].o.distance, 0, i % 2 ? 0.81 : -0.81),
-      )
+      if (runs.floor) {
+        lab.children.slice(wallStart).forEach((o) => {
+          o.visible = o.position.z < 0
+        })
+        ground = plane(scene, 6, 5, runs.floor())
+        ground.position.set(1, 0, 0)
+        posts.forEach((p, i) =>
+          p.position.set(1 + (i < 2 ? -1 : 1) * runs.sx, 0, (i % 2 ? 1 : -1) * runs.sy),
+        )
+      } else {
+        ground = plane(scene, 6, 5, plate(runs))
+        ground.position.set(1, 0, 0)
+        posts.forEach((m, i) =>
+          m.position.set(i < 2 ? 0 : runs[0].o.distance, 0, i % 2 ? 0.81 : -0.81),
+        )
+      }
     }
-    const dir = runs[0].o.dir
+    const dir = runs.floor ? 1 : runs[0].o.dir
     poseRobot(bot, {
       truth: { x: f.x, y: f.y, a: f.a + (dir < 0 ? Math.PI : 0) },
       physics: { roll: f.roll, base: { translation: () => ({ y: 0.15 }) } },
@@ -207,6 +219,11 @@ export function stage(initial, onMode, forceCPU) {
         -f.y + dir * r * Math.cos(angle) * Math.cos(lift),
       )
       camera.lookAt(f.x, 0.25, -f.y)
+    } else if (runs.floor) {
+      const r = Math.max(2.8, runs.sy * 3.06, ((runs.sx + 0.08) * 3.4) / camera.aspect)
+      if (view === 'top') camera.position.set(1, r, 0.001)
+      else camera.position.set(1 + r * 0.17, r * 0.72, r * 0.71)
+      camera.lookAt(1, 0, 0.03)
     } else {
       const d = runs[0].o.distance,
         x = d / 2

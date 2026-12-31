@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SIM 08 · 小砾接线台</title><link rel="stylesheet" href="wiring.css"><link rel="icon" href="data:,"></head>
+<body>
+<header><div class="wrap line"><a href="/" class="logo"><span>◈</span> 小砾　/　SIM 08</a>
+<div class="tools"><a href="bench09.html">单电机台架</a><button id="print">打印接线表</button><a class="go" href="/?board=1&mcu=1">进入三维台架　→</a></div></div></header>
+<main class="wrap">
+<div class="line title"><div><small>HARDWARE　/　08　　样机设计　REV A</small><h1>电控接线台</h1></div>
+<p>双履带 · 八路舵机 · 双 ESP32-S3<br>仅供方案核对，未连接实物</p></div>
+<section class="rails">
+<div class="supply"><small>电池母线</small><strong>3S　11.1 V</strong><span>满电 12.6 V · BMS</span></div>
+<div class="fuse"><small>主保护与配电</small><strong>F0 → S0</strong><span>防反接 · 分支熔断</span></div>
+<button data-section="7"><small>常供电　/　FL</small><strong>逻辑　5V-L</strong><span>主控、雷达、头部</span></button>
+<button data-section="0"><small>受 K1 控制　/　FM</small><strong>双电机　原电压</strong><span>MDD10A → 左右履带</span></button>
+<button data-section="5"><small>受 K1 控制　/　FS</small><strong>舵机　5V-S</strong><span>独立降压，分组配电</span></button>
+</section>
+<div class="notice"><b>通电前</b>　先断开动力。5 V 编码器须经 U1 转换，5V-L 与 5V-S 正极分离。急停复位不允许自动启动。<button id="safety">查看上电条件 →</button></div>
+<nav><button data-tab="0">01　查接线</button><button data-tab="1">02　分批采购</button><button data-tab="2">03　供电校核</button><button data-tab="3">04　系统图</button></nav>
+<section id="schematic" hidden></section>
+<div id="desk">
+<aside>
+<div class="line"><b>主控 A</b><small>正面 · 天线朝上</small></div>
+<div id="pcb">
+<div id="left"></div>
+<div class="core"><div class="antenna"></div><strong>ESP32-S3<br>WROOM-1<br>N8R8</strong><small>DEVKITC-1<br>V1.1</small><div class="chip"></div><span>J1　 J3</span><div class="ports">USB　USB</div></div>
+<div id="right"></div></div>
+<p>点击信号定位到接线行。灰色为保留脚，编号以原厂排针图为准。</p>
+</aside>
+<section class="list">
+<div class="line"><h2 id="listTitle"></h2><button id="download">导出 CSV ↓</button></div>
+<div id="filters"></div>
+<div class="line find"><input id="query" type="search" placeholder="查 GPIO、信号或型号" aria-label="搜索接线和部件"><span id="count" role="status"></span></div>
+<table><thead></thead><tbody></tbody></table>
+<div id="empty" hidden>没有匹配项。清除搜索词或切换分组。</div>
+</section></div>
+<section id="check" hidden>
+<div class="calc">
+<div><h2>电池侧负载估算</h2><p>填入同一工况的数据。初值为假设，可替换成实测值。</p>
+<div class="fields">
+<label>母线电压 V<input type="number" id="vin" min="9" max="12.6" step="any" value="11.1"></label>
+<label>每路电机母线电流 A<input type="number" id="motor" min="0" step="any" value="1.2"></label>
+<label>逻辑 5 V 电流 A<input type="number" id="logic" min="0" step="any" value="2"></label>
+<label>舵机 5 V 合计 A<input type="number" id="servo" min="0" step="any" value="4"></label>
+<label>两路降压效率 %<input type="number" min="1" max="100" step="any" id="eff" value="85"></label>
+</div></div>
+<div class="summary"><small>两路驱动与两路降压合计</small><strong id="amps"></strong><span id="watt"></span><p id="calcNote" role="status"></p></div>
+</div>
+<h2>允许动力上电前的检查</h2>
+<ol>
+<li>对照实物丝印和板卡修订版，断电查短路与极性。拔掉电机、舵机和 USB，逐路限流核验电压、分压和地线。</li>
+<li>按最细导线、接插件、实测峰值、时间电流曲线和可用短路电流选择直流熔断器。逻辑板仅用一种供电方式。</li>
+<li>确认独立急停、手动复位、负载防坠和反电动势处理。未核定驱动侧再生能量吸收、K1 分断能力及断电滑行距离前，保持动力断开。</li>
+<li>台架固定并加轴罩。先断开电机验证 K1 和零输出，再由有经验者复核单路空载。禁止手捏堵转、用面包板走动力电流或让双电源互相反灌。</li>
+</ol>
+<p>估算式　2 × 单路母线电流 + 5 ×（逻辑电流 + 舵机电流）÷ 母线电压 ÷ 效率。另加控制器和接触器线圈等负载。未计制动、浪涌和热降额，不能据此判定安全或选择保险丝。输入范围不是电池放电许可。</p>
+</section>
+<footer>SIM 08　/　接线设计草案　·　实际型号、供电保护与实测记录见项目 docs 目录</footer>
+</main><script type="module" src="wiring.mjs"></script></body></html>

@@ -537,6 +537,7 @@ export class Robot {
     return this.log('已清空临时障碍，重新规划')
   }
   stop(msg) {
+    this.motion?.halt()
     this.mcu?.halt()
     this.hw.endTrial(this)
     this.physics?.brake()
@@ -675,6 +676,7 @@ export class Robot {
     if (q === '停止探索') return this.stop('已停止探索，授权取消')
     if (['前进', '后退', '左转', '右转', '授权行驶', '授权到达'].includes(q)) return this.drive(q)
     if (['规划', '规划路线', '路线规划', '重新规划'].includes(q)) return this.setGoal(this.goal)
+    if (this.motion && /^(前进|后退|左转|右转)\d/.test(q)) return this.motion.command(this, q)
     if (this.jobs) {
       const result = this.jobs.command(q)
       if (result) return result
@@ -699,6 +701,7 @@ export class Robot {
     this.mcu?.cycle(this)
     if (this.physics) {
       this.physics.advance(this, previous)
+      if (this.motion && (this.run || this.mission)) this.motion.logRoom(this)
       this.mission?.update(this, dt)
     }
     this.hw.tick(this, dt, previous)
@@ -729,11 +732,27 @@ export class Robot {
     }
     let v = r.v * this.speed,
       w = r.w * 1.12
-    if (r.nav) {
+    if (r.precise) {
+      const u = r.precise.next(this.motion)
+      if (u.done) {
+        this.stop('精准动作完成，授权结束')
+        this.replan()
+        return
+      }
+      v = u.v
+      w = u.w
+    } else if (r.nav) {
       const to = this.path[1],
         d = dist(this.p, to)
       const docking = !!this.mission && this.path.length === 2
-      if (d < (docking ? 0.0018 : 0.025)) {
+      if (
+        d <
+        (docking
+          ? 0.0018
+          : this.motion && this.path.length === 2 && !this.partial && !r.survey
+            ? 0.008
+            : 0.025)
+      ) {
         if (this.path.length === 2) {
           if (docking) {
             this.run = null

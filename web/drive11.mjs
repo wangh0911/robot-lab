@@ -26,7 +26,7 @@ export function validate(o) {
     throw Error('方向或侧别错误')
 }
 // Continuous-drive simulation. No changes to the 500 ms, 20% physical bench.
-class PI {
+export class PI {
   integral = 0
   drive(set, measured, closed) {
     if (set === 0) {

@@ -207,7 +207,8 @@ function globalMatch(map, cloud) {
     best.sort((a, b) => b.score - a.score)
     for (const seed of best.slice(0, 4)) {
       const res = align(map, cloud, { x: seed.x, y: seed.y, a: seed.a }, true)
-      if (res.vertical < 10 || res.horizontal < 10 || res.quality < 0.55 || res.rms > 0.022) continue
+      if (res.vertical < 10 || res.horizontal < 10 || res.quality < 0.55 || res.rms > 0.022)
+        continue
       if (map.grid[at(res.pose.x, res.pose.y)] !== FREE) continue
       proposals.push(res)
     }
@@ -283,7 +284,7 @@ export class Slam {
   }
   // Quantized encoders, deterministic scale and track-width errors. Raw odometry
   // remains separately available for comparison. No absolute position input.
-  predict(left, right) {
+  predict(left, right, fused) {
     const tick = (2 * Math.PI * 0.065) / 2048
     const measured = [left * 1.0032, right * 1.002].map((ds, i) => {
       this.pending[i] += ds / tick
@@ -300,7 +301,16 @@ export class Slam {
       a: wrap(p.a + da),
     })
     this.odom = advance(this.odom)
-    if (!this.lost) this.pose = advance(this.pose)
+    if (!this.lost) {
+      if (fused) {
+        const a = this.pose.a + fused.da / 2
+        this.pose = {
+          x: this.pose.x + fused.ds * Math.cos(a),
+          y: this.pose.y + fused.ds * Math.sin(a),
+          a: wrap(this.pose.a + fused.da),
+        }
+      } else this.pose = advance(this.pose)
+    }
     return this.pose
   }
   // A navigation field may exclude only the measured footprint immediately

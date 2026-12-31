@@ -1,0 +1,163 @@
+#room12 {
+  background: #00776c;
+  color: white;
+  padding: 9px 14px;
+  border-radius: 8px;
+}
+#patterns {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 7px;
+}
+#patterns button {
+  padding: 6px 3px;
+  font-size: 13px;
+}
+#patterns i {
+  background: transparent;
+  width: auto;
+  height: auto;
+  margin: 0;
+  font: 25px/1.25 Arial;
+  display: block;
+  color: #436778;
+}
+#patterns button[aria-pressed='true'] {
+  color: #00695d;
+  background: #def6f0;
+  border-color: #079784;
+}
+#patterns button[aria-pressed='true'] i {
+  color: #00695d;
+}
+#spec {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  justify-content: space-between;
+}
+#spec label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+}
+#spec input {
+  width: 73px;
+  padding: 7px 4px;
+  border: 1px solid #bbcfd7;
+  border-radius: 6px;
+  font: 600 15px Consolas;
+  color: #006e63;
+}
+#hint {
+  min-height: 20px;
+  display: block;
+  width: 100%;
+  color: #536e7c;
+  font-size: 13px;
+}
+.inputs {
+  gap: 13px;
+}
+.key12 {
+  background: #ffffffed;
+  position: absolute;
+  bottom: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 6px 12px;
+  color: #19384a;
+  font-size: 13px;
+  border-radius: 7px;
+  white-space: nowrap;
+}
+.key12 span:before {
+  display: inline-block;
+  content: '';
+  width: 22px;
+  border-top: dashed 3px #253951;
+  vertical-align: middle;
+  margin-right: 5px;
+}
+.key12 span + span:before {
+  border-top: solid 3px #008a74;
+}
+.key12 label {
+  color: #ab5710;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+}
+#showRaw {
+  accent-color: #bb5f1b;
+}
+.readings b {
+  font-size: clamp(16px, 1.4vw, 22px);
+}
+td {
+  font-size: 15px;
+  font-weight: 600;
+  padding: 9px 6px;
+}
+#stats tr:first-child {
+  color: #a85818;
+}
+#stats tr:last-child {
+  color: #006e62;
+  background: #f1f9f7;
+}
+#outcome {
+  font-size: 13px;
+}
+#status {
+  min-height: 24px;
+}
+.layout > .panel:first-child {
+  display: flex;
+  flex-direction: column;
+}
+.stage {
+  flex: 1;
+  min-height: 345px;
+}
+#scene {
+  position: absolute;
+  inset: 0;
+}
+@media (max-width: 865px) {
+  #patterns,
+  #spec,
+  #hint {
+    grid-column: 1/-1;
+  }
+  .stage {
+    min-height: 310px;
+  }
+}
+@media (max-width: 560px) {
+  #room12 {
+    padding: 7px;
+    font-size: 12px;
+  }
+  .key12 {
+    font-size: 12px;
+    gap: 7px;
+  }
+  td {
+    font-size: 12px;
+    padding: 6px 2px;
+  }
+  .readings b {
+    font-size: 16px;
+  }
+  #patterns i {
+    font-size: 21px;
+  }
+  .inputs {
+    gap: 10px;
+  }
+}

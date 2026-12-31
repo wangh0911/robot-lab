@@ -1,0 +1,240 @@
+#trials {
+  margin-top: 12px;
+  background: #f2f7f9;
+  padding: 6px 10px;
+  border-radius: 9px;
+  font-size: 12px;
+}
+.trialRow {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr 1fr 1.15fr;
+  gap: 2px;
+  text-align: right;
+  padding: 5px 0;
+  color: #526b79;
+}
+.trialRow span:first-child {
+  text-align: left;
+}
+#trialBody .trialRow {
+  color: #113c49;
+  border-top: 1px solid #dfe9ed;
+  font-variant-numeric: tabular-nums;
+}
+#trialBody .trialRow:first-child {
+  color: #00756a;
+  font-weight: 600;
+}
+#rig {
+  order: -3;
+  padding: 14px 16px;
+  min-width: 0;
+  container-type: inline-size;
+}
+#rig button {
+  padding: 7px 11px;
+  font-size: 13px;
+}
+.rigTop,
+.rigBtns,
+#profiles,
+#rigBar,
+.rigGraph div,
+.rigRead {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.rigTop {
+  gap: 10px;
+}
+#rigMore {
+  margin-left: auto;
+  color: #087c72;
+  border: 0;
+}
+.rigMetrics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin: 12px 0 16px;
+  color: #526a7c;
+  font-size: 12px;
+}
+.rigMetrics > div {
+  padding-left: 12px;
+  border-left: 1px solid var(--line);
+}
+.rigMetrics > div:first-child {
+  padding: 0;
+  border: 0;
+}
+.rigMetrics b {
+  display: block;
+  font:
+    600 19px/1.6 Consolas,
+    monospace;
+  color: #123749;
+}
+.rigMetrics small {
+  font-size: 12px;
+}
+.charge {
+  height: 6px;
+  background: #dfecec;
+  border-radius: 6px;
+  width: 80%;
+  margin-top: 5px;
+}
+.charge i {
+  display: block;
+  height: 100%;
+  border-radius: 6px;
+  background: var(--teal);
+}
+#rigBar,
+.rigGraph div {
+  justify-content: space-between;
+}
+#profiles button[aria-pressed='true'] {
+  background: #e0f5f1;
+  border-color: #62baad;
+  color: #03685d;
+  font-weight: 600;
+}
+#rigWarn {
+  padding: 10px 12px;
+  background: #fff0e8;
+  border-radius: 9px;
+  margin-bottom: 12px;
+}
+#rigWarn,
+#torque.hot,
+#rig.rigFault .badge,
+#lowPower {
+  color: #ae3b21;
+}
+#rig.rigFault .badge {
+  background: #ffebe2;
+}
+#rigDetails p,
+.rigRead,
+.rigBtns {
+  font-size: 12px;
+  color: #4b6577;
+  line-height: 1.7;
+  margin-top: 10px;
+}
+.rigGraph {
+  padding: 12px 15px;
+  border-radius: 11px;
+  background: #112f3e;
+  font:
+    12px 'Microsoft YaHei UI',
+    sans-serif;
+  color: #dcf0f3;
+  margin-top: 12px;
+}
+#energy {
+  color: #7cf3d4;
+}
+#wattTrace {
+  display: block;
+  width: 100%;
+  height: 78px;
+  margin: 5px 0;
+}
+.rigRead {
+  justify-content: space-between;
+  color: #174758;
+}
+#rigInputs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px 28px;
+  border-top: 1px solid var(--line);
+  padding: 15px 0 4px;
+  margin-top: 12px;
+}
+#rigInputs label {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  font-size: 13px;
+  gap: 6px;
+  min-width: 0;
+}
+#rigInputs input {
+  grid-column: span 2;
+  width: 100%;
+  margin: 0;
+  accent-color: var(--teal);
+}
+#rigInputs output {
+  color: var(--teal);
+  font-weight: 600;
+}
+#csvRig {
+  margin-left: auto;
+}
+.rigBtns.risk {
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+}
+.rigBtns label {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+@media (max-width: 890px) {
+  #rig {
+    order: -5;
+  }
+}
+@container (max-width:560px) {
+  #rig button {
+    padding: 7px;
+    font-size: 12px;
+  }
+  .rigMetrics b {
+    font-size: 16px;
+  }
+  .rigMetrics > div {
+    padding-left: 5px;
+  }
+  #profiles {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    width: 100%;
+  }
+  #shortRun {
+    width: 100%;
+  }
+}
+@container (max-width:420px) {
+  .rigMetrics {
+    grid-template-columns: 1fr 1fr;
+  }
+  .rigMetrics > div:nth-child(odd) {
+    padding: 0;
+    border: 0;
+  }
+  .rigTop {
+    gap: 5px;
+  }
+  #rigInputs {
+    gap: 12px;
+  }
+  #rigInputs label {
+    font-size: 12px;
+  }
+  #csvRig {
+    margin: 0;
+  }
+  #profiles {
+    gap: 3px;
+  }
+  #profiles button {
+    padding: 7px 3px;
+  }
+}

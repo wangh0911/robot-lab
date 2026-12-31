@@ -235,8 +235,8 @@ export class Workshop {
   advance(r, previous) {
     this.sync(r)
     const start = r.truth
-    const left = r.mcu?.drive[0] ?? r.left,
-      right = r.mcu?.drive[1] ?? r.right
+    const requested = [r.mcu?.drive[0] ?? r.left, r.mcu?.drive[1] ?? r.right]
+    const [left, right] = r.motion ? r.motion.actuate(requested, r) : requested
     const sl = (left * this.hw.config.left) / 100,
       sr = (right * this.hw.config.right) / 100
     for (let n = 1; n <= 4; n++) {
@@ -266,13 +266,18 @@ export class Workshop {
     const dl = gl + sl * dt * 4,
       dr = gr + sr * dt * 4
     this.hw.travel(gl, gr, dl, dr)
-    this.roll[0] += dl / 0.065
-    this.roll[1] += dr / 0.065
+    const measured = r.motion?.observe(da)
+    this.roll[0] += (measured ? measured.belt[0] : dl) / 0.065
+    this.roll[1] += (measured ? measured.belt[1] : dr) / 0.065
     r.truth = { ...p }
     // Only differential travel crosses the simulator / odometry boundary.
     const travel = r.mcu ? r.mcu.encoders(dl, dr) : [dl, dr]
-    r.p = r.slam ? r.slam.predict(...travel) : p
-    if (r.run?.nav) r.run.remain -= dist(p, start)
+    r.p = r.slam
+      ? r.slam.predict(...(measured?.belt ?? travel), measured?.delta)
+      : measured
+        ? r.motion.pose
+        : p
+    if (r.run?.nav) r.run.remain -= measured ? Math.abs(measured.delta.ds) : dist(p, start)
     if (dist(r.p, r.trail.at(-1)) > 0.045) r.trail.push({ ...r.p })
     if (
       r.run &&

@@ -1,0 +1,60 @@
+#preciseLink,
+#tracksLink,
+#motorLink,
+#wiringLink {
+  color: #06776b;
+  font-weight: 700;
+  white-space: nowrap;
+  text-decoration: none;
+  border-bottom: 2px solid #73d8c4;
+  padding: 5px 0;
+}
+#benchPanel {
+  order: -3;
+  padding: 14px 17px;
+  border: 1px solid #a4d8ce;
+}
+#benchPanel[hidden] {
+  display: none;
+}
+#benchPanel .heading,
+.benchActions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+.benchActions {
+  margin-top: 10px;
+}
+#benchHint {
+  font-size: 13px;
+}
+@media (max-width: 890px) {
+  #benchPanel {
+    order: -5;
+  }
+  #preciseLink,
+  #tracksLink,
+  #motorLink,
+  #wiringLink {
+    font-size: 12px;
+  }
+}
+@media (max-width: 390px) {
+  .top {
+    flex-wrap: wrap;
+  }
+  .top button {
+    padding: 8px 6px;
+  }
+}
+
+@media (max-width: 1230px) {
+  .top {
+    flex-wrap: wrap;
+  }
+  #online {
+    display: none;
+  }
+}
