@@ -1,4 +1,4 @@
-﻿小砾 SIM 31 · 全屋视觉及双臂重载实验室 / 未放行制造
-请先完整解压。需要 Python 3.10+，Windows 双击 Start31.cmd。无 WebGL 时选 Start31CPU.cmd。
-其他平台运行 python -X utf8 Start31.py。仅本机服务。文本授权无需联网。
-云端视觉为可选功能。用模型设置临时输入密钥，或将 vision.example.json 复制成 vision.local.json 后配置。详见 docs/SIM31/设计评审.md，选型与国内采购渠道见 docs/SIM25/评审.md。
+﻿小砾 SIM 32 · 陌生物品抓取实验室 / 未放行制造
+请先完整解压。需要 Python 3.10+，Windows 双击 Start32.cmd。无 WebGL 时选 Start32CPU.cmd。
+其他平台运行 python -X utf8 Start32.py。仅本机服务。文本授权无需联网。
+云端视觉为可选功能。用模型设置临时输入密钥，或将 vision.example.json 复制成 vision.local.json 后配置。详见 docs/SIM32/设计评审.md，选型与国内采购渠道见 docs/SIM25/评审.md。
