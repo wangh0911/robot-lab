@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>小砾 · 双履带直线试验 / SIM 11</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="bench09.css" />
+    <link rel="stylesheet" href="drive11.css" />
+  </head>
+  <body>
+    <header><div class="wrap row"><span class="brand">◈　小砾　/　SIM 11</span>
+            <button id="save" disabled>导出三组 CSV ↓</button></div></header>
+    <main class="wrap">
+      <div class="row lead">
+        <div>
+          <small>TRACK TEST　 /　 M1 + M2</small>
+          <h1>双履带直线试验</h1>
+        </div>
+        <div class="flag">●　纯软件　 ·　 Rapier 3D　 /　 <span id="engine">加载中</span></div>
+      </div>
+      <div class="layout">
+        <section class="panel">
+          <div class="row title">
+            <h2>三维回放</h2>
+            <div class="tabs" id="views">
+              <button data-view="orbit" aria-pressed="true">跟随</button
+              ><button data-view="wide">全景</button><button data-view="top">俯视</button>
+            </div>
+          </div>
+          <div class="stage">
+            <canvas id="scene" aria-label="双履带底盘在刻度跑道上的物理仿真"></canvas>
+            <div id="liveMode">计算三组试验中…</div>
+            <div id="zone"></div>
+            <div class="legend">
+              <span>轨迹</span><button data-mode="0">A　同 PWM</button
+              ><button data-mode="1">B　双路 PI</button><button data-mode="2">C　PI + 纠偏</button>
+            </div>
+          </div>
+          <div class="row playback">
+            <button id="play" class="primary" disabled>▶　播放</button
+            ><button id="reset" title="回到起点" aria-label="回到起点">↺</button>
+            <input aria-label="回放进度" type="range" id="timeline" value="0" min="0" step="1" />
+            <output id="time"></output>
+            <select aria-label="回放倍速" id="rate">
+              <option value=".5">0.5×</option>
+              <option value="1">1×</option>
+              <option value="2" selected>2×</option>
+              <option value="4">4×</option>
+            </select>
+          </div>
+          <div class="readings">
+            <div>左电机 <em>rpm</em><b id="l"></b><span id="lCmd"></span></div>
+            <div>右电机 <em>rpm</em><b id="r"></b><span id="rCmd"></span></div>
+            <div>横向偏移 <em>mm</em><b id="offset"></b><span id="estimate"></span></div>
+            <div>航向偏差 <em>°</em><b id="yaw"></b><span id="steering"></span></div>
+          </div>
+        </section>
+        <section class="panel config">
+          <div class="row title">
+            <h2>试验条件</h2>
+            <button id="restore">恢复默认</button>
+          </div>
+          <div class="inputs">
+            <div class="pairs">
+              <label
+                >行驶方向<select id="dir">
+                  <option value="1">前进</option>
+                  <option value="-1">倒车</option>
+                </select></label
+              >
+              <label
+                >扰动侧<select id="side">
+                  <option value="1">右履带</option>
+                  <option value="0">左履带</option>
+                </select></label
+              >
+            </div>
+            <label
+              >目标转速 <output id="rpmOut"></output
+              ><input type="range" id="rpm" min="18" max="38" step="1"
+            /></label>
+            <label
+              >目标距离 <output id="distanceOut"></output
+              ><input type="range" id="distance" min="1" max="2.4" step=".1"
+            /></label>
+            <label
+              >单侧电机衰减 <output id="lossOut"></output
+              ><input type="range" id="loss" min="0" max="30" step="1"
+            /></label>
+            <label
+              >中段打滑 <output id="slipOut"></output
+              ><input type="range" id="slip" min="0" max="35" step="1"
+            /></label>
+            <label class="check"
+              ><input type="checkbox" id="fault" /> 1.5 秒时断开扰动侧编码器</label
+            >
+            <button id="run" class="primary" disabled>重新运行三组试验</button>
+            <div id="status" role="status">加载物理引擎…</div>
+          </div>
+        </section>
+      </div>
+      <section class="panel summary">
+        <div class="row title">
+          <h2>直线精度对比</h2>
+          <span id="conditions"></span>
+        </div>
+        <div class="report">
+          <div>
+            <div class="row">
+              <strong id="plotTitle">横向偏移 · mm</strong>
+              <div class="tabs">
+                <button id="drift" aria-pressed="true">横偏</button
+                ><button id="motor">左右转速</button>
+              </div>
+            </div>
+            <canvas id="plot" aria-label="三组横偏或选中试次的左右转速曲线"></canvas>
+          </div>
+          <div>
+            <table>
+              <thead>
+                <tr>
+                  <th>选择回放</th>
+                  <th>纵向 m</th>
+                  <th>终点偏移 mm</th>
+                  <th>最大偏移 mm</th>
+                  <th>终点航向</th>
+                </tr>
+              </thead>
+              <tbody id="stats"></tbody>
+            </table>
+            <div id="finding"></div>
+          </div>
+        </div>
+      </section>
+      <details class="panel">
+        <summary>如何看懂纠偏试验与模型边界</summary>
+        <p>
+          三组均从跑道零点出发。点击 A、B 或 C
+          切换记录。拖动进度条逐帧查看，跟随视角支持拖动旋转与滚轮缩放。空格播放或暂停，Esc
+          暂停。地面彩线是整段仿真轨迹，棋盘格是目标位置。黄条标记单侧打滑区，位于目标距离的
+          30%–62%。
+        </p>
+        <p>
+          A 两侧使用相同占空比。B 通过左右编码器独立调速。C
+          再用静止校零后的模拟陀螺仪和编码器推算航向、横偏与单侧滑移，分配两侧转速。仪表大字与表格采用物理引擎真值，控制器只读取模拟传感器。横偏向跑道左为正，航向逆时针为正。倒车时车头反向，仍沿同一跑道行驶。
+        </p>
+        <p>
+          每 20 ms 更新控制，物理步长 5 ms。模拟车重 12 kg，履带中心距 380 mm，等效半径 65 mm，每转
+          6533
+          计数。单侧衰减贯穿全程，打滑只改变触地速度。模型未覆盖双侧同时打滑、松软地面和长期陀螺漂移。完成表示已停车，纵向读数用于检查是否走足目标距离。
+        </p>
+        <p>
+          当前只做软件计算和回放，连续行驶参数与 SIM 10
+          实板点动限制独立。本页无串口、烧录或硬件驱动功能。导出的 CSV 均为 SIM11 仿真样本。
+        </p>
+      </details>
+    </main>
+    <script type="module" src="desk11.mjs"></script>
+  </body>
+</html>
