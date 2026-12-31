@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>小砾 · 整机性能与可靠性 / SIM 16</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="assembly15.css" />
+    <link rel="stylesheet" href="test16.css" />
+  </head>
+  <body>
+    <header>
+      <div class="wrap bar">
+        <a class="brand" href="/"
+          ><svg width="39" height="39" viewBox="0 0 44 44">
+            <rect width="44" height="44" rx="13" fill="#0d3940" />
+            <rect
+              x="7"
+              y="12"
+              width="30"
+              height="22"
+              rx="9"
+              fill="none"
+              stroke="white"
+              stroke-width="2.5"
+            />
+            <path
+              d="M16 20v6m12-6v6m-6-14V7"
+              stroke-linecap="round"
+              stroke="#63f2ce"
+              stroke-width="3.5"
+            /></svg
+          >小砾实验室 <small>SIM 16</small></a
+        >
+        <nav>
+          <a href="assembly15.html">数字样机</a><a href="/">三维车间</a
+          ><a href="home13.html">全屋导航</a><a href="dispatch14.html">视觉配送</a>
+        </nav>
+        <button id="download">导出时序 CSV ↓</button>
+      </div>
+    </header>
+    <main class="wrap">
+      <div class="intro">
+        <div>
+          <small>XL–650　 /　 PERFORMANCE LAB</small>
+          <h1>整机性能与可靠性</h1>
+        </div>
+        <div class="introRight">
+          <span class="badge">●　仅软件仿真</span
+          ><button id="batch" class="primary">运行 93 组试验</button>
+        </div>
+      </div>
+      <div id="cases" class="switch"></div>
+      <div class="workspace">
+        <section class="movie">
+          <div id="viewport">
+            <canvas id="robot" aria-label="小砾动态试验场，可拖动旋转和滚轮缩放"></canvas>
+            <div id="views" class="switch">
+              <button data-view="track" class="on">跟随</button
+              ><button data-view="wide">全景</button><button data-view="side">侧面</button
+              ><button data-view="hand">夹爪</button>
+            </div>
+            <div id="tag"></div>
+            <div class="floor">
+              <span id="backend">正在载入物理引擎</span><span id="phase"></span>
+            </div>
+          </div>
+          <div class="transport">
+            <button id="play" class="primary">▶ 播放</button
+            ><input
+              type="range"
+              id="seek"
+              min="0"
+              max="1"
+              step="1"
+              value="0"
+              aria-label="试验时间轴"
+            />
+            <output id="clock"></output
+            ><select id="rate" aria-label="回放速度"></select>
+          </div>
+          <div class="trace">
+            <div class="between">
+              <div>
+                <small>LIVE TRACE</small>
+                <select id="metric" aria-label="曲线参数"></select>
+              </div>
+              <strong id="reading"></strong>
+            </div>
+            <canvas id="plot" aria-label="试验时序，点击定位回放"></canvas>
+          </div>
+        </section>
+        <aside>
+          <div class="between">
+            <h2>工况设置</h2>
+            <button id="reset">↺ 还原本项</button>
+          </div>
+          <div id="params"></div>
+          <div id="explain" class="note"></div>
+          <div id="summary" role="status"></div>
+          <button id="run" class="primary">重新试验并播放</button>
+        </aside>
+      </div>
+      <div id="strip"></div>
+      <section class="card" id="matrix" hidden>
+        <div class="between">
+          <h2>试验矩阵</h2>
+          <button id="saveBatch" disabled>导出结果 CSV ↓</button>
+        </div>
+        <p id="totals" role="status"></p>
+        <select id="filter" aria-label="筛选试验结果">
+          <option value="">全部结果</option>
+        </select>
+        <div class="scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>试验</th>
+                <th>条件</th>
+                <th>判定</th>
+                <th>结束原因</th>
+                <th>余量 mm</th>
+                <th>电机峰值 A</th>
+                <th>耗能 Wh</th>
+                <th>查看</th>
+              </tr>
+            </thead>
+            <tbody id="results"></tbody>
+          </table>
+        </div>
+      </section>
+      <section class="card">
+        <h2>如何读这些结果</h2>
+        <p>
+          蓝绿色曲线为回放数据，橙色竖线是当前时刻。切换试验会载入该项默认参数，调节后自动重算。竖直门槛从
+          0.68 m 处开始，通行目标是机身中心前进 1.25
+          m。坡度正值为上坡，负值为下坡。转弯在水平面进行。制动指令在 1.80 s
+          发出。试验停止后保留最后一帧，故障时显示保护触发瞬间，不代表停稳位置。
+        </p>
+        <p>
+          路试使用 Rapier
+          三维刚体与沿履带方向的胶囊碰撞体，接触时施加限流、限附着牵引。地毯按等效滚阻模拟。重心继承
+          SIM 15
+          的分组质量，并按所选机械臂、姿态和载荷重算。支承余量按加速度等效投影估算，越界代表存在失稳风险。门槛冲击时支承区变化，余量仅作筛查。
+        </p>
+        <p>
+          夹持试验用双指法向力、摩擦系数和提升加速度估算滑移，累计相对下滑达到 12 mm 或肩部力矩超过
+          1.25 N·m 即终止。长时试验按每分钟负载和休息比例积分，画面是等效台架，电量到 20%
+          即结束。散热衰减预设为高负载持续运行，热阻放大 5 倍。
+        </p>
+        <p>
+          电机、热阻、抓力、电池与地面参数均为软件假设。结果不能用作实物额定值或安全保证。实验页不连接实物，也不向其他页面发送运动授权。
+        </p>
+      </section>
+    </main>
+    <script type="module" src="test16.mjs"></script>
+  </body>
+</html>
