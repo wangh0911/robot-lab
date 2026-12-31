@@ -1,0 +1,5 @@
+﻿小砾 SIM 09　单电机台架
+完整解压后先读 firmware/sim09/README.md 和 output/pdf/SIM09-M1.pdf。
+StartDesk.cmd 需要 Python 3。默认软件演练，实板串口需桌面 Chrome 或 Edge。
+烧录助手在 firmware/sim09/Flash.cmd。先按说明安装工具，断电隔离负载，备份开发板，首刷 INSPECT。
+两份合并镜像任选其一，地址 0x0，不要同时写入。实体板尚未实测。

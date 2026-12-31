@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="bench09.css" />
+    <title>小砾 · 单电机台架 / SIM 09</title>
+  </head>
+  <body>
+    <header>
+      <div class="wrap row">
+        <a class="brand" href="/">◈　小砾　/　SIM 09</a>
+        <div class="row">
+          <a href="mount09.html" target="_blank" rel="noopener">单路接线卡 ↗</a
+          ><button id="save">导出记录 ↓</button><button id="port">连接 USB 串口</button>
+        </div>
+      </div>
+    </header>
+    <main class="wrap">
+      <div class="row heading">
+        <div>
+          <small>BENCH 09　　/　　ESP32-S3　·　M1</small>
+          <h1>单电机测试台</h1>
+        </div>
+        <div id="source" role="status">软件演练　·　未连接硬件</div>
+      </div>
+      <div class="alert" id="notice">
+        仅在软件中演练。连接实板前先隔离动力，使用板载 USB-to-UART
+        接口。网页停止不能代替独立硬件急停。
+      </div>
+      <div class="grid">
+        <section class="scope">
+          <div class="row">
+            <h2>输出轴测速</h2>
+            <small id="clock">等待采样</small>
+          </div>
+          <div class="dials">
+            <div><span>转速　rpm</span><strong id="rpm">—</strong></div>
+            <div><span>绕组电流　A</span><strong id="amps">—</strong></div>
+            <div><span>指令 PWM　%</span><strong id="pwm">—</strong></div>
+          </div>
+          <canvas width="960" height="266" id="graph" aria-label="转速与电流曲线"></canvas>
+          <div class="row key">
+            <div><i></i>转速 ±30 rpm　<i></i>电流 0–2 A</div>
+            最近 10 秒
+          </div>
+          <div class="metrics">
+            <div>母线电压<b id="bus">—</b></div>
+            <div>电流 ADC<b id="adc">—</b></div>
+            <div>零点<b id="offset">—</b></div>
+            <div>累计计数<b id="ticks">—</b></div>
+            <div>本次峰值<b id="peak">—</b></div>
+            <div>拒收帧<b id="bad">—</b></div>
+          </div>
+        </section>
+        <section class="control">
+          <div class="row">
+            <h2>点动控制</h2>
+            <b id="state">待校零</b>
+          </div>
+          <p id="hint" role="status"></p>
+          <div class="signals">
+            <span id="f0">K1</span><span id="f1">前触边</span><span id="f2">后触边</span
+            ><span id="f3">按钮</span>
+          </div>
+          <div class="buttons">
+            <button id="zero">无电流校零</button><button id="clear">清除锁止</button>
+          </div>
+          <div id="practice">
+            <div class="row">
+              <label><input type="checkbox" id="k1" />模拟 K1 吸合</label
+              ><select id="issue" aria-label="模拟故障">
+                <option value="">无故障</option>
+                <option value="encoder">编码器断线</option>
+                <option value="stall">过流</option>
+                <option value="bus">欠压</option>
+                <option value="bumper">触边断开</option>
+                <option value="link">心跳中断</option>
+                <option value="reverse">编码反向</option>
+              </select>
+            </div>
+          </div>
+          <div class="row controls">
+            <label>方向与上限</label
+            ><select id="level" aria-label="方向与占空比">
+              <option value="1">正向 · 10%</option>
+              <option value="2">正向 · 15%</option>
+              <option value="3">正向 · 20%</option>
+              <option value="4">反向 · 10%</option>
+              <option value="5">反向 · 15%</option>
+              <option value="6">反向 · 20%</option>
+            </select>
+          </div>
+          <label id="confirm" hidden
+            ><input
+              id="approved"
+              type="checkbox"
+            />已确认空载固定、独立急停及吸能保护有效，现场有人监护</label
+          >
+          <button class="wide" id="arm">授权一次　·　最长 0.5 秒</button>
+          <button class="wide" id="press">按住模拟按钮</button>
+          <button class="wide" id="stop">■　撤销授权并停止　Esc</button>
+        </section>
+      </div>
+      <div class="grid bottom">
+        <section>
+          <div class="row">
+            <h2>事件记录</h2>
+            <small>仅本页保存</small>
+          </div>
+          <ol id="events"></ol>
+        </section>
+        <section>
+          <h2>接线变更　/　左侧单路</h2>
+          <p>
+            GPIO17 临时接常开按钮，外部 10 kΩ 上拉到 3.3 V，按下接地。断开头部板。另一组常开触点串入
+            RUN 允许线。保留 K1 反馈、两路常闭触边、电流与母线采样。右电机和舵机不接。
+          </p>
+          <p>
+            实板先刷 INSPECT 检查输入。MOTOR
+            版需另行烧录，只有实体按钮能启动点动。无读数时检查线束和板卡串口。
+          </p>
+        </section>
+      </div>
+    </main>
+    <script type="module" src="bench09.mjs"></script>
+  </body>
+</html>

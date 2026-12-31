@@ -1,0 +1,314 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: #edf3f5;
+  color: #162f42;
+  font:
+    14px/1.6 'Microsoft YaHei UI',
+    sans-serif;
+}
+.wrap {
+  width: min(1170px, 94%);
+  margin: auto;
+}
+header,
+section {
+  background: white;
+  border: 1px solid #dce6eb;
+}
+header {
+  padding: 14px 0;
+}
+header .row {
+  gap: 14px;
+}
+a {
+  color: #00746c;
+  text-decoration: none;
+  font-weight: 700;
+}
+.brand {
+  font:
+    700 17px Consolas,
+    monospace;
+  color: #123348;
+}
+.row,
+.buttons,
+.signals {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+button,
+select {
+  border: 1px solid #cfdde3;
+  border-radius: 8px;
+  font: inherit;
+  background: white;
+  color: inherit;
+  padding: 8px 14px;
+  cursor: pointer;
+  font-weight: 600;
+}
+button:hover {
+  border-color: #09877d;
+}
+button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+[hidden] {
+  display: none !important;
+}
+h1,
+h2,
+p {
+  margin: 0;
+}
+h1 {
+  font-size: 30px;
+}
+h2 {
+  font-size: 17px;
+}
+p {
+  color: #536e7c;
+  margin-top: 10px;
+  font-size: 14px;
+}
+.heading {
+  margin: 24px 0 15px;
+}
+small {
+  color: #087c73;
+  font:
+    600 13px/1.6 Consolas,
+    monospace;
+}
+.alert,
+#source {
+  border-radius: 9px;
+  padding: 10px 15px;
+  color: #754610;
+  background: #fff5dd;
+}
+#source {
+  background: #d3efea;
+  color: #056258;
+  font-weight: 700;
+}
+#source.live,
+#state.trip {
+  background: #ffede7;
+  color: #ae3c13;
+}
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(370px, 1fr);
+  gap: 16px;
+  margin: 16px 0;
+}
+section {
+  padding: 21px 23px;
+  border-radius: 16px;
+  min-width: 0;
+}
+.scope {
+  background: #102c3e;
+  color: white;
+  border: 0;
+}
+.scope small,
+.dials > div:first-child strong {
+  color: #66eed0;
+}
+.dials,
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin: 18px 0 10px;
+}
+.dials,
+.metrics,
+.key {
+  font-size: 13px;
+  color: #a7c4d2;
+}
+strong,
+b {
+  display: block;
+  color: white;
+  font:
+    700 21px/1.6 Consolas,
+    monospace;
+}
+strong {
+  font-size: clamp(24px, 3.2vw, 40px);
+  line-height: 1.35;
+}
+.dials > div:nth-child(2) strong {
+  color: #ffbe68;
+}
+canvas {
+  width: 100%;
+  height: 184px;
+  background: #0a2334;
+  border-radius: 8px;
+  display: block;
+}
+.key {
+  margin: 9px 0;
+}
+i {
+  display: inline-block;
+  width: 12px;
+  height: 3px;
+  background: #65f2d6;
+  vertical-align: middle;
+  margin-right: 6px;
+}
+i + i {
+  background: #ffbe68;
+}
+.metrics {
+  border-top: 1px solid #345365;
+  padding-top: 14px;
+  margin-bottom: 0;
+}
+#state {
+  background: #e6f2f3;
+  color: #006d62;
+  padding: 4px 9px;
+  border-radius: 7px;
+  font-family: inherit;
+  font-weight: 700;
+  font-size: 14px;
+}
+#hint {
+  min-height: 48px;
+  color: #24475b;
+}
+.signals {
+  margin: 12px 0;
+  font-size: 12px;
+  gap: 5px;
+}
+.signals span {
+  background: #edf2f4;
+  padding: 6px 7px;
+  border-radius: 6px;
+  text-align: center;
+  flex: 1;
+}
+.signals span.on {
+  color: #096252;
+  background: #d7f6ed;
+}
+.buttons button {
+  flex: 1;
+}
+#practice {
+  background: #f0f6f8;
+  padding: 10px;
+  border-radius: 10px;
+  margin: 14px 0;
+}
+select {
+  font-weight: 500;
+  padding: 5px 10px;
+}
+.controls {
+  margin: 13px 0;
+}
+#confirm {
+  font-size: 13px;
+  color: #a44218;
+}
+.wide {
+  width: 100%;
+  margin-top: 9px;
+}
+#arm,
+#port {
+  background: #07796f;
+  color: white;
+  border-color: #07796f;
+}
+#stop {
+  background: #fff0ef;
+  color: #ac2e27;
+  border-color: #f4c1bd;
+}
+#press {
+  touch-action: none;
+  user-select: none;
+}
+#press:active {
+  background: #c0ece2;
+}
+#events {
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+  color: #2b5269;
+}
+#events li {
+  padding: 4px 0;
+  border-bottom: 1px solid #ecf1f5;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 850px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+  .heading {
+    margin-top: 14px;
+  }
+  .scope {
+    padding: 16px;
+  }
+  canvas {
+    height: 125px;
+  }
+  .metrics b {
+    font-size: 17px;
+  }
+}
+@media (max-width: 460px) {
+  section {
+    padding: 14px;
+  }
+  .signals {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .dials,
+  .metrics,
+  .key {
+    font-size: 11px;
+    gap: 4px;
+  }
+  .metrics b {
+    font-size: 14px;
+  }
+  header button,
+  .buttons button {
+    padding: 7px;
+    font-size: 13px;
+  }
+  header .row {
+    gap: 7px;
+  }
+  .dials strong {
+    font-size: 22px;
+  }
+  h1 {
+    font-size: 25px;
+  }
+}
