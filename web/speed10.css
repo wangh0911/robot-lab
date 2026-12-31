@@ -1,0 +1,284 @@
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 78px;
+}
+.menu {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  background: #edf3f5;
+  padding: 7px 0 11px;
+}
+nav {
+  display: flex;
+  gap: 24px;
+}
+#abort {
+  background: #fff2f0;
+  border-color: #edbaba;
+  color: #a02b25;
+}
+section {
+  margin-bottom: 14px;
+}
+.grid section {
+  margin: 0;
+}
+#demo,
+#useFit {
+  background: #08796e;
+  color: white;
+  border-color: #08796e;
+}
+.pickers,
+.pairGrid,
+.cal {
+  display: grid;
+  gap: 16px;
+  margin-top: 14px;
+  grid-template-columns: 1fr 1fr;
+}
+.pickers label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-radius: 8px;
+  padding: 5px 12px;
+  font-size: 16px;
+  font-weight: bold;
+  min-width: 0;
+}
+.a {
+  color: #a05416;
+  background: #fff4e3;
+}
+.b {
+  color: #00665c;
+  background: #d9f4ee;
+}
+.pickers select {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  background: transparent;
+}
+.pairGrid {
+  grid-template-columns: minmax(0, 1.8fr) minmax(320px, 1fr);
+  align-items: start;
+}
+.plot {
+  background: #102c3e;
+  color: #bdd5df;
+  border-radius: 13px;
+  padding: 17px 18px;
+  font-size: 12px;
+}
+#trace {
+  background: #1c4256;
+  color: white;
+  border-color: #426579;
+  padding: 4px 8px;
+  min-height: 28px;
+  font-size: 13px;
+}
+#pairPlot {
+  width: 100%;
+  height: 222px;
+  background: transparent;
+  border-radius: 0;
+  margin: 6px 0;
+}
+#caption {
+  line-height: 1.6;
+}
+.score {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr 1fr;
+  font-variant-numeric: tabular-nums;
+}
+.score span {
+  padding: 6px 8px;
+  border-bottom: 1px solid #e5edf0;
+}
+.score :nth-child(3n + 2),
+.score :nth-child(3n) {
+  text-align: right;
+  font-weight: 700;
+  color: #9c541b;
+}
+.score :nth-child(3n) {
+  color: #00776d;
+}
+#finding {
+  background: #edf6f5;
+  padding: 10px 13px;
+  border-radius: 9px;
+  color: #13584f;
+}
+#finding.warn,
+#fitMsg.warn,
+#dataNote.warn {
+  color: #94471b;
+  background: #fff6ea;
+}
+#dataNote {
+  font-size: 13px;
+}
+#bins {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+#bins div {
+  background: #eff5f6;
+  border-radius: 9px;
+  padding: 10px 13px;
+  font-size: 12px;
+  color: #526879;
+}
+#bins b {
+  color: #1b4354;
+  font-size: 17px;
+}
+.cal > div + div {
+  border-left: 1px solid #e0ecee;
+  padding-left: 16px;
+}
+.cal label,
+.fields label {
+  flex: 1;
+  min-width: 0;
+  color: #425e70;
+  font-size: 13px;
+}
+.cal input,
+.fields input,
+.fields select {
+  font:
+    600 15px/1.5 'Microsoft YaHei UI',
+    sans-serif;
+  display: block;
+  width: 100%;
+  min-width: 0;
+  border-radius: 8px;
+  border: 1px solid #cddbe2;
+  padding: 8px 9px;
+  margin-top: 5px;
+  color: #173748;
+}
+.cal .row {
+  align-items: end;
+}
+.fields {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 12px;
+  margin: 12px 0;
+}
+input:invalid {
+  outline: 1px solid #b6352a;
+}
+.mini {
+  margin: 8px 0;
+  font-size: 13px;
+}
+.mini button {
+  padding: 5px 13px;
+}
+#loss {
+  margin-left: 7px;
+}
+details {
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid #e1eaed;
+}
+summary {
+  cursor: pointer;
+  color: #08796e;
+  font-weight: 600;
+}
+@media (max-width: 920px) {
+  .pairGrid,
+  .cal {
+    grid-template-columns: 1fr;
+  }
+  .fields {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .cal > div + div {
+    border: none;
+    padding-left: 0;
+  }
+  .pickers {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+}
+@media (max-width: 590px) {
+  #pairPlot {
+    height: 190px;
+  }
+  .plot {
+    padding: 10px;
+  }
+  #bins div {
+    padding: 6px;
+  }
+  #bins b {
+    font-size: 14px;
+  }
+  .menu {
+    gap: 4px;
+    justify-content: space-between;
+  }
+  nav {
+    gap: 6px;
+    font-size: 11px;
+  }
+  .menu button {
+    font-size: 12px;
+    padding: 6px;
+  }
+  .fields {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  select,
+  button {
+    font-size: 12px;
+    padding: 7px 8px;
+  }
+  .score span {
+    padding: 4px;
+  }
+  .cal input {
+    font-size: 13px;
+  }
+  .heading {
+    margin-bottom: 6px;
+  }
+  .cal .row {
+    gap: 6px;
+  }
+  .row {
+    gap: 6px;
+  }
+  #compare .row {
+    gap: 5px;
+  }
+}
+@media (max-width: 375px) {
+  nav {
+    gap: 4px;
+    letter-spacing: -0.4px;
+  }
+  nav a {
+    font-size: 10px;
+  }
+  #abort {
+    font-size: 11px;
+  }
+  .menu {
+    position: static;
+  }
+}

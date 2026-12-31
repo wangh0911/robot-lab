@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SIM 09　M1 台架装配卡</title>
+<style>
+*{box-sizing:border-box}body{background:#edf4f5;color:#173548;font:15px/1.55 'Microsoft YaHei UI',sans-serif;margin:0}article{max-width:1040px;padding:28px 36px;margin:20px auto;background:white}h1,h2,p{margin:10px 0}h1{font-size:26px}h2{font-size:18px}small{font-weight:700;color:#007367;letter-spacing:1px}b{color:#076d61}aside{background:#fff4de;color:#834116;padding:12px}.rack{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:12px;background:#183744;border-radius:10px;margin:14px 0}.rack div{background:#dff3ec;border:2px solid #87bfb4;border-radius:5px;padding:12px}.rack span{display:block;font-size:13px}.rack .drive{background:#fcecd8;border-color:#dbb16a}.rack .stop{background:#ffe5df;border-color:#df9383}
+table{width:100%;border-collapse:collapse;text-align:left}th,td{padding:7px 8px;border-bottom:1px solid #c8dcdf;vertical-align:top}th{background:#e6eff2}td:first-child{font-weight:700;width:22%}footer{margin-top:18px;color:#51717f}label{display:block;padding:4px 0}input{vertical-align:middle;width:15px;height:15px}
+@media(max-width:620px){article{margin:0;padding:14px}.rack{grid-template-columns:1fr}table{font-size:12px;overflow-wrap:anywhere}th,td{padding:4px}}
+@media print{@page{size:A4;margin:12mm}body{background:white;font-size:10pt;-webkit-print-color-adjust:exact;print-color-adjust:exact}article{break-after:page;margin:0;padding:0}article:last-child{break-after:auto}h1{font-size:17pt}h2{font-size:13pt}.rack div{padding:8px}.rack span{font-size:9pt}td,th{padding:5px}tr{break-inside:avoid}}
+</style></head>
+<body>
+<article><small>小砾　/　SIM 09　　　M1　·　01 / 02　　　装配卡</small>
+<h1>左侧单电机空载台架</h1>
+<aside>仅适用于 ESP32-S3-DevKitC-1-N8R8 v1.1 与 #4755 样机。未核定保护器件、回馈吸收和接触器前，保持动力隔离，仅检查逻辑。禁止上履带、联接负载或用手堵转。</aside>
+<h2>01　底板布置　·　俯视，操作者在下方</h2>
+<div class="rack">
+<div class="drive"><b>电源及保险分配</b><span>直流隔离 S0、近源保险、DC 支路保护。台源放在板外。</span></div>
+<div class="drive"><b>急停回路与 K1</b><span>专用控制电源、独立复位模块、直流主触点及辅助触点。</span></div>
+<div class="drive"><b>电机与透明轴罩</b><span>37D 固定在 #1084 支架上，轴朝外，完全遮挡旋转件。</span></div>
+<div><b>主控 A</b><span>USB-to-UART 朝左。连电脑，仅 USB 给主控供电。</span></div>
+<div><b>信号转接板</b><span>U1、U2、分压和保护。动力导线与信号线分槽。</span></div>
+<div class="drive"><b>MDD10A 与 #5454</b><span>只用 M1。遮挡测试键，电流板紧邻驱动，保留散热间隙。</span></div>
+<div class="stop"><b>锁止急停</b><span>左前方易触达，不经单片机。与运行按钮分开。</span></div>
+<div><b>K1 手动复位</b><span>复位只恢复允许条件。禁止短接触边和急停。</span></div>
+<div><b>S1 按住运行</b><span>右前方，弹簧复位，两组相互绝缘的常开触点。</span></div>
+</div>
+<p>建议用约 480 × 320 mm 的刚性绝缘安装板，按到货尺寸放大。按实物孔位钻孔，模块加隔离支柱，电机用匹配支架原配螺钉，底板固定到工作台。导线压接、做拉力释放，所有动力端子加护盖。布置图不作钻孔模板。</p>
+<h2>02　配电与物理联锁</h2>
+<table><tr><th>支路</th><th>连接与限制</th></tr>
+<tr><td>动力</td><td>能吸收回馈的限流直流台源 → F0 → S0 → 防反接配电 → FK → K1 常开主触点 → FM → MDD10A POWER 正端。POWER 负端独立回星点。台架初始目标 11 V，仅限台源测试。</td></tr>
+<tr><td>监测与回馈</td><td>母线测量取 K1 前的受保护分支。K1 后驱动侧需独立吸收制动能量。上游台源不能吸收 K1 断开后的回馈。禁止用 GPIO、BMS 或网页代替独立保护。</td></tr>
+<tr><td>急停</td><td>锁止急停常闭触点进入独立手动复位控制回路，控制 K1 线圈。触点、反馈监控、线圈电源和抑制按实际器件图纸落实。切断 K1 后输入侧仍可能有电。</td></tr>
+<tr><td>逻辑</td><td>主控 J1.21 外接 5V 必须断开。J1.1 的 3V3 供 U1、U2 和电流板。编码器另用受保护的 5V-L，不能给主控倒灌。J1.22 和各逻辑地共参考，先核实台源与 PC 接地兼容性。</td></tr>
+<tr><td>绕组</td><td>M1A → #5454 IP+ → IP− → 电机红线，电机黑线回 M1B。两端均为桥臂输出，不接地。M2、舵机、头部板均不接。</td></tr></table>
+<footer>F 为直流过流保护。主电流禁用杜邦线和面包板。保护器件和线径需按最坏故障电流、温升、线长和分断能力选型。</footer></article>
+<article><small>小砾　/　SIM 09　　　M1　·　02 / 02　　　验收卡</small>
+<h1>信号接线与上电验收</h1>
+<p>板号 ____________　　日期 ____________　　复核人 ____________　　端口 ____________</p>
+<table>
+<tr><th>主控端</th><th>接线去向　·　板上天线朝上，按针号核对</th></tr>
+<tr><td>GPIO17　J1.10</td><td>S1 第一组常开触点接地，输入加 10 kΩ 上拉至 3V3。取消 SIM 08 头部串口连接。第二组触点接下行硬件允许链。</td></tr>
+<tr><td>GPIO39　J3.9</td><td>RUN → K1 辅助 NO2 → S1 第二组常开 → U2 的 2、5 脚。RUN 源端和最终允许端各用 10 kΩ 下拉。用支持弱信号的干接点。禁止外接 JTAG。</td></tr>
+<tr><td>GPIO5 / 6　J1.5 / 6</td><td>PWM → U2 的 1 脚，3 脚接 PWM1。DIR → U2 的 4 脚，6 脚接 DIR1。输入均 10 kΩ 下拉。U2 为 SN74LVC08AD，未用输入 9、10、12、13 接地。</td></tr>
+<tr><td>GPIO10/11　J1.16/17</td><td>编码器黄 A → U1 的 1 脚，2 脚出到 GPIO10。白 B → 3 脚，4 脚出到 GPIO11。蓝 5V-L，绿地。U1 为 SN74LVC14AD，未用输入 5、9、11、13 接地。禁止 5 V 直接进 GPIO。</td></tr>
+<tr><td>U1、U2</td><td>SOIC-14 的 14 脚 3V3、7 脚 GND，各就近 100 nF 去耦。未用输出悬空。MDD10A 信号地接主控参考地。</td></tr>
+<tr><td>GPIO1　J3.4</td><td>#5454 VOUT → 4.7 kΩ → GPIO1 节点 → 10 kΩ → GND。零流约 1.12 V。未接传感器不得校零。</td></tr>
+<tr><td>GPIO4　J1.4</td><td>K1 前电压 → 47 kΩ → GPIO4 节点 → 10 kΩ → GND。两路分压均用 1% 电阻，节点各 10 nF 对地。接主控前先用万用表核实。</td></tr>
+<tr><td>GPIO14　J1.20</td><td>3V3 经 K1 辅助 NO1 接输入，加 10 kΩ 下拉。禁止引入线圈电压。反馈不能替代独立急停。</td></tr>
+<tr><td>GPIO21/47　J3.18/17</td><td>前、后常闭触边各自接地，各加 10 kΩ 上拉到 3V3。任一路断线应禁止动作。</td></tr>
+</table>
+<h2>先无动力，后空载　·　每次变更接线先完全断电</h2>
+<label><input type="checkbox">实物型号、螺钉、轴罩、接地和极性已复核。限流、分支保护、回馈、急停及接触器已由有经验者核定。</label>
+<label><input type="checkbox">断开动力与外供电，USB 单独烧录 INSPECT。确认 K1、触边、按钮和分压读数与实测相符。</label>
+<label><input type="checkbox">断开电机与动力，独立验证急停和复位。刷 MOTOR 后先以示波器或逻辑分析仪验证上电、复位和释放时门控为低。</label>
+<label><input type="checkbox">无人接触旋转区。校零 → 现场复位 K1 → 选正向 10% → 授权 → 按住 S1。异常立即实体急停。确认停稳再检查。</label>
+<p>台源 ______ V　零流 ADC ______ mV　运行峰值 ______ A　输出轴转速 ______ rpm</p>
+<p>方向与计数 ______________　松手停止 __________　断线停机 __________　复位不启动 __________</p>
+<footer>点动指令最长 500 ms。记录实际停止时间和滑行距离。网页采样不是示波器，数据不得作为认证依据。<br>结论与整改 ___________________________________________________________________</footer>
+</article></body></html>
