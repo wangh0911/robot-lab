@@ -166,7 +166,7 @@ function pedestrian(scene) {
     legs[1].rotation.x = arms[0].rotation.x = -v
   }
 }
-export function scene13(initial, mode, forceCPU, decorate) {
+export function scene13(initial, mode, forceCPU, decorate, geometry = null) {
   const s = new T.Scene(),
     cam = new T.OrthographicCamera(-5, 5, 3, -3, 0.02, 50)
   s.background = new T.Color(0xd5e5e9)
@@ -174,7 +174,7 @@ export function scene13(initial, mode, forceCPU, decorate) {
   add(s, new T.DirectionalLight(0xfff8e9, 2.36), 3, 6, 4)
   apartment(s)
   const sync = decorate?.(s)
-  const bot = makeRobot(s),
+  const bot = makeRobot(s, geometry),
     person = pedestrian(s),
     shade = group(s)
   shadow(shade, 0.89, 0.78)

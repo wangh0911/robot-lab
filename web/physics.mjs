@@ -57,14 +57,16 @@ export class Workshop {
       .setCcdEnabled(true)
     this.base = this.world.createRigidBody(chassis)
     // Flat-ground skid steer: upright rigid chassis, traction controlled independently of floor friction.
+    const length = r.chassis?.halfLength ?? M.hullX,
+      width = r.chassis?.halfWidth ?? M.hullZ
     this.hull = this.world.createCollider(
-      R.ColliderDesc.cuboid(M.hullX, M.hullY, M.hullZ)
-        .setMass(dryMass)
+      R.ColliderDesc.cuboid(length, M.hullY, width)
+        .setMass(r.chassis?.mass ?? dryMass)
         .setFriction(0)
         .setFrictionCombineRule(R.CoefficientCombineRule.Min),
       this.base,
     )
-    this.inertia = (this.base.mass() * (M.hullX ** 2 + M.hullZ ** 2)) / 3
+    this.inertia = (this.base.mass() * (length ** 2 + width ** 2)) / 3
     for (let i = 0; i < 2; i++) {
       this.jaws[i] = [-1, 1].map((sign) => {
         const { pos, rot } = gripper(r.p, i, 0, sign * spread(1))

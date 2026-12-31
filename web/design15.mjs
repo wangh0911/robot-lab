@@ -87,7 +87,8 @@ export function auditPose(r, actor) {
       )
     }
   }
-  check(0, 0, 0.484, 0.444)
+  if (r.chassis) check(0, 0, 2 * r.chassis.halfWidth, 2 * r.chassis.halfLength)
+  else check(0, 0, 0.484, 0.444)
   for (const [i, a] of r.arms.entries()) {
     const dir = i ? -1 : 1
     check(dir * m.side, 0.1, 0.126, 0.31)

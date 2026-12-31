@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>小砾 · 结构验证 / SIM 18</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="assembly15.css" />
+    <link rel="stylesheet" href="lab18.css" />
+  </head>
+  <body>
+    <header>
+      <div class="wrap bar">
+        <a class="brand" href="/"
+          ><svg width="39" height="39" viewBox="0 0 44 44">
+            <rect width="44" height="44" rx="13" fill="#0d3940" />
+            <rect
+              x="7"
+              y="12"
+              width="30"
+              height="22"
+              rx="9"
+              fill="none"
+              stroke="white"
+              stroke-width="2.5"
+            />
+            <path
+              d="M16 20v6m12-6v6m-6-14V7"
+              stroke-linecap="round"
+              stroke="#63f2ce"
+              stroke-width="3.5"
+            /></svg
+          >小砾实验室 <small>SIM 18</small></a
+        >
+
+        <nav>
+          <a href="review17.html">机械装配</a><a href="test16.html">性能试验</a
+          ><a id="home" href="home13.html">全屋导航</a
+          ><a class="primary" id="delivery" href="dispatch14.html">视觉配送 ↗</a>
+        </nav>
+      </div>
+    </header>
+    <main class="wrap">
+      <div class="intro">
+        <div>
+          <small>XL–650　 /　 STRUCTURAL LAB</small>
+          <h1>整机结构验证</h1>
+        </div>
+        <div class="switch" id="versions">
+          <button data-id="B">B 版</button><button data-id="L">B 轻量版</button>
+        </div>
+      </div>
+      <div class="workspace">
+        <section id="viewport">
+          <canvas id="robot" aria-label="三维结构与部件利用率"></canvas>
+          <div class="switch" id="views">
+            <button data-view="heat">受力分布</button><button data-view="whole">整机</button
+            ><button data-view="open">内部</button><button data-view="plate">板件</button>
+          </div>
+          <div class="zoom">
+            <button id="plus">＋</button><button id="minus">−</button><button id="reset">↺</button>
+          </div>
+          <div id="legend">
+            <b>部件利用率</b><span>低</span><i></i><span>临界</span><i></i><span>超限</span>
+          </div>
+          <div class="floor">
+            <span id="backend"></span><span id="caption">拖动旋转　·　滚轮缩放</span>
+          </div>
+        </section>
+        <aside>
+          <div class="between">
+            <h2>载荷与姿态</h2>
+            <button id="default">恢复默认</button>
+          </div>
+          <div class="switch" id="presets">
+            <button data-p="cup">取杯</button><button data-p="box">取盒</button
+            ><button data-p="raise">高举</button><button data-p="impact">冲击</button>
+          </div>
+          <div id="sliders"></div>
+          <div class="note" id="result"></div>
+          <div class="between">
+            <button id="scan" class="primary">运行姿态扫描</button
+            ><button id="save">导出校核 CSV</button>
+          </div>
+        </aside>
+      </div>
+      <div id="strip"></div>
+      <section class="card">
+        <div class="switch" id="tabs">
+          <button data-tab="forces">机械强度</button><button data-tab="clearance">装配干涉</button
+          ><button data-tab="weight">整机减重</button><button data-tab="missions">全屋验证</button>
+        </div>
+        <div id="forces">
+          <h2>构件截面校核</h2>
+          <p>
+            以梁、板条和轴的简化模型进行筛查。颜色按构件的强度或变形利用率标注，灰色部件未单独计算。材料参数、载荷系数与允许值均为软件假设。
+          </p>
+          <div class="scroll"><table id="strength"></table></div>
+          <p id="reactions"></p>
+        </div>
+        <div id="clearance" hidden>
+          <h2>运动包络</h2>
+          <p id="scanStatus"></p>
+          <div class="scroll"><table id="gaps"></table></div>
+          <div class="between">
+            <h2>静态 STEP 实体交叠</h2>
+            <button id="restore">退出配对查看</button>
+          </div>
+          <p id="cad"></p>
+          <div class="between">
+            <select id="pair" aria-label="相交零件对"></select
+            ><button id="isolate">隔离查看</button><button id="report">导出交叠</button>
+          </div>
+          <p>
+            这里按实体对计数。装饰叠层、轴与轮毂、未细分的内部结构也会产生交叠。配对查看使用浏览器外形，数值来自
+            CAD 布尔运算。加工孔以 STEP 为准。
+          </p>
+        </div>
+        <div id="weight" hidden>
+          <div class="between">
+            <h2>等材料质量对照</h2>
+            <button id="dxf">导出选中板 DXF</button>
+          </div>
+          <p id="reduction"></p>
+          <div class="scroll"><table id="budget"></table></div>
+          <p>
+            已将加强件增重计入总质量。两版采用相同的非板件分组假设，实际材质、线束、锁紧件与加工误差尚未标定。轻量版以 0.15 m/s 越过 20 mm 门槛时出现回滑。更改载荷用于复核现有板件，不会自动重切孔。
+          </p>
+        </div>
+        <div id="missions" hidden>
+          <h2>全屋任务记录</h2>
+          <p>
+            下表为本地软件回归记录。通过页顶链接进入同版本场景，需重新授权。收货场景含行人，缺货时禁止替代抓取。
+          </p>
+          <div class="scroll"><table id="navtable"></table></div>
+          <h2>视觉取放与配送</h2>
+          <div class="scroll"><table id="jobtable"></table></div>
+        </div>
+      </section>
+      <footer>
+        仅供软件方案评审。尺寸为 mm，质量为 kg。未进行实物、疲劳、冲击瞬态或制造公差验证。
+      </footer>
+    </main>
+    <script type="module" src="lab18.mjs"></script>
+  </body>
+</html>

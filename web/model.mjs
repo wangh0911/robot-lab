@@ -59,7 +59,7 @@ function plate(parent, id, color, x, y, z, vertical = false, list = plates) {
     h = part.h / 2000
   const obj = mesh(
     parent,
-    'plate' + id,
+    'plate' + JSON.stringify(part),
     () => {
       const shape = new T.Shape()
       shape.moveTo(-w, -h)
@@ -94,6 +94,7 @@ function plate(parent, id, color, x, y, z, vertical = false, list = plates) {
   obj.name = part.id
 }
 function makeRobot(s, revision = null) {
+  const relief = revision?.relieved
   const rev = !!revision,
     driveZ = rev ? -0.165 : -0.14
   const panel = (...args) => plate(...args, revision?.plates)
@@ -124,10 +125,18 @@ function makeRobot(s, revision = null) {
       box(frame, dark, 0.02, 0.236, 0.02, i * 0.144, 0.291, j * 0.135, 0)
       cyl(frame, metal, 0.005, 0.004, i * 0.144, 0.411, j * 0.135)
     }
-    box(frame, metal, 0.02, 0.018, 0.29, i * 0.144, 0.4, 0, 0)
-    box(frame, metal, 0.021, 0.052, rev ? 0.078 : 0.1, i * 0.143, 0.37, 0, 0)
-    box(frame, dark, 0.012, 0.126, 0.312, i * 0.128, 0.107, 0.002, 0)
-    for (const j of [-1, 1]) box(frame, orange, 0.018, 0.014, 0.03, i * 0.13, 0.115, j * 0.087, 0)
+    if (relief) {
+      for (const [z, d, y, h] of [
+        [-0.115, 0.06, 0.4, 0.018],
+        [-0.06, 0.05, 0.4055, 0.007],
+        [0.055, 0.18, 0.4, 0.018],
+      ])
+        box(frame, metal, 0.018, h, d, i * 0.143, y, z, 0)
+    } else box(frame, metal, 0.02, 0.018, 0.29, i * 0.144, 0.4, 0, 0)
+    box(frame, metal, 0.021, 0.052, rev ? 0.078 : 0.1, i * (relief ? 0.141 : 0.143), 0.37, 0, 0)
+    box(frame, dark, 0.012, 0.126, 0.312, i * (relief ? 0.129 : 0.128), 0.107, 0.002, 0)
+    for (const j of [-1, 1])
+      box(frame, orange, 0.018, 0.014, 0.03, i * (relief ? 0.125 : 0.13), 0.115, j * 0.087, 0)
     cyl(frame, metal, 0.019, 0.095, i * 0.061, 0.08, driveZ, 'x')
     cyl(frame, dark, 0.021, 0.024, i * 0.113, 0.08, driveZ, 'x')
     cyl(
@@ -182,8 +191,8 @@ function makeRobot(s, revision = null) {
   // Split service covers, speaker grille, status lamp and rear harness access.
   for (const sign of [1, -1]) {
     box(skin, ivory, 0.008, rev ? 0.162 : 0.222, 0.284, 0.159 * sign, rev ? 0.267 : 0.297, 0, 0.003)
-    box(skin, ivory, 0.32, 0.224, 0.016, 0, 0.299, 0.151 * sign, 0.007)
-    box(skin, orange, 0.327, 0.032, 0.019, 0, 0.213, 0.154 * sign, 0.008)
+    box(skin, ivory, 0.32, 0.224, 0.016, 0, 0.299, (relief ? 0.154 : 0.151) * sign, 0.007)
+    box(skin, orange, 0.327, 0.032, 0.019, 0, 0.213, (relief ? 0.156 : 0.154) * sign, 0.008)
     box(skin, orange, 0.01, 0.032, 0.3, 0.159 * sign, 0.213, 0, 0.004)
     for (const xx of [-0.134, 0.134])
       for (const yy of [0.253, 0.383]) cyl(skin, dark, 0.006, 0.005, xx, yy, sign * 0.16, 'z')
@@ -244,7 +253,7 @@ function makeRobot(s, revision = null) {
     for (let j = 0; j < (rev ? 56 : 48); j++) {
       const shoe = group(truck, x, 0.08, 0)
       box(shoe, rubber, M.treadWidth, M.pad, pitch * 0.95, 0, 0, 0, 0)
-      box(shoe, dark, M.treadWidth + 0.002, 0.005, pitch * 0.46, 0, -0.002, 0, 0)
+      box(shoe, dark, M.treadWidth + (relief ? 0 : 0.002), 0.005, pitch * 0.46, 0, -0.002, 0, 0)
       tread.push(shoe)
     }
     treads.push(tread)

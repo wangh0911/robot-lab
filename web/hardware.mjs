@@ -164,7 +164,7 @@ export class Hardware {
       const s = j?.arm === i && j.target?.held ? j.target : r.physics?.stations[i]
       const mass = s?.held ? s.body.mass() : 0
       this.mass[i] = mass * 1000
-      this.strain[i] = armTorque(a.angle,mass)
+      this.strain[i] = r.chassis ? r.chassis.torque(a.angle,a.slide,mass) : armTorque(a.angle,mass)
     }
   }
   tick(r, dt, prev) {

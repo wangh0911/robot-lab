@@ -8,6 +8,8 @@ import { scene13 } from './scene13.mjs'
 import { mapView, localVoice } from './home-controls.mjs'
 import { nameOf } from './loads.mjs'
 
+import { selectProfile } from './profile18.mjs'
+const profile = selectProfile()
 const $ = (id) => document.getElementById(id)
 const write = (id, text) => {
   if ($(id).textContent !== String(text)) $(id).textContent = text
@@ -37,6 +39,7 @@ const scene = scene13(
       pad.position.set(p.x, 0.015, -p.y)
     }
   },
+  profile.geometry,
 )
 scene.view('auto')
 const steps = [
@@ -155,7 +158,7 @@ function show() {
 function boot() {
   voice.cancel()
   if (h?.busy || h?.r.lock) return
-  const start = (data) => new Courier(data, $('layout').value, $('eye'))
+  const start = (data) => new Courier(data, $('layout').value, $('eye'), profile)
   let next
   try {
     const data = localStorage.getItem(mapKey)

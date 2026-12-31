@@ -126,8 +126,8 @@ class Runner extends Delivery {
   }
 }
 export class Courier extends House {
-  constructor(data, layout = '日常', canvas) {
-    super(data)
+  constructor(data, layout = '日常', canvas, chassis = null) {
+    super(data, chassis)
     const r = this.r
     this.job = r.jobs = new Runner(this)
     const read = head(this, canvas)

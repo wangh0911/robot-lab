@@ -1,3 +1,4 @@
+import { auditPose } from './design15.mjs'
 import R from './vendor/rapier.mjs'
 import { at, FREE, center, GridPath } from './grid-path.mjs'
 import { Robot, dist } from './sim.mjs'
@@ -27,8 +28,9 @@ export const homePlan = [
   [7.35, 3.1, 0.57, 2.05, '书架'],
   [4.12, 3.27, 0.42, 0.46, '矮柜'],
 ].map(([x, y, w, h, name = '墙']) => ({ x, y, w, h, name, z: name === '墙' ? 1.1 : 0.64 }))
-export function buildRoom() {
+export function buildRoom(chassis = null) {
   const r = new Robot({ mapping: true })
+  r.chassis = chassis
   r.base = homePlan
   r.slam = new Slam(r.p)
   r.motion = new Motion(r.p)
@@ -120,7 +122,9 @@ export class Tracker {
     if (this.seen) {
       const next = r.path[1] || r.p
       const len = Math.max(0.001, dist(r.p, next))
-      for (let i = 0; i <= 30; i++) {
+      // Leave time to observe the walking direction before swinging the open grippers.
+      const fullSpan = r.chassis && !r.jobs
+      for (let i = 0; i <= (fullSpan ? 64 : 30); i++) {
         const t = i / 10,
           f = Math.min(1, (0.24 * t) / len)
         const x = r.p.x + f * (next.x - r.p.x),
@@ -130,6 +134,10 @@ export class Tracker {
           break
         }
       }
+    }
+    if (this.observing > 0) {
+      this.observing--
+      risk = true
     }
     if (risk) {
       this.clear = 0
@@ -176,8 +184,9 @@ export class Tracker {
   }
 }
 export class House {
-  constructor(data = null) {
-    this.r = buildRoom()
+  constructor(data = null, chassis = null) {
+    this.r = buildRoom(chassis)
+    this.minEnvelope = Infinity
     this.tracker = new Tracker()
     this.samples = []
     this.messages = []
@@ -384,6 +393,7 @@ export class House {
     this.min = Infinity
     this.contacts = 0
     this.destination = name
+    if (r.chassis && !r.jobs) this.tracker.observing = 20
     const result = this.next()
     if (this.busy && walker) this.placeWalker()
     return result
@@ -411,6 +421,15 @@ export class House {
       if (r.physics.touching(a.collider, r.physics.hull)) {
         this.contacts++
         this.stop('行人接触，已停车')
+      }
+    }
+    if (moving && r.chassis) {
+      // Simulator-only contact watchdog. Ground truth never enters the route planner.
+      const clearance = auditPose(r, a)
+      this.minEnvelope = Math.min(this.minEnvelope, clearance)
+      if (clearance <= 0 && this.busy) {
+        this.contacts++
+        this.stop('整机扫掠包络接触，撤销授权')
       }
     }
     if (moving) {

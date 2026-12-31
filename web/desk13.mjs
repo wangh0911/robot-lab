@@ -3,6 +3,8 @@ import { mapView, localVoice } from './home-controls.mjs'
 import { dist } from './sim.mjs'
 import { scene13 } from './scene13.mjs'
 
+import { selectProfile } from './profile18.mjs'
+const profile = selectProfile()
 const $ = (id) => document.getElementById(id)
 function write(id, s) {
   if ($(id).textContent !== String(s)) $(id).textContent = s
@@ -12,6 +14,8 @@ const scene = scene13(
   $('house'),
   (s) => write('backend', s),
   new URLSearchParams(location.search).has('cpu'),
+  undefined,
+  profile.geometry,
 )
 let h,
   sample,
@@ -118,14 +122,17 @@ function boot() {
   write('heard', '')
   try {
     const data = localStorage.getItem(mapKey)
-    replace(new House(data || sample), data ? '浏览器存档' : sample ? '示例图' : '起点扫描')
+    replace(
+      new House(data || sample, profile),
+      data ? '浏览器存档' : sample ? '示例图' : '起点扫描',
+    )
     note(
       data
         ? '已载入本地地图，重启后需重新授权。'
         : '当前为预扫描示例。建图从客厅重新开始，保存会更新本地存档。',
     )
   } catch {
-    replace(new House(sample), '示例图')
+    replace(new House(sample, profile), '示例图')
     note('本地存档不可用，已载入示例图。')
   }
   if (h.ready) h.command('去书房')
@@ -134,7 +141,7 @@ const clean = (s) => s.replace(/[，,。！？!?\s]/g, '')
 function issue(text) {
   const q = clean(text).replace(/^小[砾丽力]/, '')
   if (q === '授权全屋建图' && !h.busy && !h.r.lock) {
-    replace(new House(), '工作图')
+    replace(new House(null, profile), '工作图')
     note('正在从客厅重新扫描。完成后点保存，刷新才会读入本次地图。')
   }
   const result = h.command(text, $('walker').checked)
