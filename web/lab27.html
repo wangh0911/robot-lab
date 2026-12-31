@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>小砾 · SIM 27 混合结构实验室</title><link rel="stylesheet" href="lab25.css"><style>
+.range{display:flex;align-items:center;flex-direction:row;gap:15px;padding:0 22px 16px}.range input{flex:1;min-width:0;accent-color:#007d72}.range output{width:4em}
+#layers{gap:6px;padding:12px 6px}#layers button{padding:6px 10px}
+#download{background:#096c61;color:white;margin-top:14px}
+#stats strong{font-size:clamp(16px,1.55vw,21px)}
+@media(max-width:480px){.caption h2{font-size:15px}.caption button{flex-shrink:0}#opts,#stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style></head>
+<body>
+<header><div><strong><b>◆</b>　小砾　/　SIM 27</strong><a href="lab26.html">SIM 26 试装</a><a href="drawing27.html">装配图</a><a class="launch" href="dispatch27.html">进入视觉配送 ↗</a></div></header>
+<main>
+<small>XL650　 /　 P6　　整机设计　 ·　 仅软件验证</small>
+<h1>混合结构实验室</h1><p>铝合金承力件与可拆式 ABS 外壳　 /　 <a href="drawing27.html">查看装配爆炸图 ↗</a></p>
+<nav id="tabs"></nav>
+<div class="grid">
+<section id="view"><div class="caption"><strong id="title">整机视图</strong><span>拖动旋转</span></div>
+<canvas id="model" width="900" height="720" aria-label="小砾三维样机"></canvas>
+<div id="layers"><button>整机</button><button>分解</button><button>头壳</button><button>外壳</button><button>电气仓</button><button>骨架</button><button>接缝</button></div>
+<label class="range">分解程度<input type="range" id="split" value="62" min="0" max="100"><output id="amount"></output></label></section>
+<section class="info"><small id="tag"></small><h2 id="topic"></h2><div id="opts"></div><div id="stats"></div><p id="note"></p><p id="warn"></p><button id="download" hidden>下载 STL</button></section>
+</div>
+<section class="results"><div class="caption"><h2 id="subtitle"></h2><button id="save">导出当前表格 ↓</button></div><div class="scroll"><table id="records"></table></div></section>
+<footer>仅本机仿真　 /　 无执行器接口　 /　 未下单、未放行制造　 ·　 价格和装配条件仍需复核</footer>
+</main><script type="module" src="lab27.mjs"></script></body></html>

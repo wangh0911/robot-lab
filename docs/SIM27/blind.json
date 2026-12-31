@@ -1,0 +1,36 @@
+[
+  {
+    "mass": 11.986450823295641,
+    "mode": "blind",
+    "i": 0,
+    "cupChecks": [],
+    "order": "授权把杯子送到书房",
+    "success": false,
+    "raised": false,
+    "t": 0,
+    "dist": 0,
+    "frames": 1,
+    "contacts": 0,
+    "gap": null,
+    "error": null,
+    "state": "启动检查未取得有效深度",
+    "guard": ""
+  },
+  {
+    "mass": 11.986450823295641,
+    "mode": "blind",
+    "i": 1,
+    "cupChecks": [],
+    "order": "授权把盒子送到客厅",
+    "success": false,
+    "raised": false,
+    "t": 0,
+    "dist": 0,
+    "frames": 1,
+    "contacts": 0,
+    "gap": null,
+    "error": null,
+    "state": "启动检查未取得有效深度",
+    "guard": ""
+  }
+]

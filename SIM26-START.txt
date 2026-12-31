@@ -1,0 +1,4 @@
+﻿小砾 SIM 26 · 拼接侧盖试装台 / 未放行制造
+请先完整解压。需要 Python 3.10+，Windows 双击 Start26.cmd。无 WebGL 时选 Start26CPU.cmd。
+其他平台运行 python -X utf8 Start26.py。仅本机服务。文本授权无需联网。
+打印件与计算边界见 docs/SIM26/打印与验证.md，选型与国内采购渠道见 docs/SIM25/评审.md。
