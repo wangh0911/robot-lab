@@ -1,0 +1,4 @@
+﻿小砾 SIM 28 · 砾光设计室 / 未放行制造
+请先完整解压。需要 Python 3.10+，Windows 双击 Start28.cmd。无 WebGL 时选 Start28CPU.cmd。
+其他平台运行 python -X utf8 Start28.py。仅本机服务。文本授权无需联网。
+打印件与计算边界见 docs/SIM28/设计评审.md，选型与国内采购渠道见 docs/SIM25/评审.md。

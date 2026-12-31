@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>小砾 · 砾行试验场 / SIM 29</title><link rel="stylesheet" href="lab29.css"><link rel="icon" href="data:,"></head>
+<body><header><div class="row shell"><svg width="43" height="43" viewBox="0 0 44 44"><circle cx="22" cy="13" r="8" fill="#ed8b49"/><rect x="1" y="23" width="25" height="10" rx="5" fill="#195759" transform="rotate(-6 12 28)"/><rect x="27" y="25" width="16" height="9" rx="4.5" fill="#338e80"/></svg><strong>小砾</strong><b class="version">SIM 29</b><i></i><a class="back" href="lab28.html">P7 设计室</a><a class="cta" id="room" href="dispatch29.html">全屋配送 ↗</a></div></header>
+<main class="shell">
+<div class="row title"><div><small>XL 650　 /　P8　·　履带底盘</small><h1>砾行试验场</h1></div><i></i><div class="weight">空载估重 <b id="mass">—</b> kg<small>46 mm 接地带　 /　双支承轮轴</small></div></div>
+<div class="layout">
+<section class="stage"><div id="viewport">
+<canvas id="scene" aria-label="小砾三维通行轨迹"></canvas>
+<div class="overlay"><span id="engine">正在装载三维模型…</span><span id="phase">准备</span></div>
+<div id="views"></div><span class="hint">拖动旋转　滚轮缩放</span></div>
+<div class="playbar row"><button class="cta" id="play">▶ 播放</button><input type="range" id="time" aria-label="回放位置" min="0" value="0"><span id="clock"></span><select id="rate" aria-label="回放倍率"><option value=".25">0.25×</option><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select></div>
+</section>
+<section class="panel"><div class="row"><h2>设置试验</h2><i></i><button id="reset">恢复默认</button></div>
+<div class="fields" id="fields"></div>
+<div class="row checks"><label><input type="checkbox" id="assist" checked> 纠偏与单次脱困</label><label><input type="checkbox" id="rearClear" checked> 后方畅通</label></div>
+<p id="about"></p>
+<div class="row actions"><button id="crawl">建议限速</button><button class="cta" id="run">授权仿真并回放　→</button></div>
+<div id="summary"></div>
+</section>
+</div>
+<section class="wide"><div class="row"><h2>实时遥测</h2><small id="frame"></small><i></i><a id="export">轨迹 CSV ↓</a></div>
+<div id="meters"></div><div class="row legends"><b class="left">● 左履带</b><b class="right">● 右履带</b><span>轮心圆点显示估算轮载</span><i></i><select id="channel" aria-label="曲线通道"></select></div>
+<svg id="chart" viewBox="0 0 1120 103" preserveAspectRatio="none"></svg></section>
+<section class="wide"><div class="row"><h2>验证记录</h2><i></i><a id="csv">当前表 CSV ↓</a></div><div id="tabs"></div>
+<p id="info"></p><div class="scroll"><table id="records"></table></div></section>
+<footer>Rapier 刚体仿真　 /　接地、轮载与磨损均为模型估计　 /　未放行制造</footer>
+</main><script type="module" src="lab29.mjs"></script></body></html>
