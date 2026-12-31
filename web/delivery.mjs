@@ -13,6 +13,15 @@ function pad(item) {
   const half = Math.max(item.shape.w, item.shape.d) / 2
   return { x: x - half, y: y - half, w: 2 * half, h: 2 * half }
 }
+// Axis-aligned near-field RGB-D spans. Do not infer orientation from a physics body.
+export function fitGrip(hit,profile,heading,rotate=false) {
+ if(!profile||![hit.peak,hit.dx,hit.dy,heading].every(Number.isFinite)||Math.abs(hit.peak-profile.h)>.009)return null
+ const fits=(x,y)=>Math.abs(hit.dx-x)<=.012&&Math.abs(hit.dy-y)<=.012
+ const normal=fits(profile.w,profile.d),turned=rotate&&hit.key==='盒'&&fits(profile.d,profile.w)
+ if(!normal&&!turned)return null
+ const alongX=Math.abs(Math.cos(heading))>.5
+ return {width:alongX!==turned?profile.d:profile.w,turned}
+}
 function docks(p, boxes) {
   const out = []
   for (const arm of [1, 0])
@@ -436,17 +445,19 @@ export class Delivery {
     if (!pick) return this.retryDock('近距复核后净空不足')
     this.pick = pick
     const profile = cargo[hit.key]
-    // Reject unreliable/partial depth segments before closing the fingers.
-    if (
-      ![hit.peak, hit.dx, hit.dy].every(Number.isFinite) ||
-      Math.abs(hit.peak - profile.h) > 0.009 ||
-      Math.abs(hit.dx - profile.w) > 0.012 ||
-      Math.abs(hit.dy - profile.d) > 0.012
-    )
-      return r.chassis?.retryView
+    const fit=fitGrip(hit,profile,pick.pose.a,!!r.chassis?.oriented)
+    if(!fit)return r.chassis?.retryView
           ? this.retryDock('物品尺寸与识别结果不一致，已停止抓取')
           : this.finish('物品尺寸与识别结果不一致，已停止抓取')
-    const width = Math.abs(Math.cos(pick.pose.a)) > 0.5 ? profile.d : profile.w
+    if(r.chassis?.oriented&&hit.key==='盒'){
+      const second=this.capture().find(q=>q.score>=.92&&dist(q,hit)<.005)
+      if(!this.busy)return
+      const confirm=second&&fitGrip(second,profile,pick.pose.a,true)
+      if(!confirm||confirm.turned!==fit.turned)return this.finish('盒子朝向复核失败，已停止抓取')
+      this.fit23={...fit,dx:hit.dx,dy:hit.dy}
+      r.log((fit.turned?'长边沿 Y':'长边沿 X')+'，按夹持轴计算开口')
+    }
+    const width=fit.width
     this.grip = (width / 2 - M.halfClosed + M.finger - 0.001) / M.opening
     this.stroke = REST - Math.max(0.029, profile.h / 2)
     if (this.stroke > M.stroke + 1e-9 || this.stroke < 0 || this.grip < -1e-9 || this.grip > 1)
@@ -587,7 +598,27 @@ export class Delivery {
         if (a.slide === 0) this.set('back')
         break
       case 'back': {
-        const d = dist(r.p, this.drop.pre)
+        let d = dist(r.p, this.drop.pre)
+        if (r.chassis?.oriented) {
+          const ref = this.drop.pre, x = r.p.x-ref.x, y = r.p.y-ref.y
+          const u = Math.cos(this.drop.pose.a), v = Math.sin(this.drop.pose.a)
+          if (Math.abs(y*u-x*v)>.035 || x*u+y*v<-.025) return r.stop('退出轨迹偏离，已停车')
+          if (this.drop.extra || x*u+y*v<=0) d=x*u+y*v
+        }
+        // A delivered object re-enters the low lidar grid. Keep start-cell
+        // clearance for the next order without weakening planning inflation.
+        if (d < .012 && r.slam && r.chassis?.oriented && !this.drop.extra &&
+            (!r.boxes.clear(r.p,r.p) || r.boxes.clearance(r.p)<.555)) {
+          const a=r.p.a, p=r.p
+          const q={x:p.x-.075*Math.cos(a), y:p.y-.075*Math.sin(a)}
+          if (r.back>.26 && r.slam.field(this.zone).clear(r.p,q) && r.boxes.clear(q,q)) {
+            this.drop.pre=q
+            this.drop.extra=true
+            r.log('收货区边缘，沿已检查后方退至可规划网格')
+            this.brake()
+            break
+          }
+        }
         if (d < 0.012) {
           this.brake()
           const delta = dist(point(t), this.zone)

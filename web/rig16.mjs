@@ -104,8 +104,10 @@ function road(p, rows) {
         mount: { x, y, z },
         sidePlate: { w, h, t },
       } = p.design
-      for (const sign of [-1, 1])
-        attach(R.ColliderDesc.cuboid(t / 2000, h / 2000, w / 2000).setTranslation(sign * x, y, z))
+      for (const sign of [-1, 1]) {
+        const plate=p.design.plateHull ? R.ColliderDesc.convexHull(p.design.plateHull) : R.ColliderDesc.cuboid(t/2000,h/2000,w/2000)
+        attach(plate.setTranslation(sign*x,y,z))
+      }
     }
     attach(R.ColliderDesc.cuboid(0.134, 0.134, 0.164).setTranslation(0, 0.175, 0))
     attach(R.ColliderDesc.cuboid(0.162, 0.122, 0.156).setTranslation(0, 0.304, 0))
@@ -167,7 +169,8 @@ function road(p, rows) {
       }
       const target = brakingNow ? 0 : p.speed
       const turn = p.turn * clamp((t - 0.55) / 0.6, 0, 1)
-      const demand = clamp((target - speed) * 18, -p.brake, p.accel)
+      const crawl = p.design?.crawl && p.id === 'step' && t>.4
+      const demand = clamp((target - speed) * (crawl ? 48 : 18), -p.brake, crawl ? 2.35 : p.accel)
       const yawForce = clamp((turn - spin) * kg * 0.041 * 10, -3, 3)
       const resistance = surface.rolling * normal * kg
       const rr = Math.tanh(speed / 0.018) * resistance

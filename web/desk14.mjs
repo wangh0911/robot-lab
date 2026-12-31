@@ -9,7 +9,9 @@ import { mapView, localVoice } from './home-controls.mjs'
 import { nameOf } from './loads.mjs'
 
 import { selectProfile } from './profile18.mjs'
-const profile = new URLSearchParams(location.search).get('design')==='D22'
+const profile = new URLSearchParams(location.search).get('design')==='D23'
+ ? selectProfile({... (await import('./profile23.mjs')).profile23,geometry:await import('./model23.mjs')})
+ : new URLSearchParams(location.search).get('design')==='D22'
  ? selectProfile({... (await import('./profile22.mjs')).profile22,geometry:await import('./model22.mjs')})
  : new URLSearchParams(location.search).get('design')==='D21'
  ? selectProfile({... (await import('./profile21.mjs')).profile21,geometry:await import('./model21.mjs')})
