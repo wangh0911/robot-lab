@@ -5,7 +5,7 @@ import webbrowser
 SimpleHTTPRequestHandler.extensions_map.update({".mjs":"text/javascript",".css":"text/css"})
 
 with ThreadingHTTPServer(('127.0.0.1',0),partial(SimpleHTTPRequestHandler,directory=str(Path(__file__).resolve().parent/'web'))) as server:
-    url='http://127.0.0.1:%d/bench09.html'%server.server_port
+    url='http://127.0.0.1:%d/bench10.html'%server.server_port
     print(url, flush=True)
     webbrowser.open(url)
     server.serve_forever()

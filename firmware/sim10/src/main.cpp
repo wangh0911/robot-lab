@@ -1,5 +1,5 @@
 // ESP32-S3-DevKitC-1-N8R8 v1.1, UART0 via the on-board USB-to-UART bridge.
-// SIM 09 bench only. No radio, no remote start, no writes to external storage.
+// SIM 10 bench only. No radio, no remote start, no writes to external storage.
 #include "../../board08.h"
 #include "driver/adc.h"
 #include "driver/mcpwm.h"
@@ -142,6 +142,7 @@ void setup() {
     pinMode(XL_GPIO_K1_FB, INPUT_PULLDOWN);
     for (int g : {XL_GPIO_BUMPER_F, XL_GPIO_BUMPER_R, HOLD_PIN})
         pinMode(g, INPUT_PULLUP);
+    Serial.setTxBufferSize(512);
     Serial.begin(115200);
     init9(esp_random(), XL_MOTOR);
     bool ok = counter() && adc1_config_width(ADC_WIDTH_BIT_12) == ESP_OK &&
@@ -182,15 +183,18 @@ void loop() {
 #if XL_MOTOR
     actuate();
 #endif
-    if (now - txAt >= 50) {
-        char line[128];
-        int n = snprintf(line, sizeof(line),
-                         "XL9,%d,%08lX,%lu,%d,%d,%d,%d,%d,%ld,%ld,%ld,%d,%ld,%ld,%ld,%ld,%ld,%ld",
-                         XL_MOTOR, (unsigned long)(uint32_t)reg9(TICKET), (unsigned long)now,
-                         (int)reg9(MODE), (int)reg9(REASON), flags, volts, sense,
-                         (long)reg9(ZERO_MV), (long)reg9(AMPS_MA), (long)(int32_t)ticks, delta20,
-                         (long)reg9(DUTY), (long)reg9(CAN_ZERO), (long)reg9(CAN_ARM),
-                         (long)reg9(PEAK_MA), (long)reg9(REQUEST), (long)reg9(BAD_RX));
+    if (now - txAt >= 20) {
+        char line[176];
+        int n = snprintf(
+            line, sizeof(line),
+            "XL10,%d,%08lX,%lu,%d,%d,%d,%d,%d,%ld,%ld,%ld,%d,%ld,%ld,%ld,%ld,%ld,%ld,%d,%d,%d,%d,%"
+            "d,%d,%d,%d",
+            XL_MOTOR, (unsigned long)(uint32_t)reg9(TICKET), (unsigned long)now, (int)reg9(MODE),
+            (int)reg9(REASON), flags, volts, sense, (long)reg9(ZERO_MV), (long)reg9(AMPS_MA),
+            (long)(int32_t)ticks, delta20, (long)reg9(DUTY), (long)reg9(CAN_ZERO),
+            (long)reg9(CAN_ARM), (long)reg9(PEAK_MA), (long)reg9(REQUEST), (long)reg9(BAD_RX),
+            (int)reg9(TARGET_RPM), (int)reg9(PI_MODE), (int)reg9(KP), (int)reg9(KI), (int)reg9(CPR),
+            (int)reg9(ELAPSED), (int)reg9(VERIFIED), (int)reg9(SPEED_100));
         if (n > 0 && n + 7 < (int)sizeof(line) && Serial.availableForWrite() >= n + 6) {
             snprintf(line + n, sizeof(line) - n, ",%04X\n", (unsigned)crc9(line, n));
             Serial.write((uint8_t *)line, n + 6);

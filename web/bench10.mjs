@@ -1,4 +1,9 @@
-import { command, parse, Sandbox, faults, modes } from './serial09.mjs'
+import { config, setupCompare, locks, addRecord } from './compare10.mjs'
+import { Recorder } from './runs10.mjs'
+const rec = new Recorder()
+const rpmOf = (v) =>
+  v.mode === 3 ? (v.speed100 * Math.sign(v.request)) / 100 : (v.delta * 3000) / v.cpr
+import { command, parse, Sandbox, faults, modes } from './serial10.mjs'
 const el = (id) => document.getElementById(id)
 const text = (id, str) => {
   if (el(id).textContent !== str) el(id).textContent = str
@@ -11,10 +16,10 @@ let mock = new Sandbox(),
   writer,
   v,
   previous = '',
-  rows = [],
   history = [],
   last = 0,
   authorized = '',
+  armTime = 0,
   pending = false,
   serializing = false
 const encoder = new TextEncoder()
@@ -53,7 +58,7 @@ function render() {
     el('f' + i).classList.toggle('on', valid)
   }
   let hint = !live
-    ? '等待有效 XL9 帧。检查连接、固件和串口。'
+    ? '等待有效 XL10 帧。检查连接、固件和串口。'
     : !(f & 16)
       ? '初始化异常。检查计数器、ADC 校准和固件。'
       : v.mode === 4
@@ -79,12 +84,24 @@ function render() {
                       : v.canArm
                         ? '选择方向和上限，授权后仍需按住按钮。'
                         : '等待轴静止、按钮松开和输入稳定。'
-  text('hint', hint)
+  const busy = !!authorized || [2, 3].includes(v?.mode)
+  locks(busy, !mock)
+  const cfg = config()
+  const needsOpen = cfg?.pi && (!(v?.verified & (cfg.dir > 0 ? 1 : 2)) || cfg.cpr !== v?.cpr)
+  const note = !cfg
+    ? '请检查参数范围'
+    : needsOpen
+      ? '请先用相同 CPR 完成同向开环试转'
+      : cfg.pi
+        ? '已验证方向 · PI 闭环'
+        : '开环 · 目标仅作比较'
+  text('params', note)
+  text('hint', v?.mode === 1 && v?.motor && (needsOpen || !cfg) ? note : hint)
   el('zero').disabled = !v?.canZero
   el('clear').disabled = v?.mode !== 4 || !!(f & 9)
-  el('level').disabled = !v || ![0, 1].includes(v.mode)
   el('confirm').hidden = !!mock || !v?.motor
-  el('arm').disabled = !v?.canArm || !!authorized || (!mock && !el('approved').checked)
+  el('arm').disabled =
+    !cfg || needsOpen || !v?.canArm || !!authorized || (!mock && !el('approved').checked)
   el('press').disabled = !mock || ![2, 3].includes(v?.mode)
   el('press').hidden = el('practice').hidden = !mock
   el('stop').disabled = !mock && !writer
@@ -99,7 +116,7 @@ function render() {
   el('source').classList.toggle('live', !mock)
   text('port', mock ? '连接 USB 串口' : '断开并返回演练')
   el('port').disabled = pending
-  const rpm = v ? (v.delta * 3000) / 6533 : 0
+  const rpm = v ? rpmOf(v) : 0
   for (const [id, value] of Object.entries({
     clock: live ? (v.ms / 1000).toFixed(2) + ' s' : '',
     rpm: rpm.toFixed(1),
@@ -144,6 +161,7 @@ function receive(msg) {
     authorized = ''
     history = []
     el('approved').checked = false
+    addRecord(rec.finish())
     log('检测到计时重置，原授权作废')
   }
   v = msg
@@ -151,6 +169,10 @@ function receive(msg) {
   if (authorized && (v.id !== authorized || v.mode === 4)) authorized = ''
   // Never maintain the physical lease from cached or repeated telemetry.
   if (!mock && authorized === v.id && [2, 3].includes(v.mode) && !document.hidden) send('H')
+  if (authorized && v.mode === 1 && performance.now() - armTime > 200) {
+    stop()
+    log('授权未被确认，已撤销')
+  }
   if (mock && ![2, 3].includes(v.mode)) mock.hold = false
   const label =
     modes[v.mode] +
@@ -160,26 +182,10 @@ function receive(msg) {
     previous = label
     log(label)
   }
-  const rpm = (v.delta * 3000) / 6533
+  const rpm = rpmOf(v)
   history.push([v.ms, rpm, v.ma])
-  while (history.length > 240 || v.ms - history[0][0] > 10000) history.shift()
-  rows.push([
-    mock ? 'SIM' : v.motor ? 'MOTOR' : 'INSPECT',
-    v.ms,
-    v.mode,
-    v.reason,
-    v.flags,
-    v.bus,
-    v.adc,
-    v.zero,
-    v.ma,
-    v.ticks,
-    rpm.toFixed(2),
-    v.duty,
-    v.peak,
-    v.bad,
-  ])
-  if (rows.length > 6000) rows.shift()
+  while (history.length > 510 || v.ms - history[0][0] > 10000) history.shift()
+  if (v.motor) addRecord(rec.push(v, mock ? 'SIM' : 'MOTOR', mock ? mock.loss : 0))
   render()
   chart()
 }
@@ -213,7 +219,7 @@ function clearScreen() {
   v = null
   last = 0
   history = []
-  rows = []
+  addRecord(rec.finish())
   previous = ''
   authorized = ''
   el('approved').checked = false
@@ -224,14 +230,23 @@ function clearScreen() {
 el('zero').onclick = () => send('Z')
 el('arm').onclick = () => {
   if (!v?.canArm || el('arm').disabled || performance.now() - last > 120) return
+  const c = config()
+  if (!c) return
+  if (mock) mock.loss = +el('loss').value
+  armTime = performance.now()
   authorized = v.id
-  send('A', +el('level').value)
+  send('A', c)
   el('approved').checked = false
   render()
 }
 el('clear').onclick = () => send('C')
 el('approved').onchange = render
-el('stop').onclick = stop
+el('abort').onclick = el('stop').onclick = stop
+for (const e of document.querySelectorAll('#live input,#live select,#tune button,#live button'))
+  e.addEventListener(e.tagName === 'BUTTON' ? 'click' : 'input', () => {
+    el('approved').checked = false
+    render()
+  })
 el('k1').onchange = (e) => {
   if (mock) mock.k1 = e.target.checked
 }
@@ -270,7 +285,7 @@ async function readDevice(p) {
         const msg = parse(row)
         if (!msg) continue
         if (!last) {
-          log('XL9 已同步')
+          log('XL10 已同步')
           text('notice', '实板已识别。请使用现场急停，开关网页不能保证动力隔离。')
         }
         receive(msg)
@@ -282,6 +297,7 @@ async function readDevice(p) {
     reader?.releaseLock()
     reader = null
     if (port === p && !pending) {
+      addRecord(rec.finish())
       v = null
       authorized = ''
       render()
@@ -330,7 +346,7 @@ el('port').onclick = async () => {
     mock = null
     clearScreen()
     writer = p.writable.getWriter()
-    text('notice', '等待 XL9 固件遥测。若串口选错，请先断开。')
+    text('notice', '等待 XL10 固件遥测。若串口选错，请先断开。')
     readDevice(p)
   } catch (e) {
     if (port) await closeDevice()
@@ -345,31 +361,17 @@ el('port').onclick = async () => {
     render()
   }
 }
-el('save').onclick = () => {
-  const a = document.createElement('a')
-  const url = URL.createObjectURL(
-    new Blob(
-      [
-        '\ufeff来源,毫秒,状态,故障,输入位,母线mV,电流ADCmV,零点mV,电流mA,累计计数,转速rpm,PWM千分比,峰值mA,坏帧\r\n',
-        rows.map((r) => r.join(',')).join('\r\n'),
-      ],
-      { type: 'text/csv' },
-    ),
-  )
-  a.href = url
-  a.download = 'SIM09-' + (mock ? '软件演练' : '实板') + '.csv'
-  a.click()
-  setTimeout(() => URL.revokeObjectURL(url), 1000)
-}
 setInterval(() => {
   if (!mock && v && performance.now() - last > 220) {
     stop()
+    addRecord(rec.finish())
     v = null
     render()
     log('遥测超时，授权作废')
   }
   if (mock && authorized && v?.id === authorized && !document.hidden && mock.issue !== 'link')
     send('H')
-  if (mock) receive(mock.step(50))
-}, 50)
+  if (mock) receive(mock.step(20))
+}, 20)
+setupCompare()
 render()

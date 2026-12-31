@@ -1,4 +1,4 @@
-"""Produce a standalone SIM 09 kit from an explicit list, without private lab files."""
+"""Produce a standalone SIM 10 kit from an explicit list, without private lab files."""
 
 from pathlib import Path
 from zipfile import ZIP_DEFLATED, ZipFile
@@ -9,20 +9,20 @@ root = here.parents[1]
 subprocess.run(
     [sys.executable, "-X", "utf8", str(here / "flash.py"), "--check"], check=True
 )
-paths = ["firmware/board08.h", "output/pdf/SIM09-M1.pdf", "tests/sim09.test.mjs"]
+paths = ["firmware/board08.h", "output/pdf/SIM09-M1.pdf", "tests/sim10.test.mjs","docs/SIM10软件对照.csv"]
 paths += [
     "web/" + name
     for name in [
-        "bench09.html",
-        "bench09.css",
-        "bench09.mjs",
-        "serial09.mjs",
-        "guard09.mjs",
+        "bench10.html",
+        "bench09.css", "speed10.css", "compare10.mjs", "runs10.mjs",
+        "bench10.mjs",
+        "serial10.mjs",
+        "guard10.mjs",
         "mount09.html",
     ]
 ]
 paths += [
-    "firmware/sim09/" + name
+    "firmware/sim10/" + name
     for name in [
         "src/guard.h",
         "src/guard.c",
@@ -35,17 +35,17 @@ paths += [
         "pack.py",
         "kit.py",
         "dist/SHA256SUMS.txt",
-        "dist/XL09-INSPECT-S3-8MB-0x0.bin",
-        "dist/XL09-MOTOR-S3-8MB-0x0.bin",
+        "dist/XL10-INSPECT-S3-8MB-0x0.bin",
+        "dist/XL10-MOTOR-S3-8MB-0x0.bin",
     ]
 ]
-dest = root / "output" / "SIM09-M1-kit.zip"
+dest = root / "output" / "SIM10-M1-kit.zip"
 with ZipFile(dest, "w", ZIP_DEFLATED) as z:
     for f in paths:
         z.write(root / f, f)
     z.writestr(
         "web/index.html",
-        '<meta charset="UTF-8"><meta http-equiv="refresh" content="0;url=bench09.html"><a href="bench09.html">SIM 09</a>',
+        '<meta charset="UTF-8"><meta http-equiv="refresh" content="0;url=bench10.html"><a href="bench10.html">SIM 10</a>',
     )
     z.writestr(
         "StartDesk.cmd",
@@ -60,7 +60,7 @@ import webbrowser
 SimpleHTTPRequestHandler.extensions_map.update({".mjs":"text/javascript",".css":"text/css"})
 
 with ThreadingHTTPServer(('127.0.0.1',0),partial(SimpleHTTPRequestHandler,directory=str(Path(__file__).resolve().parent/'web'))) as server:
-    url='http://127.0.0.1:%d/bench09.html'%server.server_port
+    url='http://127.0.0.1:%d/bench10.html'%server.server_port
     print(url, flush=True)
     webbrowser.open(url)
     server.serve_forever()
@@ -68,10 +68,10 @@ with ThreadingHTTPServer(('127.0.0.1',0),partial(SimpleHTTPRequestHandler,direct
     )
     z.writestr(
         "START-HERE.txt",
-        """小砾 SIM 09　单电机台架
-完整解压后先读 firmware/sim09/README.md 和 output/pdf/SIM09-M1.pdf。
+        """小砾 SIM 10　单电机台架
+完整解压后先读 firmware/sim10/README.md 和 output/pdf/SIM09-M1.pdf。
 StartDesk.cmd 需要 Python 3。默认软件演练，实板串口需桌面 Chrome 或 Edge。
-烧录助手在 firmware/sim09/Flash.cmd。先按说明安装工具，断电隔离负载，备份开发板，首刷 INSPECT。
+烧录助手在 firmware/sim10/Flash.cmd。先按说明安装工具，断电隔离负载，备份开发板，首刷 INSPECT。
 两份合并镜像任选其一，地址 0x0，不要同时写入。实体板尚未实测。
 """.encode("utf-8-sig"),
     )

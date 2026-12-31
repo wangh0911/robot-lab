@@ -32,7 +32,15 @@ enum Reg {
     CAN_ARM,
     PEAK_MA,
     REQUEST,
-    BAD_RX
+    BAD_RX,
+    TARGET_RPM,
+    PI_MODE,
+    KP,
+    KI,
+    CPR,
+    ELAPSED,
+    VERIFIED,
+    SPEED_100
 };
 void init9(uint32_t seed, int motor);
 void sample9(uint32_t now, int inputs, int bus_mv, int adc_mv, int edges, int tripped);
