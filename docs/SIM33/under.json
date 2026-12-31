@@ -1,0 +1,256 @@
+{
+  "id": "under",
+  "kind": "under",
+  "query": "蓝色方盒",
+  "mode": "local",
+  "expected": false,
+  "result": "stop",
+  "status": "上方有载荷，禁止抽取下层",
+  "time": 0.36,
+  "views": 1,
+  "calls": 0,
+  "replans": 0,
+  "bumps": 0,
+  "saturated": 0,
+  "events": [
+    {
+      "time": 0,
+      "step": 0,
+      "text": "扫描工作区 · 分离多个轮廓"
+    },
+    {
+      "time": 0.36,
+      "step": 6,
+      "text": "上方有载荷，禁止抽取下层"
+    }
+  ],
+  "history": [
+    {
+      "time": 0,
+      "note": "正面观察",
+      "base": {
+        "x": 2.08,
+        "y": 2.7,
+        "a": 0
+      },
+      "pan": 0,
+      "tilt": -17.947815,
+      "hits": [
+        {
+          "x": 3.208103,
+          "y": 2.929839,
+          "dx": 0.080535,
+          "dy": 0.084326,
+          "top": 0.08182,
+          "bottom": 0.001007,
+          "kind": "方盒",
+          "color": "红",
+          "name": "红色方盒",
+          "valid": true,
+          "score": 0.97,
+          "key": "红",
+          "rect": [
+            192,
+            231,
+            47,
+            49
+          ],
+          "pixels": 2137,
+          "clipped": false,
+          "above": [],
+          "below": []
+        },
+        {
+          "x": 2.998355,
+          "y": 2.7,
+          "dx": 0.108981,
+          "dy": 0.111475,
+          "top": 0.078497,
+          "bottom": 0.000279,
+          "kind": "方盒",
+          "color": "蓝",
+          "name": "蓝色方盒",
+          "valid": true,
+          "score": 0.97,
+          "key": "蓝",
+          "rect": [
+            288,
+            270,
+            64,
+            68
+          ],
+          "pixels": 3119,
+          "clipped": false,
+          "above": [
+            "橙色方盒"
+          ],
+          "below": []
+        },
+        {
+          "x": 2.998278,
+          "y": 2.699887,
+          "dx": 0.081526,
+          "dy": 0.084348,
+          "top": 0.155996,
+          "bottom": 0.079219,
+          "kind": "方盒",
+          "color": "橙",
+          "name": "橙色方盒",
+          "valid": true,
+          "score": 0.97,
+          "key": "橙",
+          "rect": [
+            295,
+            235,
+            50,
+            59
+          ],
+          "pixels": 2863,
+          "clipped": false,
+          "above": [],
+          "below": [
+            "蓝色方盒"
+          ]
+        },
+        {
+          "x": 3.330158,
+          "y": 2.545393,
+          "dx": 0.087059,
+          "dy": 0.085879,
+          "top": 0.114906,
+          "bottom": 0,
+          "kind": "圆罐",
+          "color": "绿",
+          "name": "绿色圆罐",
+          "valid": true,
+          "score": 0.97,
+          "key": "绿",
+          "rect": [
+            365,
+            200,
+            38,
+            58
+          ],
+          "pixels": 1954,
+          "clipped": false,
+          "above": [],
+          "below": []
+        }
+      ]
+    },
+    {
+      "time": 0.36,
+      "note": "初次定位",
+      "base": {
+        "x": 2.08,
+        "y": 2.7,
+        "a": 0
+      },
+      "pan": 0,
+      "tilt": -17.947815,
+      "hits": [
+        {
+          "x": 3.208103,
+          "y": 2.929903,
+          "dx": 0.080535,
+          "dy": 0.084455,
+          "top": 0.081788,
+          "bottom": 0.001007,
+          "kind": "方盒",
+          "color": "红",
+          "name": "红色方盒",
+          "valid": true,
+          "score": 0.97,
+          "key": "红",
+          "rect": [
+            192,
+            231,
+            47,
+            49
+          ],
+          "pixels": 2137,
+          "clipped": false,
+          "above": [],
+          "below": []
+        },
+        {
+          "x": 2.998355,
+          "y": 2.7,
+          "dx": 0.108981,
+          "dy": 0.111475,
+          "top": 0.078411,
+          "bottom": 0.000279,
+          "kind": "方盒",
+          "color": "蓝",
+          "name": "蓝色方盒",
+          "valid": true,
+          "score": 0.97,
+          "key": "蓝",
+          "rect": [
+            288,
+            270,
+            64,
+            68
+          ],
+          "pixels": 3119,
+          "clipped": false,
+          "above": [
+            "橙色方盒"
+          ],
+          "below": []
+        },
+        {
+          "x": 2.998743,
+          "y": 2.699909,
+          "dx": 0.082456,
+          "dy": 0.084395,
+          "top": 0.155749,
+          "bottom": 0.079219,
+          "kind": "方盒",
+          "color": "橙",
+          "name": "橙色方盒",
+          "valid": true,
+          "score": 0.97,
+          "key": "橙",
+          "rect": [
+            295,
+            235,
+            50,
+            59
+          ],
+          "pixels": 2862,
+          "clipped": false,
+          "above": [],
+          "below": [
+            "蓝色方盒"
+          ]
+        },
+        {
+          "x": 3.330158,
+          "y": 2.544873,
+          "dx": 0.087059,
+          "dy": 0.08484,
+          "top": 0.114906,
+          "bottom": 0,
+          "kind": "圆罐",
+          "color": "绿",
+          "name": "绿色圆罐",
+          "valid": true,
+          "score": 0.97,
+          "key": "绿",
+          "rect": [
+            365,
+            200,
+            38,
+            58
+          ],
+          "pixels": 1953,
+          "clipped": false,
+          "above": [],
+          "below": []
+        }
+      ]
+    }
+  ],
+  "samples": []
+}

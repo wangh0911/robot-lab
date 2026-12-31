@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>小砾 · 家庭取物实验室 / SIM 33</title>
+    <link rel="stylesheet" href="lab33.css" />
+    <link rel="icon" href="data:," />
+  </head>
+  <body>
+    <header>
+      <nav>
+        <strong><b>◈</b> 小砾　 /　 SIM 33</strong>
+        <div>
+          <a href="lab32.html">全屋配送 ↗</a><a href="lab30.html">双臂力控 ↗</a
+          ><button id="download">导出记录 ↓</button>
+        </div>
+      </nav>
+    </header>
+    <main>
+      <section class="heading">
+        <div>
+          <small>HOME LAB　 /　 33　 ·　 RGB-D + 触觉</small>
+          <h1>家庭取物实验室</h1>
+        </div>
+        <div class="flex">
+          <span id="mode">本地识别</span><button id="reset">重置</button
+          ><button id="stop">■　急停　Esc</button>
+        </div>
+      </section>
+      <div class="controls panel">
+        <label>实验场景<select id="case"></select></label
+        ><label
+          >寻找目标<input maxlength="72" id="query" autocomplete="off" placeholder="如右侧橙色方盒"
+        /></label>
+        <label
+          >速度<select id="speed">
+            <option value="1">1 ×</option>
+            <option value="2">2 ×</option>
+            <option selected value="4">4 ×</option>
+            <option value="8">8 ×</option>
+          </select></label
+        >
+        <button id="mic">语音</button><button id="run" disabled>授权取物　→</button>
+      </div>
+      <div id="heard">正在初始化物理引擎…</div>
+      <div class="flow" id="flow">
+        <span>01　扫描</span><span>02　换视角</span><span>03　定位</span><span>04　探触</span
+        ><span>05　夹持</span><span>06　取出</span>
+      </div>
+      <div class="grid">
+        <section class="panel world">
+          <div class="title">
+            <h2>三维现场 <em id="backend"></em></h2>
+            <div>
+              <button id="overview">全景</button><button id="near">夹爪</button
+              ><button id="move" disabled>移动橙色物品</button>
+            </div>
+          </div>
+          <div class="stage">
+            <canvas id="room" width="920" height="548"></canvas><span id="status" role="status">等待授权</span
+            ><span id="time">0.0 s</span>
+          </div>
+          <div class="metrics" id="metrics"></div>
+        </section>
+        <section class="panel eye">
+          <div class="title">
+            <h2>头部相机 <em>640 × 400</em></h2>
+            <span id="view"></span>
+          </div>
+          <canvas id="camera" width="640" height="400"></canvas>
+          <div class="title">
+            <h2>可见物品 <em id="count"></em></h2>
+            <span>底面高度 / mm</span>
+          </div>
+          <div id="list"></div>
+        </section>
+      </div>
+      <div class="grid lower">
+        <section class="panel">
+          <div class="title">
+            <h2>任务记录</h2>
+            <span id="checks"></span>
+          </div>
+          <div id="events"></div>
+        </section>
+        <section class="panel">
+          <div class="title">
+            <h2>指尖力 <em>每指 / N</em></h2>
+            <span id="material">等待接触</span>
+          </div>
+          <canvas id="graph" width="560" height="164"></canvas>
+        </section>
+      </div>
+      <details class="panel" id="setup">
+        <summary>互联网视觉模型与授权　<span id="api">检查本机接口…</span></summary>
+        <p>
+          可用自然语言描述物品。联网时按需发送所选目标和头部图像，最多 6
+          帧，可能产生费用。视觉模型只参与目标匹配，动作由本地控制器复核。
+        </p>
+        <div class="flex">
+          <input id="workspace" placeholder="北京 Workspace ID（可选）" /><input
+            type="password"
+            autocomplete="off"
+            id="secret"
+            placeholder="API Key · 仅本机临时使用"
+          /><button id="save">启用临时密钥</button><button id="clear">清除</button>
+        </div>
+        <p>
+          <label><input type="checkbox" id="consent" />允许本次任务发送图像，启用联网复核</label>
+        </p>
+      </details>
+      <footer>
+        软件物理实验 · 近场取物验证止于后撤持稳。支承面标定上限 350
+        mm，触觉与材料响应均为模拟值。可拖动三维现场旋转，滚轮缩放。
+      </footer>
+    </main>
+    <script type="module" src="desk33.mjs"></script>
+  </body>
+</html>
