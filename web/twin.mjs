@@ -1,3 +1,4 @@
+import {mech} from './spec15.mjs'
 import { makeSoftware } from './software.mjs'
 import { makeSensor, poseEye } from './sensor.mjs'
 import * as T from './vendor/three.module.min.js'
@@ -66,8 +67,9 @@ function navigation(scene) {
       let dots = 0,
         lines = 0
       r.scan.forEach((sample, i) => {
+        const beamY = sample.height || r.scanHeights?.[i] || mech.laserY
         if (sample.hit)
-          draw(points3D, dots++, sample.x - sample.dx * 0.013, 0.32, -sample.y + sample.dy * 0.013)
+          draw(points3D, dots++, sample.x - sample.dx * 0.013, beamY, -sample.y + sample.dy * 0.013)
         const age = (360 + sweep - i) % 360
         if ((age === 0 || (age < 48 && age % 5 === 0) || i % 30 === 0) && sample.d > 0.4) {
           const size = age === 0 ? 0.012 : age < 48 ? 0.004 : 0.0025
@@ -77,7 +79,7 @@ function navigation(scene) {
             lines3D,
             lines++,
             r.p.x + t * sample.dx,
-            0.32,
+            beamY,
             -r.p.y - t * sample.dy,
             length,
             size,

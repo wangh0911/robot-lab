@@ -1,3 +1,4 @@
+import { mech as M } from './spec15.mjs'
 import { clearance, dist, plan, W, H, clamp } from './sim.mjs'
 import { REST, REACH, SIDE } from './physics.mjs'
 
@@ -444,8 +445,10 @@ export class Delivery {
     )
       return this.finish('物品尺寸与识别结果不一致，已停止抓取')
     const width = Math.abs(Math.cos(pick.pose.a)) > 0.5 ? profile.d : profile.w
-    this.grip = (width / 2 - 0.034) / 0.031
+    this.grip = (width / 2 - M.halfClosed + M.finger - 0.001) / M.opening
     this.stroke = REST - Math.max(0.029, profile.h / 2)
+    if (this.stroke > M.stroke + 1e-9 || this.stroke < 0 || this.grip < -1e-9 || this.grip > 1)
+      return this.finish('夹爪行程超限')
     const result = plan(r.p, pick.pose, free)
     if (result.path.length !== 2) return this.retryDock('靠近目标的路线已受阻')
     r.pan = 0

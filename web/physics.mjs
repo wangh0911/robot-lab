@@ -1,3 +1,4 @@
+import { mech as M, dryMass, rest, armPoint, spread } from './spec15.mjs'
 // Metres, kilograms, seconds. Map (x,y) -> world (x, height, -y).
 import R from './vendor/rapier.mjs'
 import { W, H, TRACK, clamp, dist } from './sim.mjs'
@@ -6,16 +7,16 @@ export const rapierVersion = R.version()
 const zero = { x: 0, y: 0, z: 0 }
 const yaw = (a) => ({ x: 0, y: Math.sin(a / 2), z: 0, w: Math.cos(a / 2) })
 const dt = 0.005
-export const SIDE = 0.218,
-  REACH = 0.35,
-  REST = 0.247,
+export const SIDE = M.side,
+  REACH = M.reach,
+  REST = rest,
   HALF = 0.034,
   BENCH = REST - HALF
-export const spread = (gap) => 0.038 + 0.031 * gap
+export { spread }
 export function gripper(p, i, angle, cross = 0, slide = 0) {
   const a = (angle * Math.PI) / 180,
     b = p.a + Math.PI / 2
-  const along = 0.135 * Math.sin(a) + REACH * Math.cos(a),
+  const { z: along, y } = armPoint(angle, slide),
     side = (i ? -SIDE : SIDE) + cross
   const c = Math.cos(b / 2),
     s = Math.sin(b / 2),
@@ -24,7 +25,7 @@ export function gripper(p, i, angle, cross = 0, slide = 0) {
   return {
     pos: {
       x: p.x + along * Math.cos(p.a) - side * Math.sin(p.a),
-      y: 0.382 - slide - 0.135 * Math.cos(a) + REACH * Math.sin(a),
+      y,
       z: -p.y - along * Math.sin(p.a) - side * Math.cos(p.a),
     },
     rot: { x: c * v, y: s * u, z: -s * v, w: c * u },
@@ -57,13 +58,13 @@ export class Workshop {
     this.base = this.world.createRigidBody(chassis)
     // Flat-ground skid steer: upright rigid chassis, traction controlled independently of floor friction.
     this.hull = this.world.createCollider(
-      R.ColliderDesc.cuboid(0.235, 0.15, 0.272)
-        .setMass(12)
+      R.ColliderDesc.cuboid(M.hullX, M.hullY, M.hullZ)
+        .setMass(dryMass)
         .setFriction(0)
         .setFrictionCombineRule(R.CoefficientCombineRule.Min),
       this.base,
     )
-    this.inertia = (this.base.mass() * (0.235 ** 2 + 0.272 ** 2)) / 3
+    this.inertia = (this.base.mass() * (M.hullX ** 2 + M.hullZ ** 2)) / 3
     for (let i = 0; i < 2; i++) {
       this.jaws[i] = [-1, 1].map((sign) => {
         const { pos, rot } = gripper(r.p, i, 0, sign * spread(1))
@@ -73,7 +74,9 @@ export class Workshop {
             .setRotation(rot),
         )
         const col = this.world.createCollider(
-          R.ColliderDesc.cuboid(0.005, 0.024, 0.033).setFriction(2.2).setRestitution(0),
+          R.ColliderDesc.cuboid(M.finger, M.fingerHalfHeight, M.fingerHalfLength)
+            .setFriction(2.2)
+            .setRestitution(0),
           body,
         )
         return { body, col, sign }
@@ -92,6 +95,7 @@ export class Workshop {
   }
   sync(r) {
     const scene = r.world
+    this.hasLow = scene.some((o) => o.z < M.laserY)
     for (const [b, c] of this.objects)
       if (!scene.includes(b)) {
         this.walls.delete(c.handle)
@@ -104,11 +108,18 @@ export class Workshop {
         this.objects.set(b, col)
       }
   }
+  // Fuse an idealized lower obstacle band where furniture can pass below the roof scanner.
   ray(p, a) {
+    const high = this.slice(p, a, M.laserY)
+    if (!this.hasLow) return high
+    const low = this.slice(p, a, 0.32)
+    return !high || (low && low.d < high.d) ? low : high
+  }
+  slice(p, a, height) {
     const u = Math.cos(a),
       v = Math.sin(a)
     const result = this.world.castRay(
-      new R.Ray({ x: p.x, y: 0.32, z: -p.y }, { x: u, y: 0, z: -v }),
+      new R.Ray({ x: p.x, y: height, z: -p.y }, { x: u, y: 0, z: -v }),
       12,
       true,
       undefined,
@@ -119,7 +130,13 @@ export class Workshop {
     )
     if (!result) return null
     const d = result.timeOfImpact
-    return { x: p.x + u * d, y: p.y + v * d, d, hit: this.walls.get(result.collider.handle) }
+    return {
+      x: p.x + u * d,
+      y: p.y + v * d,
+      d,
+      height,
+      hit: this.walls.get(result.collider.handle),
+    }
   }
   // A supplementary horizontal short-range sensor at 3 cm catches cargo below
   // the main lidar. The upper scan clips it at walls. Return distance only.
@@ -267,8 +284,8 @@ export class Workshop {
       dr = gr + sr * dt * 4
     this.hw.travel(gl, gr, dl, dr)
     const measured = r.motion?.observe(da)
-    this.roll[0] += (measured ? measured.belt[0] : dl) / 0.065
-    this.roll[1] += (measured ? measured.belt[1] : dr) / 0.065
+    this.roll[0] += (measured ? measured.belt[0] : dl) / M.driveRadius
+    this.roll[1] += (measured ? measured.belt[1] : dr) / M.driveRadius
     r.truth = { ...p }
     // Only differential travel crosses the simulator / odometry boundary.
     const travel = r.mcu ? r.mcu.encoders(dl, dr) : [dl, dr]

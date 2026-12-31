@@ -1,9 +1,10 @@
+import { mech as M } from './spec15.mjs'
 // SIM 11 is deliberately disconnected from Web Serial. SI units except rpm and PWM ‰.
 import { Workshop } from './physics.mjs'
 import { TRACK, clamp } from './sim.mjs'
 export const start = { x: 2.7, y: 2.7 },
   dt = 0.02,
-  radius = 0.065,
+  radius = M.driveRadius,
   cpr = 6533
 const metres = 2 * Math.PI * radius,
   scale = metres / 60

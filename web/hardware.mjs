@@ -1,3 +1,4 @@
+import { mech as M, armTorque } from './spec15.mjs'
 // Experimental parameters, not component ratings. The controller receives only
 // encoder travel, measured ranges and interlock status, never telemetry truth.
 export const profiles = {
@@ -6,8 +7,8 @@ export const profiles = {
   slick: { name: '湿滑地面', left: 18, right: 26, noise: 8, extra: 0 },
   heavy: { name: '超载试验', left: 0, right: 0, noise: 0, extra: 250 },
 }
-export const torqueLimit = 1.25
-export const capacity = 60
+export const torqueLimit = M.torque
+export const capacity = M.wh
 const csvLabels =
   '仿真秒,左滑移%,右滑移%,测距扰动mm,附加质量g,电量%,本段耗电Wh,功率W,电压V,电流A,左指令m/s,右指令m/s,地速m/s,履带累计m,接地累计m,纯里程误差cm,定位误差cm,测距均方根mm,左载荷g,右载荷g,左力矩Nm,右力矩Nm,状态'
 const rounded = (x) => Number(x.toFixed(5))
@@ -163,9 +164,7 @@ export class Hardware {
       const s = j?.arm === i && j.target?.held ? j.target : r.physics?.stations[i]
       const mass = s?.held ? s.body.mass() : 0
       this.mass[i] = mass * 1000
-      const theta = (a.angle * Math.PI) / 180
-      const reach = 0.35 * Math.cos(theta) + 0.135 * Math.sin(theta)
-      this.strain[i] = 9.81 * (mass * reach + 0.18 * 0.17 * Math.cos(theta))
+      this.strain[i] = armTorque(a.angle,mass)
     }
   }
   tick(r, dt, prev) {

@@ -46,7 +46,7 @@ export function detect(rgb, depth, w, h, f, pose) {
   for (let i = 0; i < depth.length; i++) {
     const z = depth[i]
     if (z < 0.25 || z > 4.4) continue
-    const height = 0.59 + z * (s + (c * (h / 2 - 0.5 - Math.floor(i / w))) / f)
+    const height = (pose.height ?? 0.59) + z * (s + (c * (h / 2 - 0.5 - Math.floor(i / w))) / f)
     if (height > 0.003 && height < 0.16) heights[i] = height
   }
   let group = 0

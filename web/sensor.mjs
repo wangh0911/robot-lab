@@ -1,3 +1,4 @@
+import { mech as M } from './spec15.mjs'
 import * as T from './vendor/three.module.min.js'
 import { detect } from './vision.mjs'
 import { nameOf } from './loads.mjs'
@@ -8,9 +9,16 @@ export function poseEye(eye, r) {
   // Render from the physical head. The detector receives only the estimated
   // body pose + measured pan/tilt for back-projection into map coordinates.
   const mount = r.truth ?? r.p
-  eye.position.set(mount.x, 0.59, -mount.y)
+  const offset = M.lens * Math.cos(tilt),
+    height = M.headY + M.lens * Math.sin(tilt)
+  const bearing = mount.a + (r.pan * Math.PI) / 180
+  eye.position.set(
+    mount.x + offset * Math.cos(bearing),
+    height,
+    -mount.y - offset * Math.sin(bearing),
+  )
   eye.rotation.set(tilt, mount.a + (r.pan * Math.PI) / 180 - Math.PI / 2, 0, 'YXZ')
-  return { x: r.p.x, y: r.p.y, yaw, tilt }
+  return { x: r.p.x + offset * Math.cos(yaw), y: r.p.y + offset * Math.sin(yaw), yaw, tilt, height }
 }
 export function makeSensor(renderer, scene) {
   const w = 640,

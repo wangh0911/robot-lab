@@ -1,3 +1,4 @@
+import { mech } from './spec15.mjs'
 import { Board } from './mcu.mjs'
 import { Hardware } from './hardware.mjs'
 import { Slam, LOW_RANGE } from './slam.mjs'
@@ -8,7 +9,7 @@ export const W = 8,
   C = 0.1,
   N = 80,
   M = 54,
-  TRACK = 0.38,
+  TRACK = mech.track,
   BODY = Math.hypot(0.58, 0.6) / 2,
   CLEAR = BODY + 0.08
 export const clamp = (x, a, b) => Math.max(a, Math.min(b, x))
@@ -146,6 +147,7 @@ export class Robot {
     this.extra = []
     this.known = []
     this.scan = []
+    this.scanHeights = new Float32Array(360)
     this.grid = new Uint8Array(N * M)
     this.time = 0
     this.nextScan = 0
@@ -256,6 +258,7 @@ export class Robot {
     for (let i = 0; i < 360; i++) {
       const a = this.truth.a + (i * Math.PI) / 180
       const raw = obstacles ? ray(this.truth, a, obstacles) : this.physics.ray(this.truth, a)
+      this.scanHeights[i] = raw?.height ?? mech.laserY
       const ideal = raw?.d ?? RANGE
       // Repeatable millimetre resolution and bounded range ripple.
       const noise = 0.0008 * Math.sin(i * 1.71 + this.time * 11) + this.hw.perturb(i, this.time)
@@ -627,7 +630,7 @@ export class Robot {
       a.item = 'none'
     } else if (cmd === '抬起' || cmd === '放下') {
       if (cmd === '抬起' && a.item === 'table') return this.log('请先闭合并夹住试块')
-      a.target = cmd === '抬起' ? 65 : 0
+      a.target = cmd === '抬起' ? mech.lift : 0
     } else if (cmd === '张开' || cmd === '闭合') {
       if (cmd === '张开' && a.item === 'held' && a.angle > 1) return this.log('防掉落，请先放下')
       a.open = cmd === '张开' ? 1 : 0
@@ -636,8 +639,8 @@ export class Robot {
   }
   head(p, t) {
     if (!this.ready || this.jobs?.busy) return this.log('云台已锁定')
-    this.pan = clamp(p, -95, 95)
-    this.tilt = clamp(t, -45, 35)
+    this.pan = clamp(p, -mech.pan, mech.pan)
+    this.tilt = clamp(t, -mech.down, mech.up)
     return this.log('云台 ' + this.pan + '° / ' + this.tilt + '°')
   }
   visible() {
@@ -646,12 +649,12 @@ export class Robot {
         d = dist(o, this.p)
       if (
         Math.abs(wrap(a - this.p.a - (this.pan * Math.PI) / 180)) > 0.59 ||
-        Math.abs(Math.atan2(o.z - 0.59, d) - (this.tilt * Math.PI) / 180) > 0.32
+        Math.abs(Math.atan2(o.z - mech.headY, d) - (this.tilt * Math.PI) / 180) > 0.32
       )
         return false
       return !this.world.some((b) => {
         const r = ray(this.p, a, [b])
-        return r.hit && r.d < d && b.z > 0.59 + ((o.z - 0.59) * r.d) / d
+        return r.hit && r.d < d && b.z > mech.headY + ((o.z - mech.headY) * r.d) / d
       })
     })
   }

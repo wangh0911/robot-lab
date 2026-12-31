@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>小砾 · 整机数字样机 / SIM 15</title>
+  <link rel="icon" href="data:," /><link rel="stylesheet" href="assembly15.css" />
+  <body>
+    <header>
+      <div class="wrap bar">
+        <a class="brand" href="/"
+          ><svg viewBox="0 0 44 44" width="39" height="39">
+            <rect width="44" height="44" rx="13" fill="#0d3940" />
+            <rect
+              x="7"
+              y="12"
+              width="30"
+              height="22"
+              rx="9"
+              fill="none"
+              stroke="white"
+              stroke-width="2.5"
+            />
+            <path
+              d="M16 20v6m12-6v6m-6-14V7"
+              stroke-linecap="round"
+              stroke="#63f2ce"
+              stroke-width="3.5"
+            />
+          </svg>
+          小砾实验室 <small>SIM 15</small></a
+        >
+        <nav>
+          <a href="/">三维车间</a><a href="home13.html">全屋导航</a
+          ><a href="dispatch14.html">视觉配送</a><a href="wiring.html">接线台</a>
+        </nav>
+        <button id="reset">↺　恢复初始</button>
+      </div>
+    </header>
+    <main class="wrap">
+      <div class="intro">
+        <div>
+          <small>MECHANICAL DESIGN　 /　 XL–650</small>
+          <h1>整机数字样机</h1>
+        </div>
+        <div class="introRight">
+          <span class="badge">●　仅软件仿真</span
+          ><a class="primary" href="dispatch14.html">进入配送试验　↗</a>
+        </div>
+      </div>
+      <div class="workspace">
+        <section id="viewport">
+          <canvas id="robot" aria-label="可拖动旋转的三维数字样机"></canvas><svg id="overlay"></svg>
+          <div id="views" class="switch">
+            <button data-view="iso" class="on">立体</button><button data-view="front">正视</button
+            ><button data-view="left">侧视</button><button data-view="top">俯视</button>
+          </div>
+          <div class="zoom">
+            <button id="plus" title="放大">＋</button><button id="minus" title="缩小">−</button
+            ><button id="spin" title="旋转展示">⟳</button>
+          </div>
+          <div class="floor">
+            <span id="backend">载入模型…</span><span id="hint">拖动旋转　·　滚轮缩放</span>
+          </div>
+        </section>
+        <aside>
+          <div id="tabs" class="switch">
+            <button class="on" data-panel="parts">结构拆解</button
+            ><button data-panel="joints">关节运动</button
+            ><button data-panel="load">工程校核</button>
+          </div>
+          <div class="panel" id="parts">
+            <div id="modes" class="switch">
+              <button data-mode="solid" class="on">整机</button
+              ><button data-mode="inside">内部</button><button data-mode="split">爆炸图</button>
+            </div>
+            <div id="explodeControl"></div>
+            <div class="between">
+              <h2>装配分组</h2>
+              <label><input type="checkbox" id="labels" checked /> 显示标注</label>
+            </div>
+            <div id="tree"></div>
+            <div class="note" id="description">
+              点击分组名称单独查看，左侧勾选框控制显隐。拆解与隐藏不改变整机计算。
+            </div>
+          </div>
+          <div class="panel" id="joints" hidden>
+            <div class="between">
+              <h2>双臂独立调节</h2>
+              <button id="demo" class="primary">演示取放</button>
+            </div>
+            <div id="hands" class="switch">
+              <button class="on" data-hand="0">左臂</button><button data-hand="1">右臂</button>
+            </div>
+            <div id="armControls"></div>
+            <div class="between">
+              <h2>头部云台</h2>
+              <button id="center">回正</button>
+            </div>
+            <div id="headControls"></div>
+            <div class="note" id="jointInfo"></div>
+          </div>
+          <div class="panel" id="load" hidden>
+            <div class="between">
+              <h2>单臂负载</h2>
+              <select id="side">
+                <option value="0">左手</option>
+                <option value="1">右手</option>
+              </select>
+            </div>
+            <div id="loadControls"></div>
+            <div id="numbers"></div>
+            <div id="status" role="status" class="note"></div>
+          </div>
+        </aside>
+      </div>
+      <div id="strip"></div>
+      <div class="detail">
+        <section class="card">
+          <div class="between">
+            <div>
+              <small>01　 /　 ASSEMBLY</small>
+              <h2>结构清单与质量预算</h2>
+            </div>
+            <button id="bom">导出 CSV ↓</button>
+          </div>
+          <p>以下为零件包络与目标质量，尺寸单位为毫米。材料、轴承、公差及连接件仍需样件复核。</p>
+          <div class="scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>组件</th>
+                  <th>数量</th>
+                  <th>单件 kg</th>
+                  <th>结构说明</th>
+                </tr>
+              </thead>
+              <tbody id="list"></tbody>
+            </table>
+          </div>
+        </section>
+        <section class="card">
+          <div class="between">
+            <div>
+              <small>02　 /　 FLAT PARTS</small>
+              <h2>板件与安装孔</h2>
+            </div>
+            <button id="drawing">导出 DXF ↓</button>
+          </div>
+          <select id="plate"></select
+          ><svg id="plateView" viewBox="-200 -192 400 384"></svg>
+          <p id="plateNote"></p>
+        </section>
+      </div>
+      <section class="card">
+        <div class="between">
+          <h2>计算依据与适用范围</h2>
+          <button id="report">导出当前工况 ↓</button>
+        </div>
+        <p>
+          650 mm 为双臂放平、履带着地时的标称高度。顶部扫描面距地 636 mm，另有理想化 320 mm
+          障碍补盲层与近地测距。手臂上举会增加限高。车间、全屋导航和配送共用本页机器人模型，关节调节仅供预览，不会发出驾驶指令。
+        </p>
+        <p>
+          坡度沿前进方向上升，按两个履带中心线与前后轮轴围成的支承区估算倾覆余量，忽略悬挂、冲击与侧坡。滚阻系数假设
+          0.045，传动效率 80%，续航按 60 Wh 的 80%
+          和输入的平均电功率估算。原车间使用平面差速、等效底盘碰撞体和双指接触，未模拟逐节履带受力和整机翻倒。
+        </p>
+        <p>
+          肩部按等效运动质量 180 g、力臂 170 mm 校核，1.25 N·m
+          是软件保护阈值。演示取放仅预览机构运动，实际仿真物品接触请进入视觉配送。所有结果均为方案筛查，图纸仅供尺寸评审，未进行实物或强度验证。
+        </p>
+      </section>
+    </main>
+    <script type="module" src="assembly15.mjs"></script>
+  </body>
+</html>

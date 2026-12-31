@@ -1,9 +1,11 @@
 import { Courier } from '../web/courier14.mjs'
+import { auditPose } from '../web/design15.mjs'
 import sample from '../web/example13.mjs'
 import { writeFileSync } from 'node:fs'
 import assert from 'node:assert/strict'
 import { point } from '../web/delivery.mjs'
 import { dist } from '../web/sim.mjs'
+const audit = process.argv.includes('--assembly')
 const rows = [
   [
     '布局',
@@ -21,10 +23,14 @@ const rows = [
     '碰撞',
     '落点偏差_mm',
     '结果',
+    ...(audit ? ['水平分离下界_mm'] : []),
   ],
 ]
 const save = (name, s) =>
-  writeFileSync(new URL('../docs/SIM14' + name + '.csv', import.meta.url), '\ufeff' + s)
+  writeFileSync(
+    new URL((audit ? '../docs/SIM15' : '../docs/SIM14') + name + '.csv', import.meta.url),
+    '\ufeff' + s,
+  )
 const trials = [
   ['日常', '杯子送到书房', '盒子送到客厅', '杯子送到厨房'],
   ['日常', '盒子送到客厅'],
@@ -45,8 +51,12 @@ for (const [layout, ...orders] of trials) {
       const q = '小砾，授权把' + order
       h.command(q, true)
       assert.ok(h.busy)
-      let i = 0
-      while (h.busy && i++ < 14000) h.step()
+      let i = 0,
+        gap = Infinity
+      while (h.busy && i++ < 14000) {
+        h.step()
+        if (audit) gap = Math.min(gap, auditPose(r, h.actor))
+      }
       const row = [
         layout + (orders.length > 1 ? '连续' : ''),
         q,
@@ -66,9 +76,11 @@ for (const [layout, ...orders] of trials) {
         r.physics.collisions + h.contacts,
         j.success ? j.error.toFixed(3) : '',
         j.phase,
+        ...(audit ? [(gap * 1000).toFixed(2)] : []),
       ]
       rows.push(row)
       console.log(row.join(','))
+      if (audit) assert.ok(gap > 0, '样机外廓重叠')
       assert.ok(!h.busy && !j.busy && !j.paused && r.physics.collisions + h.contacts === 0)
       if (layout === '缺货') {
         assert.ok(!j.success && !j.target && !j.lifted && j.checked.length === 4)
