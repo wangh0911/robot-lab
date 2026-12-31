@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link rel="icon" href="data:," />
+    <title>小砾 · 全屋导航 / SIM 13</title>
+    <link rel="stylesheet" href="bench09.css" />
+    <link rel="stylesheet" href="home13.css" />
+  </head>
+  <body>
+    <header>
+      <div class="wrap row">
+        <a class="brand" href="/">◈　小砾　/　SIM 13</a>
+        <div class="row">
+          <a href="drive12.html">精准运动</a><a href="/?precision=1">原三维车间</a
+          ><button id="export" disabled>导出行程 CSV ↓</button>
+        </div>
+      </div>
+    </header>
+    <main class="wrap">
+      <div class="row intro">
+        <div>
+          <small>HOME LAB　 /　 SLAM + IMU + ODOMETRY</small>
+          <h1>全屋融合导航</h1>
+        </div>
+        <div class="row">
+          <span id="state" role="status">正在载入…</span><button id="stop">停车</button
+          ><button id="estop">■　急停　Esc</button><button id="reset" hidden>复位</button>
+        </div>
+      </div>
+      <div class="two">
+        <section class="view">
+          <div class="row title">
+            <h2>三维住宅 <small id="backend"></small></h2>
+            <div class="tabs">
+              <button data-view="wide" aria-pressed="true">全景</button
+              ><button data-view="near">跟随</button><button data-view="top">俯视</button>
+            </div>
+          </div>
+          <div class="surface">
+            <canvas id="house" aria-label="四房间三维房屋及履带底盘"></canvas>
+          </div>
+          <div class="row controls">
+            <label><input id="walker" type="checkbox" checked />行人穿行</label
+            ><span id="avoid">等待出发</span
+            ><select id="speed" aria-label="仿真速度">
+              <option value="1">1× 实时</option>
+              <option value="2">2× 速度</option>
+              <option value="4" selected>4× 速度</option>
+              <option value="8">8× 速度</option>
+              <option value="16">16× 速度</option>
+            </select>
+          </div>
+        </section>
+        <section class="dark">
+          <div class="row title">
+            <h2>雷达栅格 <small>5 cm / 格</small></h2>
+            <span id="archive">载入扫描</span>
+          </div>
+          <div class="mapwrap">
+            <canvas
+              width="960"
+              height="648"
+              id="map"
+              aria-label="已扫描区域和当前导航路线"
+            ></canvas>
+          </div>
+          <div class="legend">
+            <span>■ 已知</span><span>■ 实墙</span><span>━ 路线</span><span>● 行人</span>
+          </div>
+          <div class="metrics13">
+            <div>已观测<b id="coverage">—</b></div>
+            <div>扫描匹配<b id="match">—</b></div>
+            <div>位置误差<b id="err">—</b></div>
+            <div>碰撞<b id="hits">0</b></div>
+          </div>
+        </section>
+      </div>
+      <div class="two">
+        <section>
+          <div class="row">
+            <h2>跨房间导航</h2>
+            <span id="route">选择目标只规划</span>
+          </div>
+          <div id="rooms">
+            <button>客厅</button><button>厨房</button><button>卧室</button><button>书房</button>
+          </div>
+          <form id="order">
+            <button type="button" id="mic" disabled>语音</button
+            ><input
+              id="text"
+              placeholder="小砾，授权去书房"
+              maxlength="40"
+              aria-label="本地口令"
+            /><button>发送</button><button class="primary" type="button" id="go">授权去书房</button>
+          </form>
+          <p id="heard" role="status"></p>
+          <p>
+            点语音，说“小砾，授权去厨房”，再点结束。“去厨房”只规划。可直接输入文字或点击授权按钮。
+          </p>
+        </section>
+        <section>
+          <div class="row">
+            <h2>全屋地图</h2>
+            <span id="visited"></span>
+          </div>
+          <div class="row storage">
+            <button id="survey" class="primary">授权全屋建图</button><button id="save">保存</button
+            ><button id="load">读取</button><button id="download">导出</button
+            ><button id="import">导入</button><input type="file" id="file" accept=".json" hidden />
+          </div>
+          <div class="row storage">
+            <select id="spawn" aria-label="搬动位置">
+              <option>卧室</option>
+              <option>厨房</option>
+              <option>书房</option>
+              <option>客厅</option></select
+            ><button id="move">模拟搬动</button><button id="lost">丢失定位</button
+            ><button id="restart">模拟重启</button>
+          </div>
+          <p id="note" role="status"></p>
+        </section>
+      </div>
+      <section class="bottom">
+        <div>
+          <h2>传感器融合</h2>
+          <div class="errors">
+            <div>纯编码器<b id="odo">—</b></div>
+            <div>编码器 + IMU<b id="imu">—</b></div>
+            <div>再加激光匹配<b id="fusion">—</b></div>
+          </div>
+          <p>各路定位相对物理真值的行程均方根误差。单位 mm。</p>
+          <p id="summary"></p>
+        </div>
+        <div>
+          <h2>事件记录</h2>
+          <ol id="events"></ol>
+        </div>
+      </section>
+      <details>
+        <summary>建图、重新定位与行人试验说明</summary>
+        <p>
+          首次使用载入本机仿真预先扫描的示例图。选择“授权全屋建图”会将机器人放回客厅起点并清空工作图，按房间标记逐站扫描，期间不启用行人。客厅、厨房、卧室、书房的目标点与名称已预设，墙体和可行路线由雷达观测确定。覆盖率分母包括家具及墙体内部。
+        </p>
+        <p>
+          “保存”将工作图写到当前浏览器本地，刷新后优先读取。换电脑或换端口请导出
+          JSON。存档不携带位置与授权。重启、搬动或定位丢失后，机器人停车并用当前扫描匹配地图。匹配失败或不唯一时禁止运动。恢复定位后需要重新授权。
+        </p>
+        <p>
+          行人由仿真器提供动态类别，控制器用可见测距点估算位置和速度。先礼让，持续占道时尝试局部绕行，无路则停车。行人回波不参与静态地图更新。离开页面会撤销授权。仅用于软件实验。
+        </p>
+      </details>
+    </main>
+    <script type="module" src="desk13.mjs"></script>
+  </body>
+</html>

@@ -37,7 +37,7 @@ function label(p, text, x, y, z, width, height, bg = '#20535d', fg = '#fff6db') 
     z,
   )
 }
-function plant(p, x, y, z, scale) {
+export function plant(p, x, y, z, scale) {
   const pot = group(p, x, y, z)
   pot.scale.setScalar(scale)
   cyl(pot, 0xc17149, 0.095, 0.145, 0, 0.074, 0)
@@ -165,7 +165,7 @@ function crate(g, w, h, d, warning) {
   } else box(g, cream, w * 0.21, 0.095, 0.008, -w * 0.26, h * 0.7, d / 2)
   return g
 }
-function shadow(root, w, d) {
+export function shadow(root, w, d) {
   const plane = add(
     root,
     new T.Mesh(

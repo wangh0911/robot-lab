@@ -274,11 +274,11 @@ export class Robot {
     return { ranges, lower }
   }
   scanMap() {
-    const { ranges, lower } = this.measurements()
+    const { ranges, lower, mask } = this.measurements()
     const m = this.slam
     let changed
     try {
-      changed = m.update(ranges, lower)
+      changed = m.update(ranges, lower, mask)
     } catch (error) {
       if (!(error instanceof RangeError)) throw error
       m.lost = true
@@ -336,10 +336,10 @@ export class Robot {
         return this.log('存档无效，已保留当前地图')
       }
     }
-    const { ranges, lower } = this.measurements()
+    const { ranges, lower, mask } = this.measurements()
     try {
-      if (!map.locate(ranges)) return this.log('匹配不足或有多个可能位置，未采用新定位')
-      map.update(ranges, lower)
+      if (!map.locate(ranges, mask)) return this.log('匹配不足或有多个可能位置，未采用新定位')
+      map.update(ranges, lower, mask)
     } catch (error) {
       if (!(error instanceof RangeError)) throw error
       map.lost = true
@@ -473,7 +473,7 @@ export class Robot {
       return
     }
     const field = this.boxes
-    let result = plan(this.p, this.goal, field)
+    let result = this.planRoute ? this.planRoute(field) : plan(this.p, this.goal, field)
     if (this.slam && !result.path.length && field.clearance(this.goal, true) >= 0.5) {
       const visited = this.run?.visited || []
       if (visited.length < 16) result = field.frontier(this.p, visited, this.goal)
@@ -728,6 +728,11 @@ export class Robot {
     if ((r.ttl -= dt) < -1e-8) {
       this.stop('本次动作结束')
       this.replan()
+      return
+    }
+    if (this.yielding) {
+      this.left = this.right = 0
+      this.physics?.brake()
       return
     }
     let v = r.v * this.speed,

@@ -25,12 +25,12 @@ const limit = (x, d) => Math.max(-d, Math.min(d, x))
 export const LOW_RANGE = 2.5
 export const MAP_KEY = 'xiaoli.sim05.grid.v1'
 
-function cloudOf(ranges) {
+function cloudOf(ranges, mask) {
   if (ranges?.length !== 360) throw new RangeError('雷达帧长度无效')
   const points = Array.from(angles, ({ u, v }, i) => {
     const d = ranges[i]
     if (!Number.isFinite(d) || d < 0.025 || d > RANGE + 0.01) throw new RangeError('雷达读数无效')
-    return { x: u * d, y: v * d, d, hit: d < RANGE - 0.0001 }
+    return { x: u * d, y: v * d, d, masked: !!mask?.[i], hit: !mask?.[i] && d < RANGE - 0.0001 }
   })
   // Tangents from adjacent returns. Reject depth discontinuities at corners.
   const lines = []
@@ -68,7 +68,7 @@ function projected(cloud, pose) {
           : Math.abs(s * p.tx + c * p.ty) < 0.29
             ? 2
             : 0
-    return { x: pose.x + dx * p.d, y: pose.y + dy * p.d, dx, dy, d: p.d, hit: p.hit, axis }
+    return { x: pose.x + dx * p.d, y: pose.y + dy * p.d, dx, dy, d: p.d, hit: p.hit, masked: p.masked, axis }
   })
 }
 
@@ -329,6 +329,7 @@ export class Slam {
     for (let i = 0; i < 360; i++) {
       const r = rays[i],
         s = rays[(i + 1) % 360]
+      if (r.masked || s.masked) continue
       const d = Math.min(LOW_RANGE, r.d, lower?.[i] ?? Infinity)
       markFree(flags, this.pose, r.dx, r.dy, r.d, 1)
       markFree(flags, this.pose, (r.dx + s.dx) / 2, (r.dy + s.dy) / 2, Math.min(r.d, s.d), 1)
@@ -390,7 +391,7 @@ export class Slam {
     }
     return changed
   }
-  update(ranges, lower) {
+  update(ranges, lower, mask) {
     if (
       lower &&
       (lower.length !== 360 ||
@@ -398,7 +399,7 @@ export class Slam {
     )
       throw new RangeError('低位测距无效')
     if (this.lost) return false
-    const cloud = cloudOf(ranges)
+    const cloud = cloudOf(ranges, mask)
     if (this.frames > 0) {
       const match = align(this, cloud, this.pose)
       this.quality = match.quality
@@ -414,8 +415,8 @@ export class Slam {
     this.scan = projected(cloud, this.pose)
     return this.integrate(this.scan, lower) > 0
   }
-  locate(ranges) {
-    const cloud = cloudOf(ranges)
+  locate(ranges, mask) {
+    const cloud = cloudOf(ranges, mask)
     const match = globalMatch(this, cloud)
     if (!match) return false
     this.lost = false
