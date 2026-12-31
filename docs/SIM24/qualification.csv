@@ -1,0 +1,51 @@
+﻿项号,内容,数量,预算中位元,核对状态,优先核实,首要缺口,其他依据,国内入口,采购状态
+01,乐鑫 N16R8 v1.1,1,109.52,标价待核实发,MCU,锁定乐鑫 N16R8、v1.1 版与双排 22 针。v1.0 的 GPIO48 与 XL22 的 SCL 冲突。,MCU11 MCUCN MSHIP,https://www.mouser.cn/zh/ProductDetail/Espressif-Systems/ESP32-S3-DevKitC-1-N16R8?qs=sGAEpiMZZMutXGli8Ay4kP1QnR2Eijw%252Bsm9%252B%2F3qRv88%3D,未下单
+02,XL22 主板、插座和逻辑外围,1,95,需出图或定制,CNC,按 XL22 完整贴件表复核。加工入口只证明服务范围，未确认带料、焊接和检测。,595 165,https://www.jlc-cnc.com/,未下单
+03,DRI0041 双路驱动,4,396.0,标价待核实发,DRI,实际接线、制动模式、回灌路径、峰值和持续电流均需验收。,DTECH2,https://www.dfrobot.com.cn/goods-1332.html,未下单
+04,采样、驱动与电流调理,1,118,需核型号与报价,ADC,ADS1115×3、PCA9685、采样放大与分流、独立保护接口。,PWM INA,https://item.szlcsc.com/38573.html,未下单
+05,XP24 分配板及元件,1,65,需出图或定制,F5,含2×5A、2×3A候选熔丝、TVS、电容、5个端子，不含上游保护。,F3 TV J2,https://item.szlcsc.com/1610079.html,未下单
+06,XR24 双层2oz板与小料,1,60,需出图或定制,CNC,含30电阻、2个47μF、4个100nF和安装料。其余位号另列。,,https://www.jlc-cnc.com/,未下单
+07,U1/U3 比较器,2,8.76,标价待核实发,CTLQ,同料号可向立创核价。单独按得捷人民币订购需先核最低订购金额。,CTL CTLM DGM MSHIP,https://www.digikey.cn/zh/products/detail/texas-instruments/LM393P/277045,未下单
+08,U2/U4 栅极驱动,2,33.42,标价待核实发,DRVQ,须为 TC4420CPA 非反相 PDIP。排除后缀不同的封装或反相型号。核得捷门槛。,DRV DGM,https://www.digikey.cn/zh/products/detail/microchip-technology/TC4420CPA/267369,未下单
+09,D1/D6 轴向肖特基,2,12.9,标价待核实发,FLY,桑德斯南京可追溯原厂，须 DO-201AD 轴向版，拒用 C36499371 贴片。核得捷起订额。,SMCN SMCD DGM,https://www.digikey.cn/zh/products/detail/smc-diode-solutions/SB10100/21705466,未下单
+10,Q1/Q2 MOSFET,2,16,需核型号与报价,SW,TO-220AB，G-D-S，散热片接漏极。低门压、SOA和温升待核。,MTECH,https://item.szlcsc.com/2938.html,未下单
+11,Z1/Z2 基准,2,4,需核型号与报价,REF,XR24 Z1、Z2。TO-92，按1 REF、2 A、3 K，2.54成形孔距须验。,TTECH,https://item.szlcsc.com/1666381.html,未下单
+12,XR24 保险丝与电容、二极管、端子,1,63,需核型号与报价,F10,两路供电和诊断，含板上两只TVS及4个驱动端本地TVS。,CAP SCH ZD J2 J4 TV,https://item.szlcsc.com/3728045.html,未下单
+13,泄放电阻与均热板,2,55,需出图或定制,RX,两只电阻、两只热触点、一块E09及绝缘导热辅料。,RXD T70,https://www.aotrou.com/product/pro-detail-534.html,未下单
+14,急停、预充与总电保护,1,158,需核型号与报价,EST,必须补齐两个独立切断通道、预充、熔焊反馈、强制断开触点及独立比较器料号。,K1 PRE BLD INA,https://www.chint.cn/series/NP2,未下单
+15,受保护成品电池与匹配充电器,1,275,需出图或定制,BAT,只接受带保护的成品包配套充电器。需要尺寸、额定能量、放电、回灌和合规文件。,,https://cn.large.net/lithium-ion-battery/list-119/,未下单
+16,两路稳压与滤波,1,99,需核型号与报价,BUCK,含两块DFR1015共50元及散热、滤波、保护和支架。逻辑与舵机分轨。,UBEC,https://www.dfrobot.com.cn/goods-3551.html,未下单
+17,FIT0403 底盘电机,2,238.0,标价待核实发,FIT,厂家页面给出堵转，不代表 0.88 N·m 可持续，需核轴、轮毂与温升。,,https://www.dfrobot.com.cn/goods-1064.html,未下单
+18,铝板、侧梁与两侧承力件,1,335,需出图或定制,CNC,按套拼板并共夹具，薄壁与双面铣单列复核。,,https://www.jlc-cnc.com/,未下单
+19,立柱、隔柱、后跨梁与端塞,1,148,需出图或定制,CNC,P13 孔距、H13 跨梁、H14 端塞，提供立柱内角实测图并验螺纹与防松。,,https://www.jlc-cnc.com/,未下单
+20,POM轮坯、减重车削及74齿圈,1,248,需出图或定制,GEAR,含2驱动轮、2导轮、6支重轮。74齿配合图仍待与带厂确认。,CNC,https://www.geyontech.com/zh/custom-gear-manufacturing/,未下单
+21,轮轴、张紧、隔套及联轴器,1,149,需出图或定制,CNC,仅标国产加工能力，未上传图纸、未取得报价。,,https://www.jlc-cnc.com/,未下单
+22,1050-5M-50 加覆履带总成,2,326,需出图或定制,BELT,带芯与105槽覆层按两条整件计，单件开模费不确定。,,https://www.cxyongdong.com/list_23/134.html,未下单
+23,FIT0403 肩驱动电机,2,238.0,标价待核实发,FIT,制动开关、轴长及输出端配合须确认，真实负载下测启动和减速温升。,,https://www.dfrobot.com.cn/goods-1064.html,未下单
+24,新永泰 N20 210:1,4,120,需核型号与报价,N20,210 比 1 和 298 比 1 不可混发。厂家功率与转矩标注须书面确认。,NOLD,https://www.xytmotors.com/zh_cn/bianmaqi/155.html,未下单
+25,6900-2RS,4,36,需核型号与报价,B69,四只，核游隙、径向承载与配合。进口备选另列。,B69I,https://jssjdbearing.com/product-series.php?id=9,未下单
+26,688-2RS,8,52,需核型号与报价,B68,选钢球密封型，S14 和 B03 共8只。禁用聚合物同尺寸件代入。,,https://www.caloc.cn/product/B01/01/001/688-2RS.html,未下单
+27,单头蜗杆、轮缘、轮芯和联轴器,2,326,需出图或定制,WORM,m0.8 钢杆与青铜轮配对，含两套，未取得配磨报价。,GEAR,https://essor-cn.com/product/worm-gear-and-worm-24.html,未下单
+28,常压摩擦组、顶座、调整与轴承,2,164,需出图或定制,DISC,含4摩擦环、两套拉栓及轴向承载件，需校准夹具。,SPR CNC,https://gb.hsxlbrake.com/technology.html,未下单
+29,瑞迪失电制动器,2,480,需核型号与报价,B02,REB18 / 40LE 仅系列及尺寸确认。需要转子、成品后缀、响应和动态制动数据。,B02D,https://www.reachgroup.cn/ProductList/info.aspx?itemid=217,未下单
+30,制动齿轮、双支承、轮毂总成,2,205,需出图或定制,GEAR,节圆14.4/51.2，齿宽8，需出齿根、材质、齿形公差及键槽图。,CNC,https://www.geyontech.com/zh/custom-gear-manufacturing/,未下单
+31,升压、双闸节能及退爪电流调节,1,208.8,组合项未定型,BOOST,E10 仍是模块方案，两片 DRV110PWR 有参考价，仍需比较器定型、电流标定、异常关断与热验证。,DRV110 DRV110Q MSHIP QH QL DCOIL ZCOIL VERIFY,https://item.szlcsc.com/7689980.html,未下单
+32,铝臂、法兰、肩轴与支承,1,198,需出图或定制,CNC,仅标国产加工能力，未上传图纸、未取得报价。,,https://www.jlc-cnc.com/,未下单
+33,键条、配磨与合钻销,1,48,需出图或定制,KEY,3×3和2×2，按K01～K07定长和研配，短键须定制。,CNC,https://www.misumi.com.cn/pr/vf/2021/07/pingjian/,未下单
+34,四级薄壁导管、主绳与卷筒滑轮,2,169,需出图或定制,CNC,仅标国产加工能力，未上传图纸、未取得报价。,,https://www.jlc-cnc.com/,未下单
+35,可换导带、选配背衬,12,39,需出图或定制,SHIM,共12段，含首次选配，不含后续维修。,,https://techinfo.misumi.com.cn/faq/detail/4499/,未下单
+36,止跌轮、绳仓、W35-C与W38-C配套,2,502,需出图或定制,CNC,W35-C 为按图组合件，磁材、绕线、套筒、末端、锁舌和回位簧成对验证。,LIFT ROPE DT4 40CR CUCN E180 E180D COILSPR LEESPR VERIFY,https://www.jlc-cnc.com/,未下单
+37,夹爪、丝杠、导杆、丝母和销,2,242,需出图或定制,CNC,仅标国产加工能力，未上传图纸、未取得报价。,,https://www.jlc-cnc.com/,未下单
+38,位置、力与止跌反馈,1,248,组合项未定型,FSR,位置、夹持力、锁舌和失电确认分别需要器件、标定、失效诊断及通道分配。,MAG MICRO VERIFY,https://www.dfrobot.com.cn/goods-4015.html,未下单
+39,SEN0547 雷达套件，核实发货版,1,549.0,标价待核实发,LAS,国内渠道存在两个雷达版本。按本体标签、针序、孔位与数据帧核实，配件单不能代替铭牌。,LASCN LASD STLD ZH,https://www.dfrobot.com.cn/goods-3566.html,未下单
+40,联网相机板和相机,1,129.0,标价待核实发,CAM,联网拍摄板仅支持单目路线。真实 RGB-D 识别另核深度来源、算力、电源和总质量。,,https://www.dfrobot.com.cn/goods-3681.html,未下单
+41,双轴反馈舵机,2,176.0,标价待核实发,SER,反馈舵机不得换为无反馈版本。实测安装、负载、堵转和供电瞬态。,,https://www.dfrobot.com.cn/goods-1587.html,未下单
+42,离线语音及板载音频,1,105.0,标价待核实发,VOICE,离线词条和自学习，不能替代物理急停及人工复位。,,https://www.dfrobot.com.cn/goods-3673.html,未下单
+43,前后测距,2,198.0,标价待核实发,TOF,前后两只，各自XSHUT分配地址，环境光和近地盲区待测。,,https://www.dfrobot.com.cn/goods-1643.html,未下单
+44,六轴IMU,1,49.0,标价待核实发,IMU,六轴IMU，姿态与电源噪声待测。,,https://www.dfrobot.com.cn/goods-4330.html,未下单
+45,表情灯、面窗及扩音,1,55,需核型号与报价,LED,表情面板，需限亮度并验证 5 V 逻辑电平及总耗流。,AMP CNC,https://item.szlcsc.com/55827425.html,未下单
+46,头壳、盖板、拉手与连接,1,168,需出图或定制,CNC,含ABS和PA-CF，低位按自有打印设备。,,https://www.jlc-cnc.com/,未下单
+47,6015风扇、护网与导热绝缘,1,59,需核型号与报价,FAN,60×60×15、标称13.7 CFM。须复核接插件、低压启动和装罩风量，不能以自由风量代入。,,https://jence.cn/cn/product/product-85-148.html,未下单
+48,动力线、柔性线束与插接件,1,167,需核型号与报价,CABLE,逐个核对壳体端子、线径、插拔、锁扣与工具，不把同间距当作可配对。,J4 ZH,https://www.igus.cn/zh-CN/product/CF240,未下单
+49,紧固件、锁止、耗材,1,81,需出图或定制,CNC,仅标国产加工能力，未上传图纸、未取得报价。,,https://www.jlc-cnc.com/,未下单
+50,分批运费、损耗及复核工装,1,170,费用预留,VERIFY,分批运费、耗材与工装预算。未包含代工人工、认证、重开模和临时增项。,,,未下单

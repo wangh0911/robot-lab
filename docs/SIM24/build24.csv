@@ -1,0 +1,12 @@
+﻿文件,大小B,平台,结果,SHA256,限定
+bootloader.bin,15104,ESP32-S3 N16R8,镜像头符合 S3 / 16 MB,2a71d69b471e20c2bac7fb469f3c6a807b3ebee780e348e5889db0da849ca363,交叉编译，未烧录。仅检查程序，不含电机 I/O
+firmware.bin,285024,ESP32-S3 N16R8,镜像头符合 S3 / 16 MB,54456bd8f086f2f6e24b59132ba830712a7ae170a5c8593b49c7355894637842,交叉编译，未烧录。仅检查程序，不含电机 I/O
+partitions.bin,3072,ESP32-S3 N16R8,六分区，容量与地址无重叠,bd0f7954aca2ef7d925ee21aaa1f3dc8822d1d6ce5cbbd26a135e5886bfff6ce,交叉编译，未烧录。仅检查程序，不含电机 I/O
+native.cpp,262,主机 / ESP32-S3,仅自检,2151ce52ffd7cce3046f123b413a8a3d548e251c04ff6738ef5de44b9a089024,源文件随包提供。PC 端回放不能证明板上时序。
+platformio.ini,411,主机 / ESP32-S3,仅自检,7612d8af4313fafa95b2cfc979af2f644c66b31b090b91b9447613d0ca862a1c,源文件随包提供。PC 端回放不能证明板上时序。
+src/checkD.h,7736,主机 / ESP32-S3,仅自检,45404c2d86b0e349a4e4eb62d202ab9a61d4beefd95baa4d9afc15c83175c57b,源文件随包提供。PC 端回放不能证明板上时序。
+src/checkR6.h,5002,主机 / ESP32-S3,仅自检,8d882fd30e921bf14dede533c921741fb824a19e5f7952cb6e71c79efd4f41cf,源文件随包提供。PC 端回放不能证明板上时序。
+src/main.cpp,781,主机 / ESP32-S3,仅自检,62de9820cd5e109a0d3c63a55b3c825df98fe5af4e6171d47755eed5e666fedc,源文件随包提供。PC 端回放不能证明板上时序。
+src/pins24.h,252,主机 / ESP32-S3,仅自检,4217e3f10dd13ca1e0f84d460cb869cd0bd0df8e9d75b6087a33f35b3dd43b23,源文件随包提供。PC 端回放不能证明板上时序。
+src/suite.h,4719,主机 / ESP32-S3,仅自检,d22435f0fa6ca2a78e33131242dbfabbce6933a74ec67f6b1f94c2607b0a779e,源文件随包提供。PC 端回放不能证明板上时序。
+src/watch24.h,4397,主机 / ESP32-S3,仅自检,1c52efe201ad0eff6c4e854f7afebcf429efa4b655b4ec881b13db8315d1e08e,源文件随包提供。PC 端回放不能证明板上时序。

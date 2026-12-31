@@ -1,0 +1,13 @@
+﻿版次,位号,数量,厂家,订货型号,立创编号,功能规格,主表项号,待复核,境内入口,资料,库存交期,采购
+T7,R1,1,国巨,MFP25SBRD52-44K2,C1781439,44k2 0.1% · 25 ppm/K,06,核脚径、成形余量与最小订量,https://item.szlcsc.com/1872229.html,,未核实,未下单
+T7,R2,1,Stackpole,RNMF12BTE10K2,C3426973,10k2 0.1% · 25 ppm/K,06,核脚径、成形余量与最小订量,https://item.szlcsc.com/3992287.html,,未核实,未下单
+T7,R3,1,千志电子,MF1/4W-2.2MΩ±1% T,C127227,2M2 1% · 100 ppm/K,06,核脚径、成形余量与最小订量,https://item.szlcsc.com/138508.html,,未核实,未下单
+T7,R16,1,Vishay,RNC55H4642BSRE5,C3427382,46k4 0.1% · 50 ppm/K,06,核脚径、成形余量与最小订量,https://item.szlcsc.com/3992698.html,,未核实,未下单
+T7,R17,1,Stackpole,RNF14BTE10K0,C2441625,10k 0.1% · 25 ppm/K,06,核脚径、成形余量与最小订量,https://item.szlcsc.com/2533476.html,,未核实,未下单
+T7,R18,1,千志电子,MF1/4W-1MΩ±1% T,C119389,1M 1% · 100 ppm/K,06,核脚径、成形余量与最小订量,https://item.szlcsc.com/120658.html,,未核实,未下单
+T7,Q1 Q2,2,美佳音,MGP060N06L,C49242748,N 沟道 · 60 V · TO-220-3L,10,商品描述有极性冲突。资料页标注 G-D-S。需查实物极性、批次、脚径和动态损耗。,https://item.szlcsc.com/51670454.html,https://datasheet.lcsc.com/datasheet/pdf/36ffdd5df04e5fd38fdda978816bf7c0.pdf?productCode=C49242748,未核实,未下单
+T7,C1 C5,2,松下,EEUFR1V102,C128518,1000 µF · 35 V · P5,12,厂商 100 kHz 阻抗上限 18 mΩ。宽频串阻、纹波和发热待核。,https://item.szlcsc.com/139803.html,https://industrial.panasonic.com/ww/products/pt/aluminum-cap-lead/models/EEUFR1V102,未核实,未下单
+T7,C9 C10 C11 C12 C13 C14 C15 C16 C17,9,风华,0603CG332J500NT,C190576,3.3 nF · 0603 · C0G · 50 V · ±5%,06,背面 A 路对地，三串并联，每串三只。核对分档、厚度、焊盘、寄生、料带数量和整批工艺。,https://item.szlcsc.com/211107.html,,未核实,未下单
+T7,C18 C19 C20 C21 C22 C23 C24 C25 C26,9,风华,0603CG680G500NT,C302040,68 pF · 0603 · C0G · 50 V · ±2%,06,背面 A 路反馈，三串并联，每串三只。核对分档、厚度、焊盘、寄生、料带数量和整批工艺。,https://item.szlcsc.com/287861.html,https://www.fhcomp.com/en/product_info/?prod_code=0603CG680G500NT,未核实,未下单
+T7,C27 C28 C29 C30 C31 C32 C33 C34 C35,9,风华,0603CG102F500NT,C507408,1 nF · 0603 · C0G · 50 V · ±1%,06,背面 B 路对地，三串并联，每串三只。核对分档、厚度、焊盘、寄生、料带数量和整批工艺。,https://item.szlcsc.com/521028.html,,未核实,未下单
+T7,C36 C37 C38 C39 C40 C41 C42 C43 C44,9,风华,AM03CG150J500NT,C20617861,15 pF · 0603 · C0G · 50 V · ±5%,06,背面 B 路反馈，三串并联，每串三只。核对分档、厚度、焊盘、寄生、料带数量和整批工艺。,https://item.szlcsc.com/21992620.html,,未核实,未下单

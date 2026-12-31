@@ -1,0 +1,65 @@
+﻿用例,观测值,期望值,一致
+estop=true,2,2,1
+isolator=false,2,2,1
+powered=false,3,3,1
+busMv=10199,3,3,1
+busMv=14800,3,3,1
+shunt=false,3,3,1
+feedback=false,4,4,1
+retract=true,4,4,1
+ageUs=2001,5,5,1
+ageUs=-1,5,5,1
+airflow=false,6,6,1
+thermal=false,6,6,1
+cabinDeciC=550,6,6,1
+windingDeciC=700,6,6,1
+sinkDeciC=700,6,6,1
+rope=false,7,7,1
+brake=false,7,7,1
+lashUm=71,7,7,1
+lashUm=70,7,7,1
+lashUm=14,7,7,1
+guideMinUm=15,9,9,1
+guideMaxUm=24,9,9,1
+guideMinUm=23,9,9,1
+faceWearNm=2000,9,9,1
+faceWearNm=-1,9,9,1
+offsetUm=40,9,9,1
+offsetUm=-40,9,9,1
+wearProof=false,7,7,1
+trackWearUm=900,7,7,1
+stripWearUm=18,7,7,1
+stripGapUm=76,7,7,1
+nutWearUm=150,7,7,1
+ringWearUm=24,7,7,1
+wormWearUm=10,7,7,1
+trackBonded=false,7,7,1
+cleanRings=false,7,7,1
+dragMicroNm=118495,7,7,1
+dragMicroNm=255001,7,7,1
+weightG=151,8,8,1
+clearanceUm=11499,8,8,1
+shoulderMilliDeg=-1001,8,8,1
+wristUmSec=16757,8,8,1
+cartridge=false,9,9,1
+movingMg=1801,9,9,1
+offsetUm=-41,9,9,1
+forceMn=2299,9,9,1
+widthUm=449,9,9,1
+widthUm=471,9,9,1
+releaseUs=10001,10,10,1
+demag=false,10,10,1
+peakUs=60001,11,11,1
+current=false,11,11,1
+left=true,12,12,1
+retracted=false,12,12,1
+seated=false,12,12,1
+boot with held request,1,1,1
+left drum after proof,2,2,1
+lose retract,12,12,1
+missing tick,13,13,1
+timer wrap,0,0,1
+two drums,12,12,1
+lower limits,0,0,1
+upper limits,0,0,1
+pin reservations,1,1,1

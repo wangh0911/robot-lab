@@ -1,0 +1,6 @@
+﻿中国日期,原厂型号,中国境内入口,轴径mm,标称mNm,取值依据,低端mNm,高端mNm,绳端低N,绳端高N,低端余mNm,高端余mNm,结论,限制,原厂参数,国内渠道
+2026-12-28,欧利晶 OTLP6-500A,欧利晶精密机械（上海）,6.0,49.0,±10% 仅初始公差,44.1,53.9,5.37804878,6.91025641,-10.02,3.82,排除直装,原公差不落在 R6 窗内，另算较低限力能否接住,https://www.origin-shanghai.com/cn/pdf/OTLP-ch.pdf#page=2,https://www.origin-shanghai.com/cn/products4.php
+2026-12-28,TOK TLD4-618-50W-1,上海拓阔或深圳拓基,6.0,49.0,仅取标称,49.0,49.0,5.975609756,6.282051282,-5.12,8.72,排除直装,标称低于 R6 下限,https://cn.torquelimiter-tok-inc.com/products/tld4-618-50w-1/,https://tok-inc.com/cn/about/index.html
+2026-12-28,TOK TLD4-618-60W,上海拓阔或深圳拓基,6.0,58.8,仅取标称,58.8,58.8,7.170731707,7.538461538,4.68,-1.08,排除直装,标称高于上限，不能把公差默认为零,https://cn.torquelimiter-tok-inc.com/products/tld4-618-60w/,https://tok-inc.com/cn/about/index.html
+2026-12-28,TOK TLD4-618-70W-1,上海拓阔或深圳拓基,6.0,68.6,仅取标称,68.6,68.6,8.365853659,8.794871795,14.48,-10.88,排除直装,小轮前不可用，另放阻尼轴时传动效率下界仍受限,https://cn.torquelimiter-tok-inc.com/products/tld4-618-70w-1/,https://tok-inc.com/cn/about/index.html
+2026-12-28,TOK TLEU1-618-40W,上海拓阔或深圳拓基,6.0,40.0,仅取标称,40.0,40.0,4.87804878,5.128205128,-14.12,17.72,排除直装,磁滞系列的此档偏低,https://cn.torquelimiter-tok-inc.com/product-families/,https://tok-inc.com/cn/about/index.html

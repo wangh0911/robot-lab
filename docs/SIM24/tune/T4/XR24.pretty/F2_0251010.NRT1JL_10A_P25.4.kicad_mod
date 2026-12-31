@@ -1,0 +1,7 @@
+(footprint "F2_0251010.NRT1JL_10A_P25.4" (version 20221018) (generator xl650) (layer "F.Cu")
+(attr through_hole)
+(fp_text reference "REF**"(at 12.700 0.000)(layer "F.SilkS")(effects(font(size 0.9 0.75)(thickness 0.14))))
+(fp_text value "0251010.NRT1JL 10A P25.4"(at 0 0)(layer "F.SilkS") hide(effects(font(size 1 1)(thickness 0.15))))
+(pad "1" thru_hole circle(at 0.0000 0.0000)(size 3.35 3.35)(drill 1.4)(layers "*.Cu" "*.Mask"))
+(pad "2" thru_hole circle(at 25.4000 0.0000)(size 3.35 3.35)(drill 1.4)(layers "*.Cu" "*.Mask"))
+)

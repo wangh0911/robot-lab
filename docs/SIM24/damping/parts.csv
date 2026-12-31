@@ -1,0 +1,15 @@
+﻿版次,位号,数量,厂家,订货型号,立创编号,功能规格,主表项号,待复核,境内入口,资料,库存交期,采购
+T4 / T5,R1,1,国巨,MFP25SBRD52-44K2,C1781439,44k2 0.1% · 25 ppm/K,06,核脚径、成形余量与最小订量,https://item.szlcsc.com/1872229.html,,未核实,未下单
+T4 / T5,R2,1,Stackpole,RNMF12BTE10K2,C3426973,10k2 0.1% · 25 ppm/K,06,核脚径、成形余量与最小订量,https://item.szlcsc.com/3992287.html,,未核实,未下单
+T4 / T5,R3,1,千志电子,MF1/4W-2.2MΩ±1% T,C127227,2M2 1% · 100 ppm/K,06,核脚径、成形余量与最小订量,https://item.szlcsc.com/138508.html,,未核实,未下单
+T4 / T5,R16,1,Vishay,RNC55H4642BSRE5,C3427382,46k4 0.1% · 50 ppm/K,06,核脚径、成形余量与最小订量,https://item.szlcsc.com/3992698.html,,未核实,未下单
+T4 / T5,R17,1,Stackpole,RNF14BTE10K0,C2441625,10k 0.1% · 25 ppm/K,06,核脚径、成形余量与最小订量,https://item.szlcsc.com/2533476.html,,未核实,未下单
+T4 / T5,R18,1,千志电子,MF1/4W-1MΩ±1% T,C119389,1M 1% · 100 ppm/K,06,核脚径、成形余量与最小订量,https://item.szlcsc.com/120658.html,,未核实,未下单
+T5,Q1 Q2,2,美佳音,MGP060N06L,C49242748,N 沟道 · 60 V · TO-220-3L,10,商品描述有极性冲突。资料页标注 G-D-S。需查实物极性、批次、脚径和动态损耗。,https://item.szlcsc.com/51670454.html,https://datasheet.lcsc.com/datasheet/pdf/36ffdd5df04e5fd38fdda978816bf7c0.pdf?productCode=C49242748,未核实,未下单
+T5,C1 C5,2,松下,EEUFR1V102,C128518,1000 µF · 35 V · P5,12,厂商 100 kHz 阻抗上限 18 mΩ。宽频串阻、纹波和发热待核。,https://item.szlcsc.com/139803.html,https://industrial.panasonic.com/ww/products/pt/aluminum-cap-lead/models/EEUFR1V102,未核实,未下单
+T5,C9,1,风华,0805CG680J500NT,C1834,68 pF · C0G · 50 V · 5%,06,背面，A 路输出至采样。核寄生、回差和开路。,https://item.szlcsc.com/2186.html,,未核实,未下单
+T5,C10,1,风华,0805CG332J500NT,C190573,3.3 nF · C0G · 50 V · 5%,06,背面，A 路采样对地。核输入电压及短路。,https://item.szlcsc.com/211104.html,,未核实,未下单
+T5,C11,1,风华,0805CG102J500NT,C29925,1 nF · C0G · 50 V · 5%,06,背面，B 路采样对地。核过冲和延迟。,https://item.szlcsc.com/30679.html,,未核实,未下单
+对照,Q1 Q2,2,英飞凌,IRLZ44NPBF,C38774,N 沟道 · 55 V · TO-220AB,10,未装入 T5。栅源额定 ±16 V。检查损耗、瞬态余量、孔径及安装净空。,https://item.szlcsc.com/39757.html,https://www.infineon.com/assets/row/public/documents/24/49/infineon-irlz44n-datasheet-en.pdf,未核实,未下单
+待核,C1 C5,2,南通江海,ECR1VBK102MLL125020,C233100,1000 µF · 35 V · P5,12,只核名义规格和外形，串阻、低温、高频纹波未核，不能按 18 mΩ 代入。,https://item.szlcsc.com/232935.html,,未核实,未下单
+待核,C1 C5,2,艾华,ERR1VM102W20OT,C721226,1000 µF · 35 V · P5,12,只核名义规格和外形，串阻、低温、高频纹波未核，不能按 18 mΩ 代入。,https://item.szlcsc.com/764975.html,,未核实,未下单

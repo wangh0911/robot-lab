@@ -1,0 +1,51 @@
+﻿项号,阶段,图号,内容,数量,证据索引,计价性质,低位元,中位元,高位元,渠道,说明,首选页面
+01,1 控制与保护,E02,乐鑫 N16R8 v1.1,1,MCU MCU11 MCUCN MSHIP,标价,109.52,109.52,135,贸泽中国 / 乐鑫,贸泽 356-ESP32S3DKC1N16R8，单只含税展示价，16 MB Flash、8 MB PSRAM。按 v1.1 版选配，须另核实发版次。,https://www.mouser.cn/zh/ProductDetail/Espressif-Systems/ESP32-S3-DevKitC-1-N16R8?qs=sGAEpiMZZMutXGli8Ay4kP1QnR2Eijw%252Bsm9%252B%2F3qRv88%3D
+02,1 控制与保护,附属,XL22 主板、插座和逻辑外围,1,CNC 595 165,定制,58,95,185,嘉立创 CNC,含2片595、3片165、缓冲、电阻阵列及电平转换，不重复计主控。,https://www.jlc-cnc.com/
+03,1 控制与保护,E03,DRI0041 双路驱动,4,DRI DTECH2,标价,396.0,396.0,456,DFRobot 中国,55×55 mm、32 g。每块两路，四块共八路。需核散热、回灌及刹车方式。,https://www.dfrobot.com.cn/goods-1332.html
+04,1 控制与保护,附属,采样、驱动与电流调理,1,ADC PWM INA,预算,65,118,225,立创商城,ADS1115×3、PCA9685、采样放大与分流、独立保护接口。,https://item.szlcsc.com/38573.html
+05,1 控制与保护,E06,XP24 分配板及元件,1,F5 F3 TV J2,定制,38,65,112,立创商城,含2×5A、2×3A候选熔丝、TVS、电容、5个端子，不含上游保护。,https://item.szlcsc.com/1610079.html
+06,1 控制与保护,E07,XR24 双层2oz板与小料,1,CNC,定制,35,60,125,嘉立创 CNC,含30电阻、2个47μF、4个100nF和安装料。其余位号另列。,https://www.jlc-cnc.com/
+07,1 控制与保护,附属,U1/U3 比较器,2,CTLQ CTL CTLM DGM MSHIP,标价,8.76,8.76,14,得捷中国,单只含税参考，未计运费。,https://www.digikey.cn/zh/products/detail/texas-instruments/LM393P/277045
+08,1 控制与保护,附属,U2/U4 栅极驱动,2,DRVQ DRV DGM,标价,33.42,33.42,43,得捷中国,单只含税参考，国内商城有型号入口。,https://www.digikey.cn/zh/products/detail/microchip-technology/TC4420CPA/267369
+09,1 控制与保护,附属,D1/D6 轴向肖特基,2,FLY SMCN SMCD DGM,标价,12.9,12.9,18,得捷中国,10 A 100 V 轴向。可向桑德斯南京核实。排除同名C36499371贴片。P15和引线直径须核实。,https://www.digikey.cn/zh/products/detail/smc-diode-solutions/SB10100/21705466
+10,1 控制与保护,附属,Q1/Q2 MOSFET,2,SW MTECH,预算,8,16,36,立创商城,TO-220AB，G-D-S，散热片接漏极。低门压、SOA和温升待核。,https://item.szlcsc.com/2938.html
+11,1 控制与保护,附属,Z1/Z2 基准,2,REF TTECH,预算,2,4,12,立创商城,XR24 Z1、Z2。TO-92，按1 REF、2 A、3 K，2.54成形孔距须验。,https://item.szlcsc.com/1666381.html
+12,1 控制与保护,附属,XR24 保险丝与电容、二极管、端子,1,F10 CAP SCH ZD J2 J4 TV,预算,35,63,115,立创商城,两路供电和诊断，含板上两只TVS及4个驱动端本地TVS。,https://item.szlcsc.com/3728045.html
+13,1 控制与保护,E08 E09,泄放电阻与均热板,2,RX RXD T70,定制,26,55,100,奥创电子,两只电阻、两只热触点、一块E09及绝缘导热辅料。,https://www.aotrou.com/product/pro-detail-534.html
+14,1 控制与保护,附属,急停、预充与总电保护,1,EST K1 PRE BLD INA,预算,90,158,322,正泰选型中心,含双主触点、预充、泄放、灭弧、熔断、启动许可、诊断与掉电锁止，需独立硬件验证。,https://www.chint.cn/series/NP2
+15,1 控制与保护,E01,受保护成品电池与匹配充电器,1,BAT,定制,195,275,490,东莞钜大 / 成组定制,57.72 Wh 为目标。申明可用电流、过流与回灌策略、合规文件、650g上限和匹配充电器后再评估。,https://cn.large.net/lithium-ion-battery/list-119/
+16,1 控制与保护,E04,两路稳压与滤波,1,BUCK UBEC,预算,60,99,190,DFRobot 中国,含两块DFR1015共50元及散热、滤波、保护和支架。逻辑与舵机分轨。,https://www.dfrobot.com.cn/goods-3551.html
+17,2 双履带,T07 T11,FIT0403 底盘电机,2,FIT,标价,238.0,238.0,280,DFRobot 中国,122 rpm 空载，205 g。38 kgf·cm 是堵转值，0.88 N·m 连续能力未证实。,https://www.dfrobot.com.cn/goods-1064.html
+18,2 双履带,P01 P02 P03 P04 P05 P08 P09,铝板、侧梁与两侧承力件,1,CNC,定制,175,335,870,嘉立创 CNC,按套拼板并共夹具，薄壁与双面铣单列复核。,https://www.jlc-cnc.com/
+19,2 双履带,P07 P10 P11 P12 P13 H13 H14,立柱、隔柱、后跨梁与端塞,1,CNC,定制,76,148,305,嘉立创 CNC,含两根后柱端部加工、H13 与两件 H14。较旧结构加计18 / 40 / 85元。,https://www.jlc-cnc.com/
+20,2 双履带,T01 T02 T03,POM轮坯、减重车削及74齿圈,1,GEAR CNC,定制,135,248,660,格扬传动 / 定制能力,含2驱动轮、2导轮、6支重轮。74齿配合图仍待与带厂确认。,https://www.geyontech.com/zh/custom-gear-manufacturing/
+21,2 双履带,T04 T05 T06 T09 T10 T12 T13,轮轴、张紧、隔套及联轴器,1,CNC,定制,87,149,320,嘉立创 CNC,仅标国产加工能力，未上传图纸、未取得报价。,https://www.jlc-cnc.com/
+22,2 双履带,T08 T14,1050-5M-50 加覆履带总成,2,BELT,定制,170,326,720,慈溪永动,带芯与105槽覆层按两条整件计，单件开模费不确定。,https://www.cxyongdong.com/list_23/134.html
+23,3 双臂防坠,S08 S11,FIT0403 肩驱动电机,2,FIT,标价,238.0,238.0,280,DFRobot 中国,122 rpm 空载，205 g。38 kgf·cm 是堵转值，0.88 N·m 连续能力未证实。,https://www.dfrobot.com.cn/goods-1064.html
+24,3 双臂防坠,W05 G10,新永泰 N20 210:1,4,N20 NOLD,询价,72,120,188,深圳新永泰,两卷扬、两夹爪。低压采用210:1候选。298:1为对照，另核轴长与编码器。,https://www.xytmotors.com/zh_cn/bianmaqi/155.html
+25,3 双臂防坠,S03,6900-2RS,4,B69 B69I,询价,20,36,100,江苏厂商产品目录,四只，核游隙、径向承载与配合。进口备选另列。,https://jssjdbearing.com/product-series.php?id=9
+26,3 双臂防坠,B03 S14,688-2RS,8,B68,询价,25,52,135,高可智选国内目录,选钢球密封型，S14 和 B03 共8只。禁用聚合物同尺寸件代入。,https://www.caloc.cn/product/B01/01/001/688-2RS.html
+27,3 双臂防坠,S05 S06 S07 S10 S13,单头蜗杆、轮缘、轮芯和联轴器,2,WORM GEAR,定制,148,326,830,浙江台玖 / 定制能力,m0.8 钢杆与青铜轮配对，含两套，未取得配磨报价。,https://essor-cn.com/product/worm-gear-and-worm-24.html
+28,3 双臂防坠,S18 S19 S20 S21 S22 S23 S25 S26 S27,常压摩擦组、顶座、调整与轴承,2,DISC SPR CNC,定制,72,164,375,祥龙制动材料能力,含4摩擦环、两套拉栓及轴向承载件，需校准夹具。,https://gb.hsxlbrake.com/technology.html
+29,3 双臂防坠,B02,瑞迪失电制动器,2,B02 B02D,询价,250,480,1050,成都瑞迪智驱,两只总额为风险占位，不代表厂家售价。,https://www.reachgroup.cn/ProductList/info.aspx?itemid=217
+30,3 双臂防坠,B01 B04 B05 B06 B07 B08 B09 B10,制动齿轮、双支承、轮毂总成,2,GEAR CNC,定制,107,205,475,格扬传动 / 定制能力,节圆14.4/51.2，齿宽8，需出齿根、材质、齿形公差及键槽图。,https://www.geyontech.com/zh/custom-gear-manufacturing/
+31,3 双臂防坠,E10,升压、双闸节能及退爪电流调节,1,BOOST DRV110 DRV110Q MSHIP QH QL DCOIL ZCOIL VERIFY,待核,125.8,208.8,464,立创商城,两侧峰值互斥，需核原厂控制器、退磁实测及硬线许可。明细已含于本项。,https://item.szlcsc.com/7689980.html
+32,3 双臂防坠,S01 S02 S04 S09 S12 S15 S16 S17 S24 A01 A02 A03,铝臂、法兰、肩轴与支承,1,CNC,定制,90,198,460,嘉立创 CNC,仅标国产加工能力，未上传图纸、未取得报价。,https://www.jlc-cnc.com/
+33,3 双臂防坠,K01 K02 K03 K04 K05 K06 K07 K08,键条、配磨与合钻销,1,KEY CNC,定制,18,48,145,米思米中国,3×3和2×2，按K01～K07定长和研配，短键须定制。,https://www.misumi.com.cn/pr/vf/2021/07/pingjian/
+34,3 双臂防坠,W01 W02 W03 W04,四级薄壁导管、主绳与卷筒滑轮,2,CNC,定制,88,169,370,嘉立创 CNC,仅标国产加工能力，未上传图纸、未取得报价。,https://www.jlc-cnc.com/
+35,3 双臂防坠,W11 W12 W13 W21 W22 W23,可换导带、选配背衬,12,SHIM,定制,18,39,110,米思米中国,共12段，含首次选配，不含后续维修。,https://techinfo.misumi.com.cn/faq/detail/4499/
+36,3 双臂防坠,W31 W32 W33 W34 W35 W36 W37 W38 W39 W40 W41 W42,止跌轮、绳仓、W35-C与W38-C配套,2,CNC LIFT ROPE DT4 40CR CUCN E180 E180D COILSPR LEESPR VERIFY,定制,198,502,1332,嘉立创 CNC,48槽小轮、绳端头、退爪器为定制候选。按左右两套计，无供应商承诺。,https://www.jlc-cnc.com/
+37,3 双臂防坠,G01 G02 G03 G04 G05 G06 G07 G08 G09 G11L G11R G12,夹爪、丝杠、导杆、丝母和销,2,CNC,定制,131,242,540,嘉立创 CNC,仅标国产加工能力，未上传图纸、未取得报价。,https://www.jlc-cnc.com/
+38,3 双臂防坠,附属,位置、力与止跌反馈,1,FSR MAG MICRO VERIFY,待核,165,248,480,DFRobot 中国,含4片SEN0616共128元。磁角、两侧限位和退爪回读另留预算，未含安全认证。,https://www.dfrobot.com.cn/goods-4015.html
+39,4 全屋感知,H11,SEN0547 雷达套件，核实发货版,1,LAS LASCN LASD STLD ZH,标价,549.0,549.0,650,DFRobot 中国,按国内套件整套计价。核实发货批次。商品标题LD19，但配送清单写STL-19P。必须核实实发规格及安装孔。,https://www.dfrobot.com.cn/goods-3566.html
+40,4 全屋感知,H08,联网相机板和相机,1,CAM,标价,129.0,129.0,150,DFRobot 中国,独立联网相机板，保留 ESP32 主控。到货摄像头型号、镜头和排线长度需确认。,https://www.dfrobot.com.cn/goods-3681.html
+41,4 全屋感知,附属,双轴反馈舵机,2,SER,标价,176.0,176.0,206,DFRobot 中国,水平与俯仰各1。需另验回差、堵转、额定轨电压及支座。,https://www.dfrobot.com.cn/goods-1587.html
+42,4 全屋感知,附属,离线语音及板载音频,1,VOICE,标价,105.0,105.0,132,DFRobot 中国,离线词条和自学习，不能替代物理急停及人工复位。,https://www.dfrobot.com.cn/goods-3673.html
+43,4 全屋感知,附属,前后测距,2,TOF,标价,198.0,198.0,225,DFRobot 中国,前后两只，各自XSHUT分配地址，环境光和近地盲区待测。,https://www.dfrobot.com.cn/goods-1643.html
+44,4 全屋感知,附属,六轴IMU,1,IMU,标价,49.0,49.0,66,DFRobot 中国,六轴IMU，姿态与电源噪声待测。,https://www.dfrobot.com.cn/goods-4330.html
+45,4 全屋感知,H06 H07,表情灯、面窗及扩音,1,LED AMP CNC,预算,26,55,140,立创商城,表情面板，需限亮度并验证 5 V 逻辑电平及总耗流。,https://item.szlcsc.com/55827425.html
+46,5 联装检验,H01 H02 H03 H04 H05 H09 H10 H12 C01 C02 C03 C04 C06 C07 C08 E05,头壳、盖板、拉手与连接,1,CNC,定制,88,168,435,嘉立创 CNC,含ABS和PA-CF，低位按自有打印设备。,https://www.jlc-cnc.com/
+47,5 联装检验,C05,6015风扇、护网与导热绝缘,1,FAN,询价,32,59,119,健策产品页,60×60×15、标称13.7 CFM。须复核接插件、低压启动和装罩风量，不能以自由风量代入。,https://jence.cn/cn/product/product-85-148.html
+48,5 联装检验,附属,动力线、柔性线束与插接件,1,CABLE J4 ZH,预算,95,167,335,易格斯中国,含护套、压接和线夹，不含已计入各板的固定端座。,https://www.igus.cn/zh-CN/product/CF240
+49,5 联装检验,F01 F02 F03 F04 F05 F06 F07 F08,紧固件、锁止、耗材,1,CNC,预算,45,81,172,嘉立创 CNC,仅标国产加工能力，未上传图纸、未取得报价。,https://www.jlc-cnc.com/
+50,5 联装检验,附属,分批运费、损耗及复核工装,1,VERIFY,预算,65,170,420,待复核,未含税费差、人工、专机工装、认证和外部测试。,

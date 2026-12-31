@@ -32,7 +32,7 @@ export function classify(input) {
     score: 1 / logits.reduce((s, a) => s + Math.exp(a - high), 0),
   }
 }
-export function detect(rgb, depth, w, h, f, pose) {
+export function detect(rgb, depth, w, h, f, pose, rectangle = null) {
   const { x, y, yaw, tilt } = pose
   const u = Math.cos(yaw),
     v = Math.sin(yaw),
@@ -142,6 +142,19 @@ export function detect(rgb, depth, w, h, f, pose) {
               ? '黄'
               : null
     if (kind === '其他' || score < 0.82 || (!color && kind === '方块')) continue
+    // SIM 24 requests only the visible top plane of a box. Never pass a body or mesh downstream.
+    let measured
+    if (rectangle && kind === '盒' && pose.tilt < -.68) {
+      const cloud = []
+      for (let j = 0; j < n; j++) {
+        const a = queue[j]
+        if (peak - heights[a] > .0015) continue
+        const z = depth[a], right = ((a % w + .5 - w / 2) * z) / f
+        const front = z * (c - s * (h / 2 - Math.floor(a / w) - .5) / f)
+        cloud.push([x + front * u + right * v, y + front * v - right * u])
+      }
+      measured = rectangle(cloud)
+    }
     hits.push({
       key: kind === '方块' ? color : kind,
       kind,
@@ -152,6 +165,7 @@ export function detect(rgb, depth, w, h, f, pose) {
       dx,
       dy,
       peak,
+      ...(measured ? { measured } : {}),
       rect: [lo, top, hi - lo + 1, bottom - top + 1],
     })
   }

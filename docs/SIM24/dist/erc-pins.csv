@@ -1,0 +1,23 @@
+﻿位号,针,功能,本页网络,ERC类型,模型前提
+J1,1,P1,K1_OUT,power_out,外部受控供电和回流
+J1,2,P2,PGND,power_out,外部受控供电和回流
+D1,1,K,K1_OUT,passive,被动、连接或分立端点。ERC 不验证物理额定值
+D1,2,A,PGND,passive,被动、连接或分立端点。ERC 不验证物理额定值
+C1,1,P1,K1_OUT,passive,被动、连接或分立端点。ERC 不验证物理额定值
+C1,2,P2,PGND,passive,被动、连接或分立端点。ERC 不验证物理额定值
+F1,1,IN,K1_OUT,passive,被动、连接或分立端点。ERC 不验证物理额定值
+F1,2,OUT,D1_TRACK,passive,被动、连接或分立端点。ERC 不验证物理额定值
+J2,1,P1,D1_TRACK,power_in,负载接口，含熔丝后的供电
+J2,2,P2,PGND,power_in,负载接口，含熔丝后的供电
+F2,1,IN,K1_OUT,passive,被动、连接或分立端点。ERC 不验证物理额定值
+F2,2,OUT,D2_ARM,passive,被动、连接或分立端点。ERC 不验证物理额定值
+J3,1,P1,D2_ARM,power_in,负载接口，含熔丝后的供电
+J3,2,P2,PGND,power_in,负载接口，含熔丝后的供电
+F3,1,IN,K1_OUT,passive,被动、连接或分立端点。ERC 不验证物理额定值
+F3,2,OUT,D34_TOOL,passive,被动、连接或分立端点。ERC 不验证物理额定值
+J4,1,P1,D34_TOOL,power_in,负载接口，含熔丝后的供电
+J4,2,P2,PGND,power_in,负载接口，含熔丝后的供电
+F4,1,IN,K1_OUT,passive,被动、连接或分立端点。ERC 不验证物理额定值
+F4,2,OUT,AUX_BRAKE,passive,被动、连接或分立端点。ERC 不验证物理额定值
+J5,1,P1,AUX_BRAKE,power_in,负载接口，含熔丝后的供电
+J5,2,P2,PGND,power_in,负载接口，含熔丝后的供电

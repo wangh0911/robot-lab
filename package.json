@@ -1,0 +1,16 @@
+{
+  "name": "xiaoli-rover-lab",
+  "version": "2.4.0",
+  "private": true,
+  "scripts": {
+    "test": "node --test tests/lab24.test.mjs tests/lab23.test.mjs tests/lab22.test.mjs tests/lab21.test.mjs tests/lab20.test.mjs tests/lab19.test.mjs tests/lab18.test.mjs tests/review17.test.mjs tests/rig16.test.mjs tests/assembly15.test.mjs tests/courier14.test.mjs tests/house13.test.mjs tests/motion12.test.mjs tests/drive11.test.mjs tests/robot.test.mjs tests/physics.test.mjs tests/delivery.test.mjs tests/slam.test.mjs tests/hardware.test.mjs tests/controller.test.mjs",
+    "test:browser": "node tests/browser.mjs && node tests/workshop.mjs && node tests/drive11-ui.mjs && node tests/motion12-ui.mjs && node tests/home13-ui.mjs && node tests/dispatch14-ui.mjs && node tests/assembly15-ui.mjs && node tests/test16-ui.mjs && node tests/review17-ui.mjs && node tests/lab18-ui.mjs && node tests/lab19-ui.mjs && node tests/lab20-ui.mjs && node tests/lab21-ui.mjs && node tests/lab22-ui.mjs && node tests/lab23-ui.mjs && node tests/lab24-ui.mjs"
+  },
+  "devDependencies": {
+    "playwright-core": "1.66.1",
+    "prettier": "3.5.3"
+  },
+  "dependencies": {
+    "@dimforge/rapier3d-compat": "0.19.3"
+  }
+}

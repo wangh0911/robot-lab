@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#112f36">
+<title>小砾 · SIM 24 耐久验证台</title>
+<link rel="icon" href="data:,"><link rel="stylesheet" href="lab24.css">
+</head>
+<body>
+<header><div class="bar wrap">
+  <a href="/" class="brand"><svg aria-hidden="true" viewBox="0 0 36 36" width="35" height="35"><path fill="#e6b15d" d="M3 10 14 3h11l8 10-2 13-10 7H10L3 26Z"/><rect x="7" y="11" width="22" height="12" rx="5" fill="#102e34"/><circle cx="13" cy="17" r="2.8" fill="#bff8e9"/><circle cx="23" cy="17" r="2.8" fill="#bff8e9"/><path d="M15 26q3 3 6 0" stroke="#102e34" fill="none" stroke-width="1.7" stroke-linecap="round"/></svg>小砾 <span>SIM 24</span></a>
+  <div class="topnav"><a href="lab23.html">SIM 23</a><a href="home24.html?variant=R6">全屋导航 ↗</a><a href="dispatch24.html?variant=R6" class="mainlink">视觉配送 ↗</a></div>
+</div></header>
+<main class="wrap">
+  <div class="intro"><div><div class="sub">XL–650　 /　 <b id="revision">24D-R6</b>　 <span id="version">正在载入</span></div>
+  <h1>整机耐久验证台</h1></div>
+  <div class="warning">仅限软件评审　·　未放行制造</div></div>
+  <nav id="tabs" aria-label="验证项目"></nav>
+  <div class="workspace">
+    <section class="stage">
+      <div class="stagehead"><span id="chartName"></span><span id="chartMeta"></span></div>
+      <div class="display" id="display"><canvas aria-label="可拖动旋转的三维装配体" id="cad" tabindex="0"></canvas><div id="plot"></div><div id="hud"></div></div>
+      <div class="caption"><span id="caption"></span><button type="button" id="detailView" hidden aria-controls="plot" aria-pressed="false">放大图表</button><button id="homeView" type="button">还原视角</button></div>
+    </section>
+    <aside id="detail">
+      <div id="eyebrow"></div><div id="variants" role="group" aria-label="版本对照" hidden></div><h2 id="title"></h2>
+      <div id="controls"></div><div id="metrics"></div>
+      <div id="result" aria-live="polite"></div><div id="note"></div>
+      <div id="jumps" hidden><span id="pluslinks" hidden><a href="#p3">P3 整机</a><a href="#gripP3">夹爪导杆</a><a href="#limiter">限矩器剖面</a><a href="#bearingFit">支承漂移</a><a href="#p3fall">断电防坠</a><a href="#tubefe">管壁应力</a><a href="#tubefit">孔轴公差</a><a href="#p3guard">联锁注入</a><a href="#p3buy">P3 核价</a><a href="#pickup">抓取复测</a><a href="#slip31">盒子滑移</a><a href="#p31power">44 单电耗</a><a href="#p31wear">滑孔复检</a><a href="#p3route">P3 配送</a><a href="#p3life">磨耗</a><a href="#p3energy">电量</a></span><a href="#br12">R6 整机</a><a href="#restoreD">防坠复核</a><a href="#playD">绳路空程</a><a href="#elastic">组合防坠</a><a href="#clampD">阻尼限力</a><a href="#buyD">预算</a><a href="#vendorD">国内仓与进口</a><a href="#routeR6">R6 配送</a><a href="#energyD">续航</a><a href="#usageD">分臂寿命</a><a href="#sourcing">零件复核</a><a href="#loom">三维走线</a><a href="#wirecost">配束成本</a><a href="#pulses">回灌对照</a><a href="#returns">回线故障</a><a href="#t8">T8 漏报复核</a><a href="#t9">T9 就地耗能</a></div>
+    </aside>
+  </div>
+  <section class="evidence"><div class="tablehead"><h2 id="tableName">证据记录</h2><span id="count"></span><div class="actions"><label><input type="search" id="search" placeholder="过滤当前记录" aria-label="过滤当前记录"></label><button id="download">导出 CSV ↓</button></div></div>
+  <div class="scroll" tabindex="0"><table><thead id="th"></thead><tbody id="tb"></tbody></table></div></section>
+  <footer><span>小砾研发实验室　 /　 计算结果需实物标定</span><span>本机运行　·　不连接实际驱动器</span></footer>
+</main>
+<noscript>需要启用 JavaScript。请用项目自带的本地服务打开。</noscript>
+<script type="module" src="lab24.mjs"></script></body></html>

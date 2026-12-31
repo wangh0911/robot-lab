@@ -1,4 +1,4 @@
 @echo off
 cd /d "%~dp0"
-python StartDesk.py
-pause
+python -X utf8 StartDesk.py %*
+if errorlevel 1 pause

@@ -1,0 +1,65 @@
+﻿编号,阶段,部位,内容,数量,低元,工作元,高元,依据,关联,入口
+01,1 控制与保护,E02,乐鑫 N16R8 v1.1,1,109.52,109.52,135,标价,MCU MCU11 MCUCN MSHIP,https://www.mouser.cn/zh/ProductDetail/Espressif-Systems/ESP32-S3-DevKitC-1-N16R8?qs=sGAEpiMZZMutXGli8Ay4kP1QnR2Eijw%252Bsm9%252B%2F3qRv88%3D
+02,1 控制与保护,附属,XL22 主板、插座和逻辑外围,1,58,95,185,定制,CNC 595 165,https://www.jlc-cnc.com/
+03,1 控制与保护,E03,DRI0041 双路驱动,4,396.0,396.0,456,标价,DRI DTECH2,https://www.dfrobot.com.cn/goods-1332.html
+04,1 控制与保护,附属,采样、驱动与电流调理,1,65,118,225,预算,ADC PWM INA,https://item.szlcsc.com/38573.html
+05,1 控制与保护,E06,XP24 分配板及元件,1,38,65,112,定制,F5 F3 TV J2,https://item.szlcsc.com/1610079.html
+06,1 控制与保护,E07,XR24 双层2oz板与小料,1,35,60,125,定制,CNC,https://www.jlc-cnc.com/
+07,1 控制与保护,附属,U1/U3 比较器,2,8.76,8.76,14,标价,CTLQ CTL CTLM DGM MSHIP,https://www.digikey.cn/zh/products/detail/texas-instruments/LM393P/277045
+08,1 控制与保护,附属,U2/U4 栅极驱动,2,33.42,33.42,43,标价,DRVQ DRV DGM,https://www.digikey.cn/zh/products/detail/microchip-technology/TC4420CPA/267369
+09,1 控制与保护,附属,D1/D6 轴向肖特基,2,12.9,12.9,18,标价,FLY SMCN SMCD DGM,https://www.digikey.cn/zh/products/detail/smc-diode-solutions/SB10100/21705466
+10,1 控制与保护,附属,Q1/Q2 MOSFET,2,8,16,36,预算,SW MTECH,https://item.szlcsc.com/2938.html
+11,1 控制与保护,附属,Z1/Z2 基准,2,2,4,12,预算,REF TTECH,https://item.szlcsc.com/1666381.html
+12,1 控制与保护,附属,XR24 保险丝与电容、二极管、端子,1,35,63,115,预算,F10 CAP SCH ZD J2 J4 TV,https://item.szlcsc.com/3728045.html
+13,1 控制与保护,E08 E09,泄放电阻与均热板,2,26,55,100,定制,RX RXD T70,https://www.aotrou.com/product/pro-detail-534.html
+14,1 控制与保护,附属,急停、预充与总电保护,1,90,158,322,预算,EST K1 PRE BLD INA,https://www.chint.cn/series/NP2
+15,1 控制与保护,E01,受保护成品电池与匹配充电器,1,195,275,490,定制,BAT,https://cn.large.net/lithium-ion-battery/list-119/
+16,1 控制与保护,E04,两路稳压与滤波,1,60,99,190,预算,BUCK UBEC,https://www.dfrobot.com.cn/goods-3551.html
+17,2 双履带,T07 T11,FIT0403 底盘电机,2,238.0,238.0,280,标价,FIT,https://www.dfrobot.com.cn/goods-1064.html
+18,2 双履带,P01 P02 P03 P04 P05 P08 P09,铝板、侧梁与两侧承力件,1,175,335,870,定制,CNC,https://www.jlc-cnc.com/
+19,2 双履带,P07 P10 P11 P12 P13 H13 H14,立柱、隔柱、后跨梁与端塞,1,76,148,305,定制,CNC,https://www.jlc-cnc.com/
+20,2 双履带,T01 T02 T03,POM轮坯、减重车削及74齿圈,1,135,248,660,定制,GEAR CNC,https://www.geyontech.com/zh/custom-gear-manufacturing/
+21,2 双履带,T04 T05 T06 T09 T10 T12 T13,轮轴、张紧、隔套及联轴器,1,87,149,320,定制,CNC,https://www.jlc-cnc.com/
+22,2 双履带,T08 T14,1050-5M-50 加覆履带总成,2,170,326,720,定制,BELT,https://www.cxyongdong.com/list_23/134.html
+23,3 双臂防坠,S08 S11,FIT0403 肩驱动电机,2,238.0,238.0,280,标价,FIT,https://www.dfrobot.com.cn/goods-1064.html
+24,3 双臂防坠,W05 G10,新永泰 210:1 两只与 298:1 两只,4,72,120,188,询价,P08 P09,https://www.xytmotors.com/zh_cn/bianmaqi/155.html
+25,3 双臂防坠,S03,HRB 61901-2RS1,4,8.48,8.48,8.48,按页面单耗，拆售待核,A01,https://www.caloc.cn/product/B01/03/001/6901-2RS.html
+26,3 双臂防坠,B03 / S14,GKRW 688-2RS,8,20.00,20.00,20.00,按页面单耗，拆售待核,A06,https://www.caloc.cn/product/B01/01/001/688-2RS.html
+27,3 双臂防坠,S05 S06 S07 S10 S13,单头蜗杆、轮缘、轮芯和联轴器 · 轮缘与轮芯改配钻 Ø3,2,148,326,830,定制,WORM GEAR,https://essor-cn.com/product/worm-gear-and-worm-24.html
+28,3 双臂防坠,S18 S19 S20 S21 S22 S23 S25 S26 S27,常压摩擦组、顶座、调整与轴承,2,72,164,375,定制,DISC SPR CNC,https://gb.hsxlbrake.com/technology.html
+29,3 双臂防坠,B02,瑞迪失电制动器,2,250,480,1050,询价,B02 B02D,https://www.reachgroup.cn/ProductList/info.aspx?itemid=217
+30,3 双臂防坠,B01 B04 B05 B06 B07 B08 B09 B10,制动齿轮、双支承、轮毂总成,2,107,205,475,定制,GEAR CNC,https://www.geyontech.com/zh/custom-gear-manufacturing/
+31,3 双臂防坠,E10,升压、双闸节能及退爪电流调节,1,125.8,208.8,464,待核,BOOST DRV110 DRV110Q MSHIP QH QL DCOIL ZCOIL VERIFY,https://item.szlcsc.com/7689980.html
+32,3 双臂防坠,S01 S02 S04 S09 S12 S15 S16 S17 S24 A01 A02 A03,铝臂、法兰、肩轴与支承 · 12 mm 开槽轴及双窗改型,1,90,198,460,定制,CNC,https://www.jlc-cnc.com/
+33,3 双臂防坠,K01 K02 K03 K04 K05 K06 K07 K08,键条、配磨与合钻销 · 改匹配键、K08,1,18,48,145,定制,KEY CNC,https://www.misumi.com.cn/pr/vf/2021/07/pingjian/
+34,3 双臂防坠,W01 W02 W03 W04,四级薄壁导管、主绳与卷筒滑轮,2,88,169,370,定制,CNC,https://www.jlc-cnc.com/
+35,3 双臂防坠,W11 W12 W13 W21 W22 W23,可换导带、选配背衬,12,18,39,110,定制,SHIM,https://techinfo.misumi.com.cn/faq/detail/4499/
+36,3 双臂防坠,W31 W32 W33 W34 W35 W36 W37 W38 W39 W40 W41 W42,止跌轮、绳仓、W35-C与W38-C配套 · 新增 D 传力接口,2,198,502,1332,定制,CNC LIFT ROPE DT4 40CR CUCN E180 E180D COILSPR LEESPR VERIFY,https://www.jlc-cnc.com/
+37,3 双臂防坠,G01 G02 G03 G04 G05 G06 G07 G08 G09 G11L G11R G12,夹爪、丝杠、导杆、丝母和销,2,131,242,540,定制,CNC,https://www.jlc-cnc.com/
+38,3 双臂防坠,附属,位置、夹力和止跌反馈含四片 SEN0616,1,165,248,480,待核,P10 MAG MICRO VERIFY,https://www.dfrobot.com.cn/goods-4015.html
+39,4 全屋感知,H11,SEN0547 雷达套件，核实发货版,1,549.0,549.0,650,标价,LAS LASCN LASD STLD ZH,https://www.dfrobot.com.cn/goods-3566.html
+40,4 全屋感知,H08,联网相机板和相机,1,129.0,129.0,150,标价,CAM,https://www.dfrobot.com.cn/goods-3681.html
+41,4 全屋感知,附属,双轴反馈舵机,2,176.0,176.0,206,标价,SER,https://www.dfrobot.com.cn/goods-1587.html
+42,4 全屋感知,附属,离线语音及板载音频,1,105.0,105.0,132,标价,VOICE,https://www.dfrobot.com.cn/goods-3673.html
+43,4 全屋感知,附属,前后测距,2,198.0,198.0,225,标价,TOF,https://www.dfrobot.com.cn/goods-1643.html
+44,4 全屋感知,附属,六轴IMU,1,49.0,49.0,66,标价,IMU,https://www.dfrobot.com.cn/goods-4330.html
+45,4 全屋感知,H06 H07,表情灯、面窗及扩音 · PC 窗,1,26,55,140,预算,LED AMP CNC,https://item.szlcsc.com/55827425.html
+46,5 联装检验,H01 H02 H03 H04 H05 H09 H10 H12 C01 C02 C03 C04 C06 C07 C08 E05,头壳、盖板、拉手与连接 · 新 ABS 薄壳,1,88,168,435,定制,CNC,https://www.jlc-cnc.com/
+47,5 联装检验,C05,6015风扇、护网与导热绝缘,1,32,59,119,询价,FAN,https://jence.cn/cn/product/product-85-148.html
+48,5 联装检验,附属,动力线、柔性线束与插接件,1,95,167,335,预算,CABLE J4 ZH,https://www.igus.cn/zh-CN/product/CF240
+49,5 联装检验,F01 F02 F03 F04 F05 F06 F07 F08,紧固件、锁止、耗材 · 基线紧固预留,1,45,81,172,预算,CNC,https://www.jlc-cnc.com/
+50,5 联装检验,附属,分批运费、损耗及复核工装,1,65,170,420,预算,VERIFY,
+A08,3 双臂防坠,RC1,奥峰 MWV909 · GB 894.1 A型 Φ12,12,1.65,1.65,1.65,四舍五入摊至本机,A08,https://www.ehsy.com/category-51216
+A09,3 双臂防坠,BRM,鹏驰 EG MWV320 · DIN 912 M3×18,6,0.95,0.95,0.95,四舍五入摊至本机,A09,https://www.ehsy.com/product-MWV320
+A10,3 双臂防坠,RM2,鹏驰 EG MWV295 · DIN 912 M2×6,12,2.89,2.89,2.89,四舍五入摊至本机,A10,https://www.ehsy.com/product-MWV295
+A11,3 双臂防坠,RS3,鹏驰 EG MWV344 · DIN 912 M4×55,4,3.87,3.87,3.87,四舍五入摊至本机,A11,https://www.ehsy.com/category-50933?f=%7B%22brandId%22%3A%5B%228310%22%5D%7D&p=5
+E1,改型增量,32/33,S04-G 深孔、六槽、压盖与轴套增量,1,45,128,300,工程预留,A22–24，量测工序含在本项，不重复计键坯,
+E2,改型增量,32,A01 双窗、RS1 座、RS2 垫与备用垫,1,30,85,220,工程预留,A21，两臂合计,
+E3,改型增量,新增,两组 TD62 与 OTLP6-500A 共用预留,1,80,240,640,工程预留,A15 P01,https://www.origin-shanghai.com/cn/products4.php
+E4,改型增量,36,小齿轮、支架、两销、轴改造与接合,1,35,118,310,工程预留,A27–29，含未标价的紧固件及复验,
+E5,改型增量,45/46,ABS、PC 与轴套的薄壳试做差额,1,0,26,110,工程预留,A19–20，原面窗和头壳预算保留,
+E6,改型增量,8–15,双侧诊断、采样和配线改动预留,1,28,76,210,工程预留,独立回流诊断只作改板预研，未生成正式物料号,
+E7,改型增量,49,RS4 螺母及肩端补充小料,1,2,9,28,工程预留,含未定规格的螺母，已核整包项另列,
+P31,P3 增量,LC5,GKRW SS6702-2RS,2,15,15,15,展示含税价,P02,https://www.caloc.cn/product/B01/01/002/SS6702-2RS.html
+P32,P3 增量,LJ1 LJ2 LC6 LC7,支承座、铜套及外段套管增量,1,30,90,230,工程预留,P04,https://www.jlc-cnc.com/
+P33,P3 增量,G03 G04 G06 G07,管料配磨、开槽及盲孔增量,1,18,64,188,工程预留,P05 P06,https://www.hxrdj.com/news/qiyexinwen/702.html

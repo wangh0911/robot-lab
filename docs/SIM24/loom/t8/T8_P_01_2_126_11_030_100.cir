@@ -1,0 +1,257 @@
+XR24 T8 virtual only T8_P_01_2_126_11_030_100
+.options method=gear reltol=0.0002 abstol=1n vntol=5u itl4=500
+.model DX D(Is=2u N=1.08 Rs=.020 Cjo=100p)
+.model DN D(Is=.1u N=1.3 Rs=.05)
+.model K SW(Ron=.025 Roff=1e8 Vt=.5 Vh=.08)
+.model Q SW(Ron=0.023 Roff=1e7 Vt=3.8 Vh=.2)
+.model OC SW(Ron=160 Roff=1e8 Vt=0 Vh=.00005)
+Vpack bat 0 12.6
+Vctrl ct 0 1
+SK star bat ct 0 K
+Ibrake 0 inj 0
+Vamp inj star 0
+Rboard star c0 .12
+Cboard c0 0 100u
+Bclip star 0 I=max(0,(v(star)-16.8)/.11)
+Rbleed1 star 0 3.9k
+Rbleed2 star 0 3.9k
+Rdrv star drv 0.025
+Cdrv drv 0 100u
+Blocal drv 0 I=max(0,(v(drv)-1000000.0)/.11)
+Rleak drv 0 47k
+Vstuck force 0 PWL(0 0 1.5m 0 1.501m 11)
+* Branch A | independent supply, feedback, switching and load
+Ccma gnda 0 40p
+Rmaina gnda nega 0.047335799
+Lmaina nega sra 0.75u
+Rsensea gnda sensea .025
+Lsensea sensea rxa .10u
+Rbonda rxa 0 1G
+Cisoa rxa 0 4p
+Rauxa bat auxa .025
+Rloada auxa rxa 1500
+RinPga pga rxa 1Meg
+CinPga pga rxa 22p
+RinActa mona rxa 1Meg
+CinActa mona rxa 22p
+Rwirea star inpa 0.017335799000000002
+Lwirea inpa ba 0.75u
+Resra ba capa 0.082
+Cbulka capa gnda 800u
+Btva ba gnda I=max(0,(v(ba,gnda)-16.8)/.11)
+Dauxa auxa ora DX
+Dbusa ba ora DX
+R10a ora vsa 68
+Bza vsa gnda I=max(0,(v(vsa,gnda)-11.9)/4)
+Cvsa vsa gnda 47.2u
+Rida vsa gnda 4000
+R4a vsa refa 3.3k
+Btla refa gnda I=max(0,(v(refa,gnda)-2.537)/.5)
+Ibiasa sna gnda 5.25e-07
+R1a ba sna 44299.505249999995
+R2a sna gnda 10177.037250000001
+Cinputa sna gnda 10p
+C9 gnda m0000 3300.0p
+Rcap9 gnda m0000 10G
+C10 m0000 m0001 3300.0p
+Rcap10 m0000 m0001 10G
+C11 m0001 sna 3300.0p
+Rcap11 m0001 sna 10G
+C12 gnda m0010 3300.0p
+Rcap12 gnda m0010 10G
+C13 m0010 m0011 3300.0p
+Rcap13 m0010 m0011 10G
+C14 m0011 sna 3300.0p
+Rcap14 m0011 sna 10G
+C15 gnda m0020 3300.0p
+Rcap15 gnda m0020 10G
+C16 m0020 m0021 3300.0p
+Rcap16 m0020 m0021 10G
+C17 m0021 sna 3300.0p
+Rcap17 m0021 sna 10G
+C18 cpa m0100 68.0p
+Rcap18 cpa m0100 10G
+C19 m0100 m0101 68.0p
+Rcap19 m0100 m0101 10G
+C20 m0101 sna 68.0p
+Rcap20 m0101 sna 10G
+C21 cpa m0110 68.0p
+Rcap21 cpa m0110 10G
+C22 m0110 m0111 68.0p
+Rcap22 m0110 m0111 10G
+C23 m0111 sna 68.0p
+Rcap23 m0111 sna 10G
+C24 cpa m0120 68.0p
+Rcap24 cpa m0120 10G
+C25 m0120 m0121 68.0p
+Rcap25 m0120 m0121 10G
+C26 m0121 sna 68.0p
+Rcap26 m0121 sna 10G
+R3a sna cpa 2166890.0
+R5a vsa cpa 4700
+R15a cpa gnda 100k
+R13a cpa mona 33k
+R14a mona gnda 10k
+R6a vsa uva 21k
+R7a uva gnda 10k
+R8a vsa pga 33k
+R9a pga gnda 10k
+Spga pga gnda refa uva OC
+Berrora gnda dla I=(v(refa,gnda)-v(sna,gnda))/1000
+Rdlya gnda dla 1000
+Cdlya dla gnda 3.4000000000000004n
+Bsinka cpa gnda I=6m*tanh(v(cpa,gnda)/960m)*.5*(1+tanh(v(dla,gnda)/.0002))
+Ccpa cpa gnda 80p
+Bdrivea gnda gatea I=max((v(vsa,gnda)*.5*(1+tanh((v(cpa,gnda)-0.8)*5)))/17.5,v(vsa,gnda)*v(cmda)/17.5)
+R11a gnda gatea 17.5
+Cgatea gatea gnda 3.7n
+R12a gatea gnda 10k
+Rfusea ba fa 0.019
+Rdumpa fa ya 2.1
+Rseriesa ya wa 81.824124m
+Ldumpa wa da 5u
+Dflya da fa DX
+Cossa da gnda 0.484n
+Sqa da gnda gatea gnda Q
+Roffa da gnda 1e7
+* Branch B | independent supply, feedback, switching and load
+Ccmb gndb 0 40p
+Rmainb gndb negb 0.0177842455
+Lmainb negb srb 0.75u
+Rsenseb gndb senseb .025
+Lsenseb senseb rxb .10u
+Rbondb rxb 0 1G
+Cisob rxb 0 4p
+Rauxb bat auxb .025
+Rloadb auxb rxb 1500
+RinPgb pgb rxb 1Meg
+CinPgb pgb rxb 22p
+RinActb monb rxb 1Meg
+CinActb monb rxb 22p
+Rwireb star inpb 0.0177842455
+Lwireb inpb bb 0.75u
+Resrb bb capb 0.082
+Cbulkb capb gndb 800u
+Btvb bb gndb I=max(0,(v(bb,gndb)-16.8)/.11)
+Dauxb auxb orb DX
+Dbusb bb orb DX
+R10b orb vsb 68
+Bzb vsb gndb I=max(0,(v(vsb,gndb)-11.9)/4)
+Cvsb vsb gndb 47.2u
+Ridb vsb gndb 4000
+R4b vsb refb 3.3k
+Btlb refb gndb I=max(0,(v(refb,gndb)-2.537)/.5)
+Ibiasb snb gndb 5.25e-07
+R1b bb snb 46562.51599999999
+R2b snb gndb 9977.487500000001
+Cinputb snb gndb 10p
+C27 gndb m1000 1000.0p
+Rcap27 gndb m1000 10G
+C28 m1000 m1001 1000.0p
+Rcap28 m1000 m1001 10G
+C29 m1001 snb 1000.0p
+Rcap29 m1001 snb 10G
+C30 gndb m1010 1000.0p
+Rcap30 gndb m1010 10G
+C31 m1010 m1011 1000.0p
+Rcap31 m1010 m1011 10G
+C32 m1011 snb 1000.0p
+Rcap32 m1011 snb 10G
+C33 gndb m1020 1000.0p
+Rcap33 gndb m1020 10G
+C34 m1020 m1021 1000.0p
+Rcap34 m1020 m1021 10G
+C35 m1021 snb 1000.0p
+Rcap35 m1021 snb 10G
+C36 cpb m1100 15.0p
+Rcap36 cpb m1100 10G
+C37 m1100 m1101 15.0p
+Rcap37 m1100 m1101 10G
+C38 m1101 snb 15.0p
+Rcap38 m1101 snb 10G
+C39 cpb m1110 15.0p
+Rcap39 cpb m1110 10G
+C40 m1110 m1111 15.0p
+Rcap40 m1110 m1111 10G
+C41 m1111 snb 15.0p
+Rcap41 m1111 snb 10G
+C42 cpb m1120 15.0p
+Rcap42 cpb m1120 10G
+C43 m1120 m1121 15.0p
+Rcap43 m1120 m1121 10G
+C44 m1121 snb 15.0p
+Rcap44 m1121 snb 10G
+R3b snb cpb 984950.0
+R5b vsb cpb 4700
+R15b cpb gndb 100k
+R13b cpb monb 33k
+R14b monb gndb 10k
+R6b vsb uvb 21k
+R7b uvb gndb 10k
+R8b vsb pgb 33k
+R9b pgb gndb 10k
+Spgb pgb gndb refb uvb OC
+Berrorb gndb dlb I=(v(refb,gndb)-v(snb,gndb))/1000
+Rdlyb gndb dlb 1000
+Cdlyb dlb gndb 3.4000000000000004n
+Bsinkb cpb gndb I=6m*tanh(v(cpb,gndb)/960m)*.5*(1+tanh(v(dlb,gndb)/.0002))
+Ccpb cpb gndb 80p
+Bdriveb gndb gateb I=max((v(vsb,gndb)*.5*(1+tanh((v(cpb,gndb)-0.8)*5)))/17.5,v(vsb,gndb)*v(cmdb)/17.5)
+R11b gndb gateb 17.5
+Cgateb gateb gndb 3.7n
+R12b gateb gndb 10k
+Rfuseb bb fb 0.019
+Rdumpb fb yb 2.1
+Rseriesb yb wb 84.215756m
+Ldumpb wb db 5u
+Dflyb db fb DX
+Cossb db gndb 0.484n
+Sqb db gndb gateb gndb Q
+Roffb db gndb 1e7
+Vbias mid 0 1.65
+Vtesta cmda 0 PULSE(0 1 .5m 1u 1u 850u 20m)
+Rsha sra 0 1m
+Ripa sra pia 1k
+Rprefa pia mid 49.9k
+Rina 0 nia 1k
+Rfba nia cia 49.9k
+Bampa aouta 0 V=min(3.26,max(.04,50.9*v(pia)))
+Rrespa aouta out2a 1k
+Cbwa out2a 0 5.3n
+Ebufa cia 0 out2a 0 1
+Rcflta cia fia 2k
+Ccflta fia 0 7.5n
+Rtapa rxa sepa 604k
+Rsepa sepa diva 604k
+Rrefa diva mid 100k
+Cflta diva 0 220p
+Bbufa bfa 0 V=min(3.26,max(.04,v(diva)))
+Routa bfa vga 100
+Couta vga 0 1n
+Vtestb cmdb 0 PULSE(0 1 2.1m 1u 1u 850u 20m)
+Rshb srb 0 1m
+Ripb srb pib 1k
+Rprefb pib mid 49.9k
+Rinb 0 nib 1k
+Rfbb nib cib 49.9k
+Bampb aoutb 0 V=min(3.26,max(.04,50.9*v(pib)))
+Rrespb aoutb out2b 1k
+Cbwb out2b 0 5.3n
+Ebufb cib 0 out2b 0 1
+Rcfltb cib fib 2k
+Ccfltb fib 0 7.5n
+Rtapb rxb sepb 604k
+Rsepb sepb divb 604k
+Rrefb divb mid 100k
+Cfltb divb 0 220p
+Bbufb bfb 0 V=min(3.26,max(.04,v(divb)))
+Routb bfb vgb 100
+Coutb vgb 0 1n
+.control
+set wr_singlescale
+set wr_vecnames
+tran 1.0u 4m 0 1.0u
+wrdata wave.dat v(star) v(drv) i(vamp) v(ct) v(c0) v(ba,gnda) v(gnda) i(Lwirea) i(Lmaina) i(Lsensea) v(rxa) v(pga,rxa) v(mona,rxa) v(auxa,rxa) v(da,gnda) v(gatea,gnda) v(bb,gndb) v(gndb) i(Lwireb) i(Lmainb) i(Lsenseb) v(rxb) v(pgb,rxb) v(monb,rxb) v(auxb,rxb) v(db,gndb) v(gateb,gndb) v(sra) v(fia) v(vga) v(diva) v(ya,fa) v(srb) v(fib) v(vgb) v(divb) v(yb,fb)
+quit
+.endc
+.end

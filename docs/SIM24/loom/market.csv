@@ -1,0 +1,36 @@
+﻿键,预算行,路线,国内渠道或资料,货号或规格,证据,采购条件与限制,链接
+TX,48,国产,嘉兴天信,FLRY-B 薄壁单线,系列询样,0.35 / 0.50 / 1.00 / 1.50 / 2.50 mm²。外径上限 1.4 / 1.6 / 2.1 / 2.4 / 3.0 mm。分色、最小弯径、载流和起订另核。,https://www.tition.com/products_75/676.html
+TXREF,48,资料,Caledonian 目录,FLRY-B 质量对照,同规格参考,每米约 5 / 7 / 11 / 16 / 26 g。仅用于估重敏感性，不能作为天信出厂数据。,https://www.caledoniancable.cn/products/Automotive_cable/FLRY-B.htm
+RK22,48,国产,广东仁康,FHLRY-A 0.22 mm²,系列询样,7/0.20，最大外径 1.2 mm。固定低流配束候选，复核线芯、端子、抗干扰、拆零及弯曲半径。,https://www.gdrk.net/product/17.html
+JH28,48,国产,浙江佳慧,UL1061 28 AWG,系列询样,7/0.127，外径 0.90 mm，20℃最大 239 Ω/km，额定 80℃。雷达及编码器固定信号段。,https://www.zjjhcable.com/product/ul-cable/ul-electronic-wire/ul1061-ul-electronic-wire.html
+ZL53,48,国产,兆龙互连电商,SENSOR 309 / ZL5309005,在华型号页,4×0.25 mm²，3.8 mm，25.38 g/m，固定 5D。短料另收 99 元/件，裸线不可直接压到下列 ZH 端子。,https://www.zlstore.com/goods/2564
+ZL54,48,国产,兆龙互连电商,MC 416 CY / ZL5416031,在华型号页,2×0.50 mm²，5.9 mm，46.54 g/m，固定 6D。短料另收 99 元/件，须复核屏蔽端接。,https://www.zlstore.com/goods/1392
+LP26,48,进口可选,缆普中国,ÖLFLEX CLASSIC FD 810 / 0026100,在华型号页,2×0.50 mm²，非屏蔽式。仅固定段换型参考。询裁切长度、税费与发货地。,https://www.lapponline.cn/zh/cn/oelflex-classic-fd-810/p/0026100
+LP26D,48,资料,LAPP 物性表,0026100 固定与运动弯径,技术资料,外径 5.3 mm，固定 21.2 mm，持续运动 39.8 mm。运动段还需核具体弯折次数与扭转。,https://lapp.co.th/collections/cable-chain-cable/products/0026100
+LP26W,48,资料,LAPP 选型表,FD 810 / 0026100 重量,技术资料,40 g/m。不可与 0026200 或其他带屏蔽型号混用。,https://products.lappgroup.com/online-catalogue/power-and-control-cables/power-chain-applications/various-applications/oelflex-classic-fd-810.html?type=1664268841#page=3
+CF98,48,进口可选,易格斯中国,CF98.PLUS.01.02,排除用于制动,2×0.14 mm²，低于 P7 每芯 0.50 mm² 的假设。弯径合适也不能代用。,https://www.igus.cn/zh-CN/product/CF98_PLUS
+H16,48,国产,京东规格线索,千柏顺孔 16 / 内径 12,尺寸线索,100 件装线索。须复核 1 mm 薄壁、槽宽、卡紧、去毛刺及防磨。G1 为候选尺寸，不是确认配套件。,https://www.jd.com/xinghao/140657a60a16993eee747.html?electedExtAttrSet=&extAttrValue=expand_name%2C&sort_type=sort_commentcount_desc
+ZH,39/48,进口可选,立创商城,JST ZHR-4,在华型号页,1.5 mm 4P。先看发货雷达与插座方向，套件带线时优先原线，勿重复计费。,https://item.szlcsc.com/171757.html
+SZH,39/48,进口可选,立创商城,JST SZH-002T-P0.5,在华型号页,适用 28～26 AWG，绝缘外径 0.8～1.1 mm。仅 28 AWG 固定线纳入计算，需匹配压接工具。,https://item.szlcsc.com/243971.html
+SZHD,39/48,资料,JST 原厂,ZH 接触件适用范围,技术资料,适用 0.08～0.13 mm²。0.25 mm² 四芯线不符合。,https://www.jst-mfg.com/product/pdf/jpn/ZH.pdf
+FIT,17/23,国产,DFRobot 中国,FIT0403 / GB37Y3530-12V-90EN,在华型号页,每台 2 线电机、4 线编码器。堵转 7 A 仅作异常对照。编码器 5 V 需核输出和 MCU 电平。,https://www.dfrobot.com.cn/goods-1064.html
+LASD,39,资料,DFRobot 中国,LD19 v2.5,技术资料,第 3～5 页。4.5～5.5 V，启动典型 300 mA，运行典型 180 mA。,https://ws.dfrobot.com.cn/Fi2C_5ICX6v1yCkN1mJls6WYbLvt
+STLD,39,资料,DFRobot 中国,STL-19P v0.1,技术资料,第 4、6 页。启动典型 540 mA，运行典型 290 mA，TBD。两者上限均需测。,https://ws.dfrobot.com.cn/FsZSX9V7Hy852sg1o5K3X7uotNnl
+CUCN,36,国产,铜陵精达,QZY-*/180,系列询样,公示范围含 0.20 mm，须另询一级漆膜、铜阻、线轴长度与分装。,https://www.jingda.cn/channels/48.html
+CUYS,36,国产,上海裕生,180 级聚酯亚胺漆包铜圆线,系列询样,公示生产范围 0.045～6 mm，仅为工艺范围。需逐批复核膜厚、直径和电阻。,https://www.yusheng.net.cn/product-details/6.html
+CUMT,36,国产,浙江美田,QZY-1/180,排除本规格,本系列公开起径 0.21 mm，不作为 0.20 mm 备件。,https://www.zjmtty.cn/index.php/products/
+E180,36,进口可选,益利素勒杭州/惠州,Estersol 180 Grade 1,系列询样,有境内联络点，核 0.200 mm 分装、批号及材料证明。品牌不表示具体批次产地。,https://www.elektrisola.com/zh/Contact
+E180D,36,资料,益利素勒原厂,漆包线尺寸与铜阻表,技术资料,裸铜 0.200±0.003 mm，漆后 0.214～0.226 mm，20℃上界 0.5657 Ω/m。,https://www.elektrisola.com/Download/Enamelled%20wire_eng.pdf
+COILSPR,36,国产,上海广磊,C12 压簧按图,定制询样,有效 17 圈，总 19 圈。需材料、端圈、热处理和疲劳数据。,https://www.sh-guanglei.cn/h-col-101.html
+GYSPR,36,国产,东莞冠元,C12 微型压簧按图,定制询样,厂家有微型簧能力。0.4 mm 丝、2.4 mm 中径、选力与寿命都未承诺。,https://www.guanyuandg.com.cn/
+LEESPR,36,进口可选,力司百灵中国,微型压簧定制,定制询样,定制入口，材料和交付地待确认。没有直接匹配 C12 的标准订货号。,https://www.leespring.cn/zh-hans/micro-springs
+B69,25,国产,江苏厂商目录,6900-2RS,系列询样,10×22×6 mm，4 只。核径向游隙、润滑、S2 实测分组和承载，2RZ 与 ZZ 暂不接受。,https://jssjdbearing.com/product-series.php?id=9
+B69I,25,进口可选,欧时中国,RS PRO 234-6979,在华型号页,6900-2RS。1～4 只档含税参考 65.77 元/只，未核运费、库存和批次。,https://www.rsonline.cn/web/p/ball-bearings/2346979
+B69S,25,国产线索,常州高可智选,GKRW SS6900-2RS,异材待复核,10×22×6 mm，含税展示 7.92 元/只。不锈钢，需重核承载、硬度、游隙和轴向限位。,https://www.caloc.cn/product/B01/03/004/SS6900-2RS.html
+RXISO,14,国产,立创商城,纳芯微 NSI8220N0-DSPR,在华型号页,每侧一片，双通道同向，默认低。两侧输出进入独立锁存试验。未描绘 PCB 与实际隔离边界。,https://item.szlcsc.com/3563496.html
+RXISOD,14,资料,纳芯微原厂,NSI822x 订货表,技术资料,NSI8220N0-DSPR 为 2 入 0 返，默认低。N1 默认高，不能直接替代。,https://www.novosns.com/datasheet/NSI8221W0-DSWVR/NSI822x.pdf
+RXCP,14,进口可选,立创商城,TI TLV7022DDFR,在华型号页,每侧双比较器，开漏输出，须在本侧上拉。仅作分侧隔离前端候选，需复核断电输入钳位和相位。,https://item.szlcsc.com/3067265.html
+RXCPD,14,资料,TI 中国,TLV7022 产品页,技术资料,1.6～6.5 V 供电，开漏输出。行为模型的阻容和门槛不能视为该器件的实测参数。,https://www.ti.com.cn/product/cn/TLV7022
+RX33,14,境内渠道,立创商城,合泰 HT7333-1,在华型号页,每侧独立本地 3.3 V 候选，输入上限 30 V。稳压器不提供隔离，复核振荡、浪涌、反灌和热降额。,https://item.szlcsc.com/83375.html
+RX33D,14,资料,合泰选型手册,HT73xx-1 系列,技术资料,±3% 用于本轮分压端点假设。必须再核具体封装、温度和压降。,https://www.holtek.com/webapi/148997/guide.pdf
+SPRREF,36,资料,米思米技术资料,压簧设计关系,技术资料,刚度和应力按一维压簧关系初筛，另核弹簧材料和有效圈数。,https://techinfo.misumi.com.cn/exportarticle/article/16/

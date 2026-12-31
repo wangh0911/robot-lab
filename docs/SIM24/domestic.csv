@@ -1,0 +1,109 @@
+﻿编号,型号或规格,品牌类别,国内渠道或资料,证据用途,涉及主表项号,页面单价元,采购前必须核对,网页
+MCU,ESP32-S3-DevKitC-1-N16R8,国产品牌,贸泽中国 / 乐鑫,可查商品或规格,01,109.52,贸泽 356-ESP32S3DKC1N16R8，单只含税展示价，16 MB Flash、8 MB PSRAM。按 v1.1 版选配，须另核实发版次。,https://www.mouser.cn/zh/ProductDetail/Espressif-Systems/ESP32-S3-DevKitC-1-N16R8?qs=sGAEpiMZZMutXGli8Ay4kP1QnR2Eijw%252Bsm9%252B%2F3qRv88%3D
+MCU11,ESP32-S3-DevKitC-1 v1.1 引脚定义,国产品牌,乐鑫中文文档,资料与规则,01,,板载 RGB 为 GPIO38，35、36、37 让给 8 线存储器。旧版 RGB 占用 48，与 XL22 的 SCL 冲突。,https://docs.espressif.com/projects/esp-dev-kits/zh_CN/latest/esp32s3/esp32-s3-devkitc-1/user_guide_v1.1.html
+MCUCN,ESP32-S3-DevKitC-1-N16R8 板载天线版,国产品牌,乐鑫中国 / 官方店,厂商与系列线索,01,,按 N16R8 行的淘宝或京东入口核实 S3 与实发 v1.1。C5、1U 或旧版均不得按同板替换。,https://www.espressif.com/zh-hans/products/devkits/esp32-s3-series/esp32-s3-devkitc-1
+DGM,得捷中国人民币订单限制,国内渠道,得捷中国,资料与规则,07 08 09,,页面列明人民币最低订购金额300元。单台三种用料未达门槛。询价或改由其它境内渠道采购，独立下单预算另列。,https://www.digikey.cn/zh/help/features
+SMCN,SMC SB10100 原厂境内渠道,国内渠道,桑德斯南京,厂商与系列线索,09,,核实 SB10100 的 DO-201AD 轴向版、最小包装及零散供货，不以厂商联系页面代替现货。,https://www.sangdest.com.cn/contact
+SMCD,SB10100 N1492 / DO-201AD,技术资料,SMC 原厂,资料与规则,09,,核引线直径、弯折半径、轴向孔距及温升，不能只按同名器件替换。,https://www.smc-diodes.com/propdf/SB10100%20N1492%20REV.-.pdf
+LASCN,乐动 D500 / STL-19P,国产品牌,烟台塔克电子,厂商与系列线索,39,,国内产品页含淘宝入口。与 LD19 不同，发货时按雷达本体铭牌、控速板、供电与固件波特率复核。,https://www.xtark.cn/product/show.php?itemid=69
+FIT,FIT0403 12 V 90:1 编码电机,国产品牌,DFRobot 中国,可查商品或规格,17 23,119,122 rpm 空载，205 g。38 kgf·cm 是堵转值，0.88 N·m 连续能力未证实。,https://www.dfrobot.com.cn/goods-1064.html
+DRI,DRI0041 双路驱动,国产品牌,DFRobot 中国,可查商品或规格,03,99,55×55 mm、32 g。每块两路，四块共八路。需核散热、回灌及刹车方式。,https://www.dfrobot.com.cn/goods-1332.html
+LAS,SEN0547 / LD19 12 m 套件,国产品牌,DFRobot 中国,可查商品或规格,39,549,按国内套件整套计价。核实发货批次。商品标题LD19，但配送清单写STL-19P。必须核实实发规格及安装孔。,https://www.dfrobot.com.cn/goods-3566.html
+CAM,DFR0975 FireBeetle 2 ESP32-S3-U N16R8,国产品牌,DFRobot 中国,可查商品或规格,40,129,独立联网相机板，保留 ESP32 主控。到货摄像头型号、镜头和排线长度需确认。,https://www.dfrobot.com.cn/goods-3681.html
+N20,JGA12-N20-12300 210:1 12V,国产品牌,深圳新永泰,厂商与系列线索,24,,12V 空载142、额定117 rpm。由 0.45 W 反推约0.0367 N·m，仅作筛查。核转矩单位、轴长、编码器与间歇温升。,https://www.xytmotors.com/zh_cn/bianmaqi/155.html
+NOLD,JGA12-N20-12300 298:1 12V,国产品牌,深圳新永泰,仅作备选,24,,空载100、额定83 rpm。网站转矩单位疑误，按0.45 W反推约0.052 N·m只作筛查。须确认轴长与编码器版总长。,https://www.xytmotors.com/zh_cn/bianmaqi/155.html
+B02,REB18 / 40LE 超薄失电制动器,国产品牌,成都瑞迪智驱,厂商与系列线索,29,,目录尺寸号40LE并非完整订货号。确认转子方口、线圈、释放与吸合时间、动态制动力矩、样品起订量。,https://www.reachgroup.cn/ProductList/info.aspx?itemid=217
+B02D,REB18 40LE 选型手册,国产品牌,瑞迪英文站原厂手册,资料与规则,29,,查表40LE。1.30 N·m 静态，24 V 释放/7 V 保持，160 g。目录不能代替按轴配图。,https://www.reachmachinery.com/uploadfiles/2025/03/20250311102527447.pdf
+BELT,1050-HTD5M，210齿，拟宽50,国内定制,慈溪永动,国内加工或材料,22,,只核节线、节距与齿数。闭环50宽、钢丝层、反复弯曲半径、背覆4.945及开槽均待接单。,https://www.cxyongdong.com/list_23/134.html
+WORM,m0.8 q18 单头 / 60T 蜗轮副,国内定制,浙江台玖 / 定制能力,国内加工或材料,27,,确认中心距31.2、铜圈、效率与整链回差，尚无现货或报价证据。,https://essor-cn.com/product/worm-gear-and-worm-24.html
+GEAR,m0.8 18T / 64T，20°,国内定制,格扬传动 / 定制能力,国内加工或材料,20 27 30,,节圆14.4/51.2，齿宽8，需出齿根、材质、齿形公差及键槽图。,https://www.geyontech.com/zh/custom-gear-manufacturing/
+B68,688-2RS，8×16×5,国产优先,高可智选国内目录,可查商品或规格,26,,选钢球密封型，S14 和 B03 共8只。禁用聚合物同尺寸件代入。,https://www.caloc.cn/product/B01/01/001/688-2RS.html
+B69,6900-2RS，10×22×6,国产品牌,江苏厂商产品目录,厂商与系列线索,25,,四只，核游隙、径向承载与配合。进口备选另列。,https://jssjdbearing.com/product-series.php?id=9
+B69I,RS PRO 6900-2RS / 234-6979,进口品牌,欧时中国,仅作备选,25,,进口备选，不重复计价。确认数量单位与货期。,https://www.rsonline.cn/web/p/ball-bearings/2346979
+FAN,JC6015B12LC1，12 V,国产品牌,健策产品页,厂商与系列线索,47,,60×60×15、标称13.7 CFM。须复核接插件、低压启动和装罩风量，不能以自由风量代入。,https://jence.cn/cn/product/product-85-148.html
+RX,N RX24 50W 2R J P,国产品牌,奥创电子,厂商与系列线索,13,,两只各2Ω±5%，低感、扁端子按厂家编码拟配。按40×21.5对角孔配图，需确认交期与脉冲额定。,https://www.aotrou.com/product/pro-detail-534.html
+RXD,RX24 图A / 50W,国产品牌,奥创尺寸资料,资料与规则,13,,50×29×15 mm，孔位40±1、21.5±0.5，26 g。本版另计安装辅料。,https://www.aotrou.com/d/file/down/RX24.pdf
+CTL,LM393P / C5209，PDIP-8,进口品牌,立创商城,可查商品或规格,07,,XR24 U1、U3。开集电极。核0～70℃器件温度。,https://item.szlcsc.com/5630.html
+MSHIP,贸泽中国的免运费条件,国内渠道,贸泽中国,资料与规则,01 07 31,,一般无最低订货量，厂商限制另核。300元为含税免运门槛。低于该金额时另核运费，不能与得捷订单合并。,https://www.mouser.cn/zh/new-customers/
+CTLM,TI LM393P / PDIP-8,进口品牌,贸泽中国,可查商品或规格,07,4.38,一只档显示4.3844元，按页面一只金额4.38元，仅备查。未替换第07项计价。,https://www.mouser.cn/zh/ProductDetail/Texas-Instruments/LM393P?qs=1K8%2FAQHn5WT5g4otW1rg%2Fg%3D%3D
+CTLQ,TI LM393P,进口品牌,得捷中国,可查商品或规格,07,4.38,单只含税参考，未计运费。,https://www.digikey.cn/zh/products/detail/texas-instruments/LM393P/277045
+REF,TL431BCLP / C1575567,进口品牌,立创商城,可查商品或规格,11,,XR24 Z1、Z2。TO-92，按1 REF、2 A、3 K，2.54成形孔距须验。,https://item.szlcsc.com/1666381.html
+DRV,TC4420CPA / C48733,进口品牌,立创商城,可查商品或规格,08,,非反相，PDIP-8。不可用反相 TC4429 直接替换。,https://item.szlcsc.com/49741.html
+DRVQ,Microchip TC4420CPA,进口品牌,得捷中国,可查商品或规格,08,16.71,单只含税参考，国内商城有型号入口。,https://www.digikey.cn/zh/products/detail/microchip-technology/TC4420CPA/267369
+SW,IRF3205PBF / C2561,进口品牌,立创商城,可查商品或规格,10,,TO-220AB，G-D-S，散热片接漏极。低门压、SOA和温升待核。,https://item.szlcsc.com/2938.html
+F10,0251010.NRT1JL / C3166108,进口品牌,立创商城,可查商品或规格,12,,Littelfuse PICO II 251，10 A 轴向。引线须核P25.4成形，DC分断与短路电流待协调。,https://item.szlcsc.com/3728045.html
+F5,0251005.NAT1L，5A,进口品牌,立创商城,可查商品或规格,05,,XP24 F1、F2 候选。核端帽成形、时间电流、降额和堵转电流。,https://item.szlcsc.com/1610079.html
+F3,0251003.NRT1L，3A,进口品牌,立创商城,可查商品或规格,05,,XP24 F3、F4 候选。制动释放浪涌须单路验证。,https://item.szlcsc.com/190321.html
+TV,瑞隆源 1.5KE16A / C7529567,国产品牌,立创商城,可查商品或规格,05 12,,单向DO-201。XR24两只、XP24一只、四个驱动端各一只。不能当持续耗能器。,https://item.szlcsc.com/8631377.html
+FLY,SMC Diode Solutions SB10100 DO-201AD,国内渠道,得捷中国,可查商品或规格,09,6.45,10 A 100 V 轴向。可向桑德斯南京核实。排除同名C36499371贴片。P15和引线直径须核实。,https://www.digikey.cn/zh/products/detail/smc-diode-solutions/SB10100/21705466
+SCH,鲁晶 1N5819 / C49318088,国产品牌,立创商城,可查商品或规格,12,,DO-41，仅用于辅助偏置二极管或逻辑。,https://item.szlcsc.com/51789330.html
+ZD,鲁晶 1N4742A / C53058782,国产品牌,立创商城,可查商品或规格,12,,12 V 1 W DO-41G，仍需核热降额。,https://item.szlcsc.com/56008521.html
+CAP,Rubycon 35YXJ1000M12.5X20 / C88743,进口品牌,立创商城,可查商品或规格,12,,1000µF 35 V，直径12.5×20。需确认纹波电流、ESR与安装最大高度。,https://item.szlcsc.com/89923.html
+J2,地博 DB128L-5.08-2P-OG-S / C430603,国产品牌,立创商城,可查商品或规格,05 12,,16 A 标称。XP24 五只、XR24 四只，核朝向与导线截面，主路须按温升降额。,https://item.szlcsc.com/426248.html
+J4,创都 XH-4A 2.50mm,国产品牌,立创商城,可查商品或规格,12 48,,XR24两只诊断座，须按配套壳与端子校验锁扣方向。,https://item.szlcsc.com/767074.html
+EST,正泰 NP2 系列自锁急停,国产品牌,正泰选型中心,厂商与系列线索,14,,拟用两组常闭触点驱动低流互锁，实物需核强制断开、开孔与触点组合。,https://www.chint.cn/series/NP2
+K1,宏发 HFV4-012-1Z1GR,国产品牌,立创商城,可查商品或规格,14,,K0/K1 主触点候选。12V线圈，需核低压吸合、熔焊检测、DC分断和浪涌。不是安全继电器。,https://item.szlcsc.com/73382.html
+T70,KSD9700 70℃ 常闭低流型,国产品牌,国产温控器系列,厂商与系列线索,13,,用于低流停机回路。须核热惯性、复位温度，禁止按交流额定直接切断直流泄放电流。,https://ksdntc.com/chanpinzhanshi/173.html
+BAT,3S 11.1V 5.2Ah 带保护成品包,国内定制,东莞钜大 / 成组定制,国内加工或材料,15,,57.72 Wh 为目标。申明可用电流、过流与回灌策略、合规文件、650g上限和匹配充电器后再评估。,https://cn.large.net/lithium-ion-battery/list-119/
+ADC,ADS1115IDGSR,进口品牌,立创商城,可查商品或规格,04,,采样模块候选，另需转接和调理，不能代替硬件过流比较器。,https://item.szlcsc.com/38573.html
+PWM,"PCA9685PW,118",进口品牌,立创商城,可查商品或规格,04,,独立模块，需验电平与掉线输出。,https://item.szlcsc.com/2770670.html
+KEY,B型平键及键条,国内定制,米思米中国,厂商与系列线索,33,,3×3和2×2，按K01～K07定长和研配，短键须定制。,https://www.misumi.com.cn/pr/vf/2021/07/pingjian/
+SHIM,成组导带背衬与量规垫片,国内定制,米思米中国,国内加工或材料,35,,0.005/0.010/0.015/0.05/0.10 mm拟配。须核厚度实差、固定方式和滑移。,https://techinfo.misumi.com.cn/faq/detail/4499/
+DISC,Ø24/12×1.5 干式双面摩擦副,国内定制,祥龙制动材料能力,国内加工或材料,28,,要求老化干摩擦系数0.23～0.36，无样品曲线。须验证油雾隔离和热态残余力矩。,https://gb.hsxlbrake.com/technology.html
+SPR,Ø22/9×6 碟簧组,国内定制,碟簧加工渠道,国内加工或材料,28,,须按力-位移曲线选多片串联或波簧，不假定现货标准碟簧直接满足35N。,https://www.18luosi.com/product_detail_5278.html
+CNC,铝板、钢轴、POM及结构件,国内定制,嘉立创 CNC,国内加工或材料,02 06 18 19 20 21 28 30 32 33 34 36 37 45 46 49,,仅标国产加工能力，未上传图纸、未取得报价。,https://www.jlc-cnc.com/
+CABLE,高柔信号线与护套,进口品牌,易格斯中国,厂商与系列线索,48,,仅参考高柔线系列。最终外径、细丝、芯数与弯曲半径按运动空间另选，不按该系列名锁定。,https://www.igus.cn/zh-CN/product/CF240
+VERIFY,按图匹配或未确认成品,规格待定,待复核,供货未核,31 36 38 50,,没有足够证据确认可从中国境内采购，保持阻断。,
+STLD,STL-19P v0.1 外廓、接口与光窗,国产品牌,DFRobot 中国资料,资料与规则,39,,第4至7页。安装外廓54×46.29×34.80，孔距46.80与31.92，重量TBD。需实核固件协议和电流。,https://ws.dfrobot.com.cn/FsZSX9V7Hy852sg1o5K3X7uotNnl
+LASD,LD19 v2.5 规格,国产品牌,DFRobot 中国资料,资料与规则,39,,以第7页安装图为准。主体数据未计全安装耳，按54×46.29×34.80外廓复核，47g只作预留。,https://ws.dfrobot.com.cn/Fi2C_5ICX6v1yCkN1mJls6WYbLvt
+595,SN74HC595N(XBLW),国产品牌,立创商城,可查商品或规格,02,,芯伯乐 DIP16。核3.3V下阈值与输出能力。,https://item.szlcsc.com/51666558.html
+165,SN74HC165N(XBLW),国产品牌,立创商城,可查商品或规格,02,,芯伯乐 DIP16，核输入上电默认状态。,https://item.szlcsc.com/19916638.html
+INA,INA180B1IDBVR,进口品牌,立创商城,可查商品或规格,04 14,,TI 电流检测放大器候选，B1脚位不可与A1混焊。需另设快速窗口比较与锁存。,https://item.szlcsc.com/565315.html
+TOF,SEN0245 VL53L0X,国产品牌,DFRobot 中国,可查商品或规格,43,99,前后两只，各自XSHUT分配地址，环境光和近地盲区待测。,https://www.dfrobot.com.cn/goods-1643.html
+IMU,SEN0692 BMI323,国产品牌,DFRobot 中国,可查商品或规格,44,49,六轴IMU，姿态与电源噪声待测。,https://www.dfrobot.com.cn/goods-4330.html
+VOICE,DFR0715 中文离线语音,国产品牌,DFRobot 中国,可查商品或规格,42,105,离线词条和自学习，不能替代物理急停及人工复位。,https://www.dfrobot.com.cn/goods-3673.html
+SER,SER0044 DSS-M15S 270°反馈式,国产品牌,DFRobot 中国,可查商品或规格,41,88,水平与俯仰各1。需另验回差、堵转、额定轨电压及支座。,https://www.dfrobot.com.cn/goods-1587.html
+ZH,JST ZHR-4,进口品牌,立创商城,可查商品或规格,39 48,,备件备查，1.5mm 4P，线序和壳体须与实际LD19核对。,https://item.szlcsc.com/171757.html
+SBL,SB10100 C36499371（不适配）,国产品牌,立创商城,排除或反例,,,TO-277B贴片，与XR24轴向通孔不兼容。不可只按型号字符串替换。,https://item.szlcsc.com/38222716.html
+PTECH,LM393 系列技术手册,进口品牌,德州仪器原厂,资料与规则,,,U1/U3 引脚与输出。实际传播时间待测。,https://www.ti.com/lit/ds/symlink/lm393b.pdf
+TTECH,TL431 技术手册,进口品牌,德州仪器原厂,资料与规则,11,,核TL431 LP，避免与TL432引脚混用。,https://www.ti.com/lit/ds/symlink/tl431.pdf
+DTECH,TC4420 技术手册,进口品牌,Microchip 原厂,资料与规则,,,PDIP-8 的1、8供电，4、5地，6、7输出。,https://ww1.microchip.com/downloads/jp/DeviceDoc/21419c.pdf
+MTECH,IRF3205 数据表,进口品牌,Infineon 原厂,资料与规则,10,,55V，RDS 在VGS=10V条件。开关模型不代表SOA。,https://www.infineon.com/assets/row/public/documents/24/49/infineon-irf3205-datasheet-en.pdf
+DTECH2,DRI0041 数据,国产品牌,DFRobot 技术站,资料与规则,03,,确认电压与双通道。,https://wiki.dfrobot.com/dri0041/
+FTECH,FIT0403 数据,国产品牌,DFRobot 技术站,资料与规则,,,堵转电流7A，空载350mA，减速比90。,https://wiki.dfrobot.com/fit0403
+WTECH,蜗杆自锁适用限制,进口品牌,SEW 技术资料,资料与规则,,,不把蜗杆自锁计入独立防坠保证。,https://download.sew-eurodrive.com/download/html/33346739/en-EN/891277837948168607755.html
+PRE,RX24 25W 10R 铝壳,国产品牌,深圳特加特,可查商品或规格,14,,预充候选，必须复核公差、脉冲能量、底座散热与安装。,https://www.tejiate.com/productsdetail/13893169
+BLD,MF0207FRD52-3K9 / 3.9kΩ,国内渠道,立创商城,可查商品或规格,14,,国巨 1% 0.6 W，两路星点泄放，不作为已无电的证明。,https://item.szlcsc.com/3995919.html
+BUCK,DFR1015 多输出降压模块,国产品牌,DFRobot 中国,可查商品或规格,16,25,27×20 mm，5 V 自然散热 3 A 是 25°C 数据。逻辑与舵机各一块，不并联，核 5 V 双舵堵转及热降额。,https://www.dfrobot.com.cn/goods-3551.html
+BOOST,URB2424YMD-40WR3 / C6731963,国产品牌,立创商城,可查商品或规格,31,,金升阳 9～36 V 输入，24 V / 1.667 A，25.4×25.4×11.7 mm。只作 E10 前级，抱闸节能及去磁需另核。,https://item.szlcsc.com/7689980.html
+MAG,AS5600-ASOT / C499458,进口品牌,立创商城,可查商品或规格,38,,两侧肩角独立观测候选。12 位，0.088° / 码不足以单独判定 1°/s 瞬时越速，另用电机编码与独立保护。,https://item.szlcsc.com/511984.html
+MICRO,D2F-01L-D / C2734471,进口品牌,立创商城,可查商品或规格,38,,欧姆龙系列。核板侧端子、动作距离与最小负载。只作状态反馈，单只微动不能作为安全断电器。,https://item.szlcsc.com/2850640.html
+FSR,SEN0616 柔性薄膜电阻式压力,国产品牌,DFRobot 中国,可查商品或规格,38,32,30 g～1.5 kg，57.5×22 mm。每指1片，调理板须另放，弯折、漂移和夹持标定待测。不能作为唯一限力手段。,https://www.dfrobot.com.cn/goods-4015.html
+LED,WS2812B-2020-V6 / C52917434,国产品牌,立创商城,可查商品或规格,45,,表情面板，需限亮度并验证 5 V 逻辑电平及总耗流。,https://item.szlcsc.com/55827425.html
+AMP,PAM8302AASCR,进口品牌,立创商城,可查商品或规格,45,,可选单声道功放。核前级音频接口，不直接连接数字总线。,https://item.szlcsc.com/114602.html
+ROPE,Φ0.8 裸径 7×7 不锈钢安全绳及端头,国内定制,东莞国为 / 中国制造网,国内加工或材料,36,,页面仅支持有钢丝绳加工选项，须另核裸径、端接后残余强度、弹性和 D/d=20 弯曲寿命。,https://cn.made-in-china.com/gongying/guowei-w-lXMnvOCPkchL.html
+LIFT,微型框架退爪器 / 峰值吸合与节能保持,国内定制,深圳宗泰,国内加工或材料,36,,通电时间、1.1 mm 处力、回位速度和空间同时受限。公开短时型不直接适配，保持待定。,https://www.zanty.com/ProductsSt_omjkdq.html
+UBEC,UBEC-5A 2～8S,国产品牌,好盈 / 说明书,仅作备选,16,,6 V 备用供电方案，21 g，50×17×10 mm。核销售版与安装，不计入主方案。,https://oss.hobbywing.com/pdf/pdfcn/UBEC5Acn.pdf
+QH,NCE01P18K P沟道 100V,国产品牌,无锡新洁能 / 立创商城,可查商品或规格,31,,每侧两只高边，关断后切断慢续流回路。独立许可、浮动栅极保护、反向寄生与瞬态SOA均待验证。,https://item.szlcsc.com/117242.html
+QL,NCE0115K N沟道 100V,国产品牌,无锡新洁能 / 立创商城,可查商品或规格,31,,低侧调流候选，核RDS、栅电荷、结温与短路保护。,https://item.szlcsc.com/109856.html
+DCOIL,SS310 100 V / 3 A,国产品牌,永裕泰 / 立创商城,可查商品或规格,31,,线圈泄放与续流方向、漏电和热设计需复核。,https://item.szlcsc.com/44291976.html
+ZCOIL,SMBJ15A 单向,国产品牌,江苏长电 / 立创商城,可查商品或规格,31,,每个退磁支路两只串联，另有两只反向隔离二极管。模型未使用原厂动态曲线。,https://item.szlcsc.com/6038691.html
+ZREF,SMBJ15A 600W 参考资料,技术资料,Diodes,资料与规则,,,不能替代江苏长电的实测和规格书。,https://www.diodes.com/part/view/SMBJ15A
+DRVD,DRV110 电流参数与时钟,技术资料,TI 原厂手册,资料与规则,,,第6页。默认在1Ω下峰值270～330mA、保持40～65mA，须另校调与回读。,https://www.ti.com/lit/ds/symlink/drv110.pdf
+DT4,DT4E 电磁纯铁棒材,国内定制,东莞加工渠道 / 供应商网,国内加工或材料,36,,页面包含多牌号。要求材证、加工后退火、实物 B/H 与剩磁。数值材料参数仅为设计假设。,https://m.gys.cn/tie/5208289080.html
+40CR,40Cr 调质料 / 锁舌,国内定制,上海有象,国内加工或材料,36,,确认供料截面、硬度梯度、屈服不低于785 MPa及圆角加工。目标需同批检验。,https://www.ushinedev.com/h-product-ead
+40STD,GB/T 3077—2015 合金结构钢,技术资料,国家标准全文公开系统,资料与规则,,,不以材料标准代替成品和材料批次证明。,https://openstd.samr.gov.cn/bzgk/std/newGbInfo?hcno=78606D953D9BCAE203395F3FDF2991C6
+CUCN,聚氨酯或聚酯亚胺漆包铜圆线,国产品牌,铜陵精达,厂商与系列线索,36,,必须提供0.200纯铜、一级漆膜、外径与电阻证明。定制小批起订待核。,https://www.jingda.cn/channels/48.html
+CUMT,QZY-1/180 漆包铜线,国产品牌,浙江美田,排除或反例,,,公开范围0.21～1.50mm，不能按0.20mm直接计入。,https://www.zjmtty.cn/index.php/products/
+E180,Estersol 180 E180 0.200 mm Grade 1,进口品牌,益利素勒杭州 / 惠州,厂商与系列线索,36,,外资品牌有境内工厂和销售点。需核等级、现货、起订量、工厂与小批分装渠道。,https://www.elektrisola.com/zh/Contact
+E180D,E180 一级漆膜与电阻表,进口品牌,益利素勒型号手册,资料与规则,36,,第3、4页。铜径0.200±0.003，外径0.214～0.226，20℃电阻上界0.5657Ω/m，禁用铜包铝。,https://www.elektrisola.com/Download/Enamelled%20wire_eng.pdf
+COILSPR,压簧 φ0.40 × 中径2.40，19圈,国内定制,上海广磊,国内加工或材料,36,,定制询规格。有效17圈、装长11.08mm测力2.78～2.92N。成交前需复核最小线径、回弹、疲劳。,https://www.sh-guanglei.cn/h-col-101.html
+LEESPR,进口品牌压簧备选,进口品牌,力司百灵中国,仅作备选,36,,仅作按图定制备选，确认小批量和中国内地交付。,https://www.leespring.cn/zh-hans/learn-about-custom-springs
+DRV110,DRV110PWR 螺线管峰值与保持控制器,进口品牌,TI 中国,可查商品或规格,31,,须加外置MOS、采样、钳位和独立限时。不是直驱功率开关，未定板。中国境内开票与到货待核。,https://www.ti.com.cn/product/cn/DRV110/part-details/DRV110PWR
+DRV110Q,TI DRV110PWR / 595-DRV110PWR,进口品牌,贸泽中国,可查商品或规格,31,23.9,TSSOP-8，单只档含税23.8995元，两片剪切带约47.80元。未含定制卷带、运费和阻容。复核包装和供货。,https://www.mouser.cn/zh/ProductDetail/Texas-Instruments/DRV110PWR?qs=sGAEpiMZZMvYc73DDAmzVjgnljl%252BwTfmDJcK8Vcu0gE%3D
+C1,RPLIDAR C1 360° 12m,国产品牌,DFRobot 创客商城,仅作备选,,449,先核安装空间和串口速率，可能需改头壳与协议，未纳入主预算。,https://mall.dfrobot.com.cn/goods-3865.html
+C1D,C1 参数,国产品牌,思岚科技,仅作备选,,,TTL UART 460800，需重查机械光路、带宽与导航。,https://www.slamtec.com/cn/c1/spec
+LD14,D200 LiDAR Kit / LD14P,国产品牌,阿尔普商城,仅作备选,,301.99,三角测距0.1～8m，默认6Hz。需重做安装、量程和感知验证，未纳入预算。,https://shop.aerpu.com/product/d200-lidar-kit/
+TOFT,VL53L0X 双孔蓝板 / 0_4,国内渠道,欣薇商城,仅作备选,,20.66,页面0_4双孔蓝板报价。5.84元选项是光学盖片；不能混为传感器。需另配支架、信号转接并验证XSHUT与近障。,https://zave.xin/index.php?c=show&id=3406
+FSRT,RFP602 兼容膜 1kg 档 / 按片,国内渠道,极客万象,仅作备选,,8,按8元起做敏感性。另需分压调理、限流及接触面均载，不得将裸膜接入5V ADC。量程、漂移、配套与国内发货待核。,https://lei.la/store/p-3040
+DEPTH,Gemini 2 L 深度相机,国产品牌,奥比中光中国,仅作备选,,,RGB-D 路径研究备查，受视场、安装、接口及算力限制，不能直接接入本版单片机。未计价计重。,https://www.orbbec.com.cn/index.php/index/Product/info.html?cate=38&id=53

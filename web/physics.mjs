@@ -77,8 +77,10 @@ export class Workshop {
             .setRotation(rot),
         )
         const col = this.world.createCollider(
-          R.ColliderDesc.cuboid(M.finger, M.fingerHalfHeight, M.fingerHalfLength)
-            .setFriction(2.2)
+          R.ColliderDesc.cuboid(M.finger, r.chassis?.padHalfHeight ?? M.fingerHalfHeight,
+            r.chassis?.padHalfLength ?? M.fingerHalfLength)
+            .setFriction(r.chassis?.padMu ?? 2.2)
+            .setFrictionCombineRule(r.chassis?.padMu != null ? R.CoefficientCombineRule.Min : R.CoefficientCombineRule.Average)
             .setRestitution(0),
           body,
         )

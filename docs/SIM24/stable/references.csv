@@ -1,0 +1,7 @@
+﻿器件,出处,所用信息,复核入口
+LM393P,TI 第 8 页,全温失调 9 mV，偏流及输出条件。开集电极动态另设扫描。,https://www.ti.com/lit/ds/symlink/lm393.pdf
+TL431BCLP,TI 第 12 页,初始与温度偏差按 12 和 16 mV，实际分流点另加 5 mV 假设。,https://www.ti.com/lit/ds/symlink/tl431.pdf
+MGP060N06L,立创收录数据表 1、2 页,N 沟道，4.5 V 时最大 11.5 mΩ，10 V 时最大 7.2 mΩ，按 23 mΩ 施压。,https://datasheet.lcsc.com/datasheet/pdf/36ffdd5df04e5fd38fdda978816bf7c0.pdf?productCode=C49242748
+EEUFR1V102,松下规格页,阻抗上限带有频率条件。串阻敏感性独立假设，不能用作老化预测。,https://industrial.panasonic.com/ww/products/pt/aluminum-cap-lead/models/EEUFR1V102
+IRLZ44NPBF,英飞凌第 1、2 页,T5 对照。5 V 时最大 25 mΩ，栅源 ±16 V，模型按 50 mΩ。,https://www.infineon.com/assets/row/public/documents/24/49/infineon-irlz44n-datasheet-en.pdf
+IRF3205PBF,英飞凌原厂,原配对照。低门压需要独立验证。,https://www.infineon.com/assets/row/public/documents/24/49/infineon-irf3205-datasheet-en.pdf

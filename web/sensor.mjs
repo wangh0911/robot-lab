@@ -32,7 +32,7 @@ export function makeSensor(renderer, scene) {
     const pose = poseEye(eye, r)
     prepare(eye)
     readFrame(scene, eye, rgba, depth)
-    const hits = detect(rgba, depth, w, h, f, pose)
+    const hits = detect(rgba, depth, w, h, f, pose, r.chassis?.rectangle24)
     if (canvas) {
       const ctx = canvas.getContext('2d')
       ctx.putImageData(new ImageData(rgba, w, h), 0, 0)

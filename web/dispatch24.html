@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link rel="icon" href="data:," />
+    <title>小砾 · 全屋视觉配送 / SIM 24</title>
+    <link rel="stylesheet" href="bench09.css" />
+    <link rel="stylesheet" href="home13.css" />
+    <link rel="stylesheet" href="dispatch14.css" />
+  </head>
+  <body>
+    <header>
+      <div class="wrap row">
+        <a href="/" class="brand">◈　小砾　/　SIM 24</a>
+        <div class="row">
+          <a href="lab24.html">验证台</a>
+          <a href="home24.html">全屋建图</a><a href="/?precision=1">原三维车间</a
+          ><button id="export" disabled>导出配送 CSV ↓</button>
+        </div>
+      </div>
+    </header>
+    <main class="wrap">
+      <div class="row intro">
+        <div>
+          <small>HOME LAB　 /　 RGB-D + SLAM</small>
+          <a id="mechanical" href="lab24.html" style="display:block;color:#08786e;font-size:13px;font-weight:700">D24 耐久版</a><h1>全屋视觉配送</h1>
+        </div>
+        <div class="row">
+          <span id="state" role="status">载入中…</span><button id="stop">停车</button
+          ><button id="estop">■　急停　Esc</button><button id="reset" hidden>复位</button>
+        </div>
+      </div>
+      <div class="flow" id="flow">
+        <span>01　搜索</span><span>02　识别</span><span>03　对准</span><span>04　抓取</span
+        ><span>05　运输</span><span>06　交付</span>
+      </div>
+      <div class="two">
+        <section class="view">
+          <div class="row title">
+            <h2>三维住宅 <small id="backend"></small></h2>
+            <div class="tabs">
+              <button data-view="auto" aria-pressed="true">自动</button
+              ><button data-view="wide">全景</button><button data-view="near">跟随</button
+              ><button data-view="grip">夹爪</button>
+            </div>
+          </div>
+          <div class="surface"><canvas id="house" aria-label="三维住宅与机器人"></canvas></div>
+          <div class="row controls">
+            <label><input type="checkbox" id="walker" checked /> 运输时行人穿行</label
+            ><span id="avoid"></span
+            ><select id="speed" aria-label="仿真速度">
+              <option value="1">1× 实时</option>
+              <option value="4">4× 速度</option>
+              <option value="8" selected>8× 速度</option>
+              <option value="16">16× 速度</option>
+            </select>
+          </div>
+        </section>
+        <section class="dark">
+          <div class="row title">
+            <h2>头部相机 <small>640 × 400</small></h2>
+            <span id="frame"></span>
+          </div>
+          <div class="mapwrap">
+            <canvas id="eye" width="640" height="400" aria-label="最近一次相机识别画面"></canvas>
+          </div>
+          <div id="vision">正在接入本地模型</div>
+          <div class="metrics13">
+            <div>近距复核<b id="score">—</b></div>
+            <div>指尖接触<b id="fingers">—</b></div>
+            <div>提起高度<b id="height">—</b></div>
+            <div>落点偏差<b id="error">—</b></div>
+          </div>
+        </section>
+      </div>
+      <div class="two">
+        <section class="dispatch">
+          <div class="row">
+            <h2>单次配送</h2>
+            <span id="orderInfo"></span>
+          </div>
+          <div class="row pick">
+            <label
+              >寻找
+              <select id="item">
+                <option value="杯">杯子</option>
+                <option value="盒">盒子</option>
+              </select></label
+            >
+            <label
+              >送到
+              <select id="room">
+                <option>书房</option>
+                <option>客厅</option>
+                <option>厨房</option>
+                <option>卧室</option>
+              </select></label
+            >
+            <button class="primary" id="go">授权配送</button
+            ><button id="resume" hidden>授权继续配送</button>
+          </div>
+          <form id="order">
+            <button type="button" disabled id="mic">语音</button
+            ><input
+              id="text"
+              maxlength="48"
+              aria-label="配送口令"
+              placeholder="小砾，授权把杯子送到书房"
+            /><button>发送</button>
+          </form>
+          <p id="heard" role="status">语音或文字都可用。省略“授权”只预览任务。</p>
+        </section>
+        <section>
+          <div class="row">
+            <h2>任务记录</h2>
+            <small id="time"></small>
+          </div>
+          <ol id="events"></ol>
+        </section>
+      </div>
+      <div class="two lower">
+        <section>
+          <div class="row">
+            <h2>全屋地图 <small id="source"></small></h2>
+            <span id="hits"></span>
+          </div>
+          <canvas id="map" width="960" height="648" aria-label="全屋栅格与标记编辑"></canvas>
+        </section>
+        <section>
+          <h2>布置试验</h2>
+          <div class="row storage">
+            <select id="layout" aria-label="场景">
+              <option value="日常">日常 · 厨房有杯子</option>
+              <option value="换位">杯盒互换</option>
+              <option value="卧室">卧室有杯子</option>
+              <option value="缺货">缺少杯子</option></select
+            ><button id="restart">重置场景</button>
+          </div>
+          <p>选择场景后点「重置场景」，重新加载地图、物品与机器人。已暂停的任务也会清除。</p>
+          <div class="row storage">
+            <select id="tool" aria-label="地图编辑">
+              <option value="">仅查看</option>
+              <option value="杯">移动杯子</option>
+              <option value="盒">移动盒子</option>
+              <option>收货点</option>
+              <option>擦除</option></select
+            ><button id="lost">模拟定位丢失</button>
+          </div>
+          <p>
+            停车后选工具，再点地图空地。红圈是杯子，蓝圈是盒子，金色十字是所选房间的收货点。摆放标记仅供观察。收货点按点击所在房间更新。编辑只在本次场景生效。
+          </p>
+          <p id="note" role="status"></p>
+          <details>
+            <summary>如何验证全屋配送</summary>
+            <p>
+              首选 SIM 13
+              在当前浏览器保存的全屋图。机器人按房间搜索，识别后先检查取送路线，再靠近复核。自动视角会在抓放时切到夹爪特写。相机保留最近一次识别帧，复核通过后冻结供查看。
+            </p>
+            <p>
+              按「语音」，等按钮变为「结束」，说“小砾，授权把盒子送到客厅”再点结束。每次只接受一件物品和一个目的地。说“停车”可暂停，急停请按
+              Esc。离开页面会暂停。复位后需说“小砾，授权继续配送”或点同名按钮。
+            </p>
+            <p>
+              仅软件实验。行人用仿真回波跟踪，物品用本地形状分类模型识别。放置到墙边、死角或狭窄区域可能导致无法识别或抓取。提起高度记录物体中心距地面的峰值。
+            </p>
+          </details>
+        </section>
+      </div>
+    </main>
+    <script type="module" src="dispatchDesk24.mjs"></script>
+  </body>
+</html>

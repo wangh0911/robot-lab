@@ -1,0 +1,21 @@
+﻿项号,型号或系列,供货依据,国内渠道,商品编号,规格,主索引,同型号索引,中位标价索引,页面单价元,核对要求,国内入口,第二入口,第三入口,库存交期,采购
+04,ADS1115IDGSR,境内型号页,立创商城,C37593,VSSOP-10,ADC,,,,采样模块候选，另需转接和调理，不能代替硬件过流比较器。,https://item.szlcsc.com/38573.html,,,未核实,未下单
+04,"PCA9685PW,118",境内型号页,立创商城,C2678753,TSSOP-28,PWM,,,,独立模块，需验电平与掉线输出。,https://item.szlcsc.com/2770670.html,,,未核实,未下单
+04 14,INA180B1IDBVR,境内型号页,立创商城,C544664,SOT-23-5,INA,,,,TI 电流检测放大器候选，B1脚位不可与A1混焊。需另设快速窗口比较与锁存。,https://item.szlcsc.com/565315.html,,,未核实,未下单
+05,0251003.NRT1L,境内型号页,立创商城,C178928,轴向 3 A,F3,,,,XP24 F3、F4 候选。制动释放浪涌须单路验证。,https://item.szlcsc.com/190321.html,,,未核实,未下单
+05,0251005.NAT1L,境内型号页,立创商城,C1519282,轴向 5 A,F5,,,,XP24 F1、F2 候选。核端帽成形、时间电流、降额和堵转电流。,https://item.szlcsc.com/1610079.html,,,未核实,未下单
+07,LM393P,境内型号页,立创商城,C5209,PDIP-8,CTL,CTLQ CTLM,CTLQ,4.38,XR24 U1、U3。开集电极。核0～70℃器件温度。,https://item.szlcsc.com/5630.html,https://www.digikey.cn/zh/products/detail/texas-instruments/LM393P/277045,https://www.mouser.cn/zh/ProductDetail/Texas-Instruments/LM393P?qs=1K8%2FAQHn5WT5g4otW1rg%2Fg%3D%3D,未核实,未下单
+08,TC4420CPA,境内型号页,立创商城,C48733,PDIP-8 非反相,DRV,DRVQ,DRVQ,16.71,非反相，PDIP-8。不可用反相 TC4429 直接替换。,https://item.szlcsc.com/49741.html,https://www.digikey.cn/zh/products/detail/microchip-technology/TC4420CPA/267369,,未核实,未下单
+10,IRF3205PBF,境内型号页,立创商城,C2561,TO-220AB,SW,,,,TO-220AB，G-D-S，散热片接漏极。低门压、SOA和温升待核。,https://item.szlcsc.com/2938.html,,,未核实,未下单
+11,TL431BCLP,境内型号页,立创商城,C1575567,TO-92-3,REF,,,,XR24 Z1、Z2。TO-92，按1 REF、2 A、3 K，2.54成形孔距须验。,https://item.szlcsc.com/1666381.html,,,未核实,未下单
+12,0251010.NRT1JL,境内型号页,立创商城,C3166108,轴向 10 A,F10,,,,Littelfuse PICO II 251，10 A 轴向。引线须核P25.4成形，DC分断与短路电流待协调。,https://item.szlcsc.com/3728045.html,,,未核实,未下单
+12,35YXJ1000M12.5X20,境内型号页,立创商城,C88743,Φ12.5 × 20 mm,CAP,,,,1000µF 35 V，直径12.5×20。需确认纹波电流、ESR与安装最大高度。,https://item.szlcsc.com/89923.html,,,未核实,未下单
+31,DRV110PWR,境内型号页,贸泽中国,595-DRV110PWR,TSSOP-8,DRV110Q,DRV110,DRV110Q,23.9,TSSOP-8，单只档含税23.8995元，两片剪切带约47.80元。未含定制卷带、运费和阻容。复核包装和供货。,https://www.mouser.cn/zh/ProductDetail/Texas-Instruments/DRV110PWR?qs=sGAEpiMZZMvYc73DDAmzVjgnljl%252BwTfmDJcK8Vcu0gE%3D,https://www.ti.com.cn/product/cn/DRV110/part-details/DRV110PWR,,未核实,未下单
+38,AS5600-ASOT,境内型号页,立创商城,C499458,SOIC-8,MAG,,,,两侧肩角独立观测候选。12 位，0.088° / 码不足以单独判定 1°/s 瞬时越速，另用电机编码与独立保护。,https://item.szlcsc.com/511984.html,,,未核实,未下单
+38,D2F-01L-D,境内型号页,立创商城,C2734471,带杆微动,MICRO,,,,欧姆龙系列。核板侧端子、动作距离与最小负载。只作状态反馈，单只微动不能作为安全断电器。,https://item.szlcsc.com/2850640.html,,,未核实,未下单
+39 48,ZHR-4,境内型号页,立创商城,C160377,1.5 mm 4P 胶壳,ZH,,,,备件备查，1.5mm 4P，线序和壳体须与实际LD19核对。,https://item.szlcsc.com/171757.html,,,未核实,未下单
+45,PAM8302AASCR,境内型号页,立创商城,C113367,MSOP-8,AMP,,,,可选单声道功放。核前级音频接口，不直接连接数字总线。,https://item.szlcsc.com/114602.html,,,未核实,未下单
+36,E180 0.200 mm,系列待询,益利素勒杭州 / 惠州,待问分装,Grade 1,E180,,,,外资品牌有境内工厂和销售点。需核等级、现货、起订量、工厂与小批分装渠道。,https://www.elektrisola.com/zh/Contact,,,未核实,未下单
+48,CF240,系列待询,易格斯中国,待定芯数,运动信号线,CABLE,,,,仅参考高柔线系列。最终外径、细丝、芯数与弯曲半径按运动空间另选，不按该系列名锁定。,https://www.igus.cn/zh-CN/product/CF240,,,未核实,未下单
+25,6900-2RS,仅作备选,欧时中国,234-6979,10 × 22 × 6 mm,B69I,,,,进口备选，不重复计价。确认数量单位与货期。,https://www.rsonline.cn/web/p/ball-bearings/2346979,,,未核实,未下单
+36,定制压簧,仅作备选,力司百灵中国,按图,丝径 0.40 mm,LEESPR,,,,仅作按图定制备选，确认小批量和中国内地交付。,https://www.leespring.cn/zh-hans/learn-about-custom-springs,,,未核实,未下单

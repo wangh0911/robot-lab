@@ -130,6 +130,11 @@ def store_map(data):
             Path(tmp.name).unlink(missing_ok=True)
 
 
+class LabServer(ThreadingHTTPServer):
+    # The CAD, software renderer and navigation modules load concurrently.
+    request_queue_size = 64
+
+
 class Handler(BaseHTTPRequestHandler):
     def reply(self, obj, code=200, kind="application/json"):
         body = obj if isinstance(obj, bytes) else json.dumps(obj).encode()
@@ -209,7 +214,7 @@ if __name__ == "__main__":
     parser.add_argument("--port", type=int, default=8765)
     parser.add_argument("--open", action="store_true")
     args = parser.parse_args()
-    with ThreadingHTTPServer(("127.0.0.1", args.port), Handler) as http:
+    with LabServer(("127.0.0.1", args.port), Handler) as http:
         url = f"http://127.0.0.1:{http.server_port}/"
         print(url, flush=True)
         if args.open:

@@ -1,0 +1,7 @@
+(footprint "F1_0251005.NAT1L_5A_P20" (version 20221018) (generator xl650) (layer "F.Cu")
+(attr through_hole)
+(fp_text reference "REF**"(at 3.730 7.040)(layer "F.SilkS")(effects(font(size 0.9 0.75)(thickness 0.14))))
+(fp_text value "0251005.NAT1L 5A P20"(at 0 0)(layer "F.SilkS") hide(effects(font(size 1 1)(thickness 0.15))))
+(pad "1" thru_hole circle(at 0.0000 0.0000)(size 3.2 3.2)(drill 1.4)(layers "*.Cu" "*.Mask"))
+(pad "2" thru_hole circle(at 0.0000 20.0000)(size 3.2 3.2)(drill 1.4)(layers "*.Cu" "*.Mask"))
+)

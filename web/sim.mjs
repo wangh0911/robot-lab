@@ -541,6 +541,7 @@ export class Robot {
   }
   stop(msg) {
     this.motion?.halt()
+    this.armGuard?.hold()
     this.mcu?.halt()
     this.hw.endTrial(this)
     this.physics?.brake()
@@ -566,6 +567,7 @@ export class Robot {
   reset() {
     if (this.mcu?.faultBits || this.hw.fault || this.overload || !this.sensor || this.slam?.lost)
       return this.log('请先排除故障')
+    if (this.armGuard && !this.armGuard.reset()) return this.log('防坠或电源联锁未就绪')
     this.stop()
     this.lock = false
     this.replan()
@@ -717,11 +719,17 @@ export class Robot {
     }
     if (!this.ready) return
     const move = (x, y, s) => x + clamp(y - x, -s, s)
-    for (const a of this.arms) {
+    if (this.chassis?.guard && !this.armGuard) this.armGuard = new this.chassis.guard()
+    const permits = this.armGuard?.step(this.arms,dt)
+    if (this.armGuard?.fault) {
+      this.lock=true
+      return this.stop('联锁停车 · '+this.armGuard.fault)
+    }
+    for (const [i,a] of this.arms.entries()) {
       if (this.mcu) continue
-      a.angle = move(a.angle, a.target, dt * 65)
+      if (!permits || permits[i]===1) a.angle = move(a.angle, a.target, dt * (this.chassis?.shoulderRate ?? 65))
       a.gap = move(a.gap, a.open, dt * (this.chassis?.jawRate ?? 1.8))
-      a.slide = move(a.slide, a.extension, dt * (this.chassis?.wristSpeed ?? 0.21))
+      if (!permits || permits[i]===2) a.slide = move(a.slide, a.extension, dt * (this.chassis?.wristSpeed ?? 0.21))
       if (this.physics) continue
       if (a.item === 'table' && a.angle <= 1 && a.gap <= 0.2 && a.open === 0) a.item = 'held'
       if (a.item === 'held' && a.gap > 0.45) a.item = 'table'

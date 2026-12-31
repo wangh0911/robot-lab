@@ -1,0 +1,4 @@
+(sym_lib_table
+  (version 7)
+  (lib (name "XP24")(type "KiCad")(uri "${KIPRJMOD}/XP24.kicad_sym")(options "")(descr "XL650 D24.10 project library"))
+)

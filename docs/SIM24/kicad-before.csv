@@ -1,0 +1,17 @@
+﻿板,检查,类别,级别,更新前条数,处置
+XL22,DRC,extra_footprint,warning,4,安装孔定义为纯机械件
+XL22,DRC,lib_footprint_issues,warning,39,补齐项目级封装库及索引
+XL22,DRC,net_conflict,warning,199,对齐根页网名和空脚标识
+XL22,ERC,endpoint_off_grid,warning,35,移至1.27 mm网格
+XL22,ERC,lib_symbol_issues,warning,35,补齐项目级符号库及索引
+XP24,DRC,extra_footprint,warning,4,安装孔定义为纯机械件
+XP24,DRC,lib_footprint_issues,warning,15,补齐项目级封装库及索引
+XP24,DRC,net_conflict,warning,22,对齐根页网名和空脚标识
+XP24,ERC,endpoint_off_grid,warning,11,移至1.27 mm网格
+XP24,ERC,lib_symbol_issues,warning,11,补齐项目级符号库及索引
+XR24,DRC,extra_footprint,warning,4,安装孔定义为纯机械件
+XR24,DRC,lib_footprint_issues,warning,68,补齐项目级封装库及索引
+XR24,DRC,net_conflict,warning,160,对齐根页网名和空脚标识
+XR24,DRC,track_dangling,warning,2,删去两条不参与导通的4 mm顶层支线
+XR24,ERC,endpoint_off_grid,warning,64,移至1.27 mm网格
+XR24,ERC,lib_symbol_issues,warning,64,补齐项目级符号库及索引

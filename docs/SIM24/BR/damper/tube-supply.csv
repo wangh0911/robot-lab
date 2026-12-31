@@ -1,0 +1,13 @@
+﻿索引,部位,型号或规格,数量,来源,境内入口,依据,归口,复核重点,中国采购线索,资料
+P01,LC1,OTLP6-500A,2,进口品牌，上海入口,欧利晶上海,原厂目录,E3,限矩器与 TD62 共用一笔。49 mNm ±10% 仅起始，温漂、速度、间隙与批次均需复核。,https://www.origin-shanghai.com/cn/products4.php,https://www.origin-shanghai.com/cn/pdf/OTLP-ch.pdf#page=2
+P02,LC5,GKRW SS6702-2RS,2,中国，平台标注,高可智选,含税标价,P31,15×21×4，另测双密封阻力、倾斜、径向游隙和实重。,https://www.caloc.cn/product/B01/01/002/SS6702-2RS.html,
+P03,LC5,SKF W 61702-2RS1,2,进口品牌，批次未列,高可常州仓,待询价,替代 P31,展示价为零，不能按零元使用。重新复核密封、精度、授权和运费。,https://www.caloc.cn/product/B01/01/002/SS6702-2RS.html,
+P04,LJ1 LJ2 LC6 LC7,铜套 Ø7×2.8、轴承座和套管,1,大陆定制,嘉立创 CNC,工艺入口,P32,四套铜衬套、两座、四根外段套管。E4 已含齿轮、原支架和改轴。压入后同轴镗孔待工艺评估。,https://www.jlc-cnc.com/,
+P05,G06,304 管坯 Φ5×0.8,4,国内商家，产地待批次,深圳华鑫瑞达,规格表,P33,总净长 742 mm。外径 4.997 至 5.000，壁厚至少 0.72，须取得分选和圆度数据。原管尺寸不保证成品。,https://www.hxrdj.com/news/qiyexinwen/702.html,
+P06,G03 G04 G07,通槽与盲孔加工,1,大陆定制,嘉立创 CNC,工艺入口,P33,原 37 计入滑块和端板，另预留管材筛选、配磨和孔改造。孔距和端挡逐套记录。,https://www.jlc-cnc.com/,
+P07,G03,CSB-LIN 导向摩擦参考,0,国内品牌,浙江长盛,技术对照,非直装,制造方按 0.25 作示例。材料不保证 0.09，块料型号和对磨面未定。,https://www.csb-ep.cn/products/plastic-linear-bearings-323.html,
+P08,W05,JGA12-N20-12300 210:1,2,国内品牌,深圳新永泰,原厂目录,24,卷扬两只。另一对夹爪单独按 298 比 1，四只合计预留不变。,https://www.xytmotors.com/zh_cn/bianmaqi/155.html,
+P09,G10,JGA12-N20-12300 298:1,2,国内品牌,深圳新永泰,原厂目录,24,按 12 V、83 rpm、0.45 W 折算能力。P3 软件设 60 rpm，轴长、扭矩单位、低压折减、座内联接和反馈待复核。,https://www.xytmotors.com/zh_cn/bianmaqi/155.html,
+P10,G02,Gravity SEN0616,4,国内品牌,DFRobot 中国,商城标价,38,每片 32 元。四片 128 元从原反馈总预算中分摊。误差、剪切、迟滞、压盘和 X02 重量分配待测。,https://www.dfrobot.com.cn/goods-4015.html,
+P11,校准夹具,LH-S09A3 10 N,1,国内品牌,上海力恒,原厂目录,外部选配,用于离机校准，非机载。2 mV/V，0.05%FS 为分项。夹具、仪表、溯源和报价另核。,https://lh-sensor.com/index/product/detail?id=50,
+P12,校准备选,CDFT-10N-002-000,1,进口品牌，广州入口,广州锐拓,经销线索,外部替代,旧目录列 10 N 档，核在产、代理和原厂交期。未列为拟装件。,https://www.gz-sensor.com/Products/Show_6800.html,https://appmeas.co.uk/pdf/load-cells/CDFT.pdf#page=3
