@@ -1,0 +1,4 @@
+﻿小砾 SIM 30 · 灵巧手实验室 / 未放行制造
+请先完整解压。需要 Python 3.10+，Windows 双击 Start30.cmd。无 WebGL 时选 Start30CPU.cmd。
+其他平台运行 python -X utf8 Start30.py。仅本机服务。文本授权无需联网。
+结构件与计算边界见 docs/SIM30/设计评审.md，选型与国内采购渠道见 docs/SIM25/评审.md。

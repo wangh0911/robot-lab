@@ -1,0 +1,17 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>小砾 SIM 31 · 双臂共搬</title><link rel="icon" href="data:,"><link rel="stylesheet" href="lab30.css"><style>.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin:15px 0}.metrics article{min-width:0}.metrics strong{font-size:19px}.config p{margin-top:10px}#bar{display:flex;gap:12px;flex-wrap:wrap}#bar a{color:#196854}#info{padding:14px}#views{gap:4px}</style></head>
+<body><header><nav><strong><i>◉ ◉</i> 小砾 <small> / SIM 31</small></strong><a href="lab30.html">柔性力控</a><a href="lab31.html">全屋视觉 ↗</a></nav></header>
+<main><div class="lead"><div><small>XL650　/　P10　 +　 CARRIER</small><h1>双臂共搬试验台</h1></div><p>可伸缩托舌　 /　 双腕调平　 /　 重载概念样机</p></div>
+<div class="grid"><section class="scene"><div class="bar"><div id="views"><button>跟随</button><button>左爪</button><button>右爪</button><button>全景</button></div><small id="engine"></small></div>
+<div class="world"><canvas id="world"></canvas><b id="phase"></b><span id="pose"></span></div><div class="play"><button id="run">▶ 播放</button><input id="time" type="range" aria-label="回放" min="0" step=".01"><span id="sec"></span><select aria-label="回放速度" id="rate"><option>1</option><option selected>2</option><option>4</option></select></div><p id="info">把手、托舌和载物篮为概念几何。可拖动观察，滚轮缩放。</p></section>
+<section class="config"><h2>工况参数</h2><div id="quick"><button id="both">双臂托举</button><button id="one">单臂重载</button><button id="jam">失步</button></div><form id="form">
+<label>承载方式<select id="mode"><option value="both">双臂共搬</option><option value="left">左臂</option><option value="right">右臂</option></select></label>
+<label>含容器载荷 / g<select id="grams"></select></label>
+<label>托底方式<select id="support"><option value="1">托舌承载</option><option value="0">仅摩擦</option></select></label>
+<label>重心偏置 / mm<select id="offset"></select></label>
+<label>地面<select id="floor"><option value="rug">地毯</option><option value="hard">硬地</option><option value="wood">木地板</option></select></label>
+<label>路段<select id="kind"><option value="step">门槛</option><option value="bumpy">交错凸块</option><option value="rail">双道滑轨</option><option value="flat">平路</option></select></label>
+<label>高度 / mm<select id="height"></select></label><label>速度 / m·s⁻¹<select id="speed"></select></label>
+<label>故障测试<select id="fault"><option value="">正常</option><option value="jam">托舌未到位</option><option value="lag">右腕失步</option></select></label>
+<button id="calculate">计算并播放</button></form><div role="status" id="summary"></div><p>独立试验台。全屋仿真保持 P9 的 150 g 限载与分时升降联锁。</p></section></div>
+<div id="metrics" class="metrics"></div><section class="evidence"><h2>300 组软件工况</h2><div id="results"></div><p>每组从把手就位开始，模拟伸托、同步提升、路段运输、停车放下与撤托。每次重建物理世界。轴应力 ≤ 180 MPa、横向偏移 ≤ 50 mm 才计入筛选通过。结果不能推算材料寿命或真实安全载荷。</p><div id="files"><button id="csv">下载 300 组原始数据 ↓</button></div></section>
+</main><script type="module" src="lift31.mjs"></script></body></html>

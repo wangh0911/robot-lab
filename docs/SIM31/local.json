@@ -1,0 +1,24 @@
+[
+  {
+    "grams": 75,
+    "success": false,
+    "reason": "已暂停 · 继续配送需授权",
+    "contacts": 1,
+    "validated": true,
+    "cloud": 0,
+    "arm": 0,
+    "error": null,
+    "lifted": true
+  },
+  {
+    "grams": 350,
+    "success": false,
+    "reason": "目标轮廓、质量或夹距不符合配送要求",
+    "contacts": 0,
+    "validated": false,
+    "cloud": 0,
+    "arm": 0,
+    "error": 2718.274364779949,
+    "lifted": false
+  }
+]

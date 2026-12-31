@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link rel="icon" href="data:," />
+    <title>小砾 · 全屋视觉与配送 / SIM 31</title>
+    <link rel="stylesheet" href="bench09.css" />
+    <link rel="stylesheet" href="home13.css" />
+    <link rel="stylesheet" href="dispatch14.css" />
+  <link rel="stylesheet" href="lab31.css"></head>
+  <body>
+    <header>
+      <div class="wrap row">
+        <a href="/" class="brand">◈　小砾　/　SIM 31</a>
+        <div class="row">
+          <a href="lift31.html">双臂重载</a><a href="lab30.html">柔性抓取</a>
+          <a href="home24.html?variant=P3">全屋建图</a><button id="export" disabled>导出配送 CSV ↓</button>
+        </div>
+      </div>
+    </header>
+    <main class="wrap">
+      <div class="row intro">
+        <div>
+          <small>HOME LAB　 /　 RGB-D + SLAM</small>
+          <a id="mechanical" href="lab31.html" style="display:block;color:#08788e;font-size:13px;font-weight:700">P9 柔性夹持</a><h1>全屋视觉与配送</h1><p id="face28" style="color:#08796d;font-weight:600"></p><p id="readout"></p><p>P9 柔性夹持 · 单件载荷 ≤ 150 g · 平面导航 · 模拟力与深度反馈</p><p id="grip31" style="font-weight:700;color:#08796d"></p>
+        </div>
+        <div class="row">
+          <span id="state" role="status">载入中…</span><button id="stop">停车</button
+          ><button id="estop">■　急停　Esc</button><button id="reset" hidden>复位</button>
+        </div>
+      </div>
+      <section class="open31">
+ <div class="row"><h2>开放词汇视觉 <small> / VISION</small></h2><span id="provider">正在检查本机服务…</span><button id="settingsBtn">模型设置</button></div>
+ <div id="settings" hidden>
+ <p>百炼北京 · qwen3-vl-plus。临时密钥只保留在本机服务进程内，关闭服务后清除。使用其他兼容服务可在项目目录配置 vision.local.json，详见评审。</p>
+ <div class="ask"><input id="workspace" autocomplete="off" placeholder="北京 Workspace ID（可选）"><input id="secret" type="password" autocomplete="off" placeholder="本机输入 API Key，请勿发到聊天中"><button id="save">启用临时密钥</button><button id="clear">清除临时密钥</button></div>
+ </div>
+ <div class="ask"><input id="query" maxlength="80" placeholder="输入任意物品或外观描述，如“蓝色带标签的包装”" aria-label="开放词汇目标">
+ <button id="inspect">识别头部画面</button><button id="filepick">选择照片</button><input type="file" id="photo" accept="image/jpeg,image/png,image/webp" hidden>
+ <select id="destination" aria-label="云端配送目的地"><option>书房</option><option>客厅</option><option>厨房</option><option>卧室</option></select>
+ <button class="primary" id="send">授权联网配送</button></div>
+ <div class="row tips"><label><input type="checkbox" id="consent"> 允许本次页面将所选图像和目标发给所示服务，可能产生费用</label><span id="usage">单次配送最多 8 帧</span></div>
+ <p id="status31" role="status">目标留空可描述整幅图。照片只用于识别，不会触发运动。语音示例「看看面前有什么」「授权把红色水杯送到书房」。未联网时可使用下方本地演练。</p>
+ <div class="analysis31" hidden id="analysis"><canvas id="result"></canvas><div><div class="row"><h2 id="imageTitle">识别结果</h2><button id="close31">收起</button></div><p id="description"></p><div id="labels"></div><button id="inspectPhoto" class="primary" hidden>发送所选照片识别</button></div></div>
+ <details id="samples"><summary>本地演练 · 自定义物品与放置位置</summary>
+ <p>可自定义名称。选择接近实物的几何外形、颜色和质量，用于碰撞与夹力验证。每次可放置一个自定义样品。先点「放入厨房」，或选择「地图点放」再点下方地图。离线示教靠轮廓匹配，示教分数为软件门限标记，不代表识别准确率。模拟外形只近似实际接触。</p>
+ <div class="ask"><input id="alias" value="柠檬糖" maxlength="40" aria-label="自定义名称"><select id="family" aria-label="样品轮廓"></select>
+ <input type="color" id="paint" value="#deb430" aria-label="样品颜色">
+ <label>宽 mm <input id="width31" type="number" min="55" max="150" value="84"></label>
+ <label>高 mm <input id="h31" type="number" min="36" max="155" value="74"></label>
+ <label>质量 g <input id="grams" type="number" min="10" max="800" value="75"></label></div>
+ <div class="ask"><button id="place">放入厨房</button><button id="bed">放入卧室</button><button id="spot">地图点放</button><button id="teach">授权示教配送</button><span id="sampleState"></span></div>
+ </details>
+</section>
+<div class="flow" id="flow">
+        <span>01　搜索</span><span>02　识别</span><span>03　对准</span><span>04　抓取</span
+        ><span>05　运输</span><span>06　交付</span>
+      </div>
+      <div class="two">
+        <section class="view">
+          <div class="row title">
+            <h2>三维住宅 <small id="backend"></small></h2>
+            <div class="tabs">
+              <button data-view="auto" aria-pressed="true">自动</button
+              ><button data-view="wide">全景</button><button data-view="near">跟随</button
+              ><button data-view="grip">夹爪</button>
+            </div>
+          </div>
+          <div class="surface"><canvas id="house" aria-label="三维住宅与机器人"></canvas></div>
+          <div class="row controls">
+            <label><input type="checkbox" id="walker" checked /> 运输时行人穿行</label
+            ><span id="avoid"></span
+            ><select id="speed" aria-label="仿真速度">
+              <option value="1">1× 实时</option>
+              <option value="4">4× 速度</option>
+              <option value="8" selected>8× 速度</option>
+              <option value="16">16× 速度</option>
+            </select>
+          </div>
+        </section>
+        <section class="dark">
+          <div class="row title">
+            <h2>头部相机 <small>640 × 400</small></h2>
+            <span id="frame"></span>
+          </div>
+          <div class="mapwrap">
+            <canvas id="eye" width="640" height="400" aria-label="最近一次相机识别画面"></canvas>
+          </div>
+          <div id="vision">正在接入本地模型</div>
+          <div class="metrics13">
+            <div>近距复核<b id="score">—</b></div>
+            <div>指尖接触<b id="fingers">—</b></div>
+            <div>提起高度<b id="height">—</b></div>
+            <div>落点偏差<b id="error">—</b></div>
+          </div>
+        </section>
+      </div>
+      <div class="two">
+        <section class="dispatch">
+          <div class="row">
+            <h2>本地杯盒配送</h2>
+            <span id="orderInfo"></span>
+          </div>
+          <div class="row pick">
+            <label
+              >寻找
+              <select id="item">
+                <option value="杯">杯子</option>
+                <option value="盒">盒子</option>
+              </select></label
+            >
+            <label
+              >送到
+              <select id="room">
+                <option>书房</option>
+                <option>客厅</option>
+                <option>厨房</option>
+                <option>卧室</option>
+              </select></label
+            >
+            <button class="primary" id="go">授权配送</button
+            ><button id="resume" hidden>授权继续配送</button>
+          </div>
+          <form id="order">
+            <button type="button" disabled id="mic">语音</button
+            ><input
+              id="text"
+              maxlength="110"
+              aria-label="配送口令"
+              placeholder="小砾，授权把杯子送到书房"
+            /><button>发送</button>
+          </form>
+          <p id="heard" role="status">语音或文字都可用。省略“授权”只预览任务。</p>
+        </section>
+        <section>
+          <div class="row">
+            <h2>任务记录</h2>
+            <small id="time"></small>
+          </div>
+          <ol id="events"></ol>
+        </section>
+      </div>
+      <div class="two lower">
+        <section>
+          <div class="row">
+            <h2>全屋地图 <small id="source"></small></h2>
+            <span id="hits"></span>
+          </div>
+          <canvas id="map" width="960" height="648" aria-label="全屋栅格与标记编辑"></canvas>
+        </section>
+        <section>
+          <h2>布置试验</h2>
+          <div class="row storage">
+            <select id="layout" aria-label="场景">
+              <option value="日常">日常 · 厨房有杯子</option>
+              <option value="换位">杯盒互换</option>
+              <option value="卧室">卧室有杯子</option>
+              <option value="缺货">缺少杯子</option></select
+            ><button id="restart">重置场景</button>
+          </div>
+          <p>选择场景后点「重置场景」，重新加载地图、物品与机器人。已暂停的任务也会清除。</p>
+          <div class="row storage">
+            <select id="tool" aria-label="地图编辑">
+              <option value="">仅查看</option>
+              <option value="杯">移动杯子</option>
+              <option value="盒">移动盒子</option>
+              <option value="样">自定义样品</option><option>收货点</option>
+              <option>擦除</option></select
+            ><button id="disconnect" disabled>模拟测力断线</button><button id="lost">模拟定位丢失</button>
+          </div>
+          <p>
+            停车后选工具，再点地图空地。红圈是杯子，蓝圈是盒子，金色十字是所选房间的收货点。摆放标记仅供观察。收货点按点击所在房间更新。编辑只在本次场景生效。
+          </p>
+          <p id="note" role="status"></p>
+          <details>
+            <summary>如何验证全屋配送</summary>
+            <p>
+              首选 SIM 13
+              在当前浏览器保存的全屋图。机器人按房间搜索，识别后先检查取送路线，再靠近复核。自动视角会在抓放时切到夹爪特写。相机保留最近一次识别帧，复核通过后冻结供查看。
+            </p>
+            <p>
+              按「语音」，等按钮变为「结束」，说“小砾，授权把盒子送到客厅”再点结束。每次只接受一件物品和一个目的地。说“停车”可暂停，急停请按
+              Esc。离开页面会暂停。复位后需说“小砾，授权继续配送”或点同名按钮。
+            </p>
+            <p>
+              仅软件实验。行人用仿真回波跟踪，物品用本地形状分类模型识别。放置到墙边、死角或狭窄区域可能导致无法识别或抓取。提起高度记录物体中心距地面的峰值。
+            </p>
+          </details>
+        </section>
+      </div>
+    </main>
+    <script type="module" src="dispatchDesk31.mjs"></script>
+  </body>
+</html>
