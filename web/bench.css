@@ -1,3 +1,6 @@
+#reviewLink,
+#testLink,
+#assemblyLink,
 #dispatchLink,
 #homeLink,
 #preciseLink,
@@ -36,6 +39,9 @@
   #benchPanel {
     order: -5;
   }
+  #reviewLink,
+  #testLink,
+  #assemblyLink,
   #dispatchLink,
   #homeLink,
   #preciseLink,
@@ -54,11 +60,16 @@
   }
 }
 
-@media (max-width: 1230px) {
+@media (max-width: 1360px) {
   .top {
     flex-wrap: wrap;
   }
   #online {
     display: none;
   }
+}
+@media (min-width: 891px) and (max-width: 1360px) {
+  header .bar { height: auto; min-height: 76px; padding-block: 9px; gap: 14px; }
+  header .brand { flex-shrink: 0; }
+  .top { justify-content: flex-end; row-gap: 5px; }
 }

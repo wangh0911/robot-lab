@@ -3,7 +3,7 @@ import { makeSoftware } from './software.mjs'
 import { box, makeRobot, poseRobot, group, cyl } from './model.mjs'
 import { mech as m, armPoint } from './spec15.mjs'
 import { rad, clamp } from './power16.mjs'
-export function stand(canvas, changed) {
+export function stand(canvas, changed, revision = null) {
   const s = new T.Scene(),
     camera = new T.OrthographicCamera(-1, 1, 1, -1, 0.01, 60)
   s.background = new T.Color(0xd5e5e9)
@@ -27,7 +27,7 @@ export function stand(canvas, changed) {
     render = makeSoftware(canvas)
   }
   const base = group(s),
-    bot = makeRobot(base),
+    bot = makeRobot(base, revision),
     road = group(base)
   const cup = cyl(bot.root, 0xe45531, 0.038, 0.116, 0, 0, 0),
     parcel = box(bot.root, 0x295bd5, 0.068, 0.048, 0.104, 0, 0, 0, 0.005)
@@ -147,7 +147,7 @@ export function stand(canvas, changed) {
     c.save()
     c.translate(961, 1100)
     c.rotate(-Math.PI / 2)
-    c.fillText('XL–650    /    SIM 16', 0, 0)
+    c.fillText(revision ? 'XL–650    /    B' : 'XL–650    /    SIM 16', 0, 0)
     c.restore()
     tex.needsUpdate = true
   }

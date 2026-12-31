@@ -1,0 +1,193 @@
+[hidden] {
+  display: none !important;
+}
+#pages {
+  background: #e2ebeb;
+}
+#pages button {
+  padding: 9px 18px;
+}
+#groups {
+  margin: 10px 0;
+}
+#groups button {
+  display: flex;
+  width: 100%;
+  justify-content: space-between;
+  border: none;
+  align-items: center;
+  border-bottom: 1px solid #eff1f0;
+  padding: 8px 7px;
+}
+#groups small {
+  font-size: 12px;
+  letter-spacing: 0;
+  color: #617881;
+  font-weight: 400;
+}
+#groups button.on {
+  background: #e4f4f0;
+  color: #00776c;
+}
+#groups button.on small {
+  color: #00776c;
+}
+#info {
+  min-height: 74px;
+  margin-bottom: 10px;
+}
+#progress {
+  width: 100%;
+  margin: 12px 0;
+}
+#changes {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+#changes b {
+  color: #086f65;
+  font-size: 15px;
+}
+footer {
+  margin: 20px 0 36px;
+  color: #56727e;
+  font-size: 13px;
+}
+.pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin: 12px 0;
+}
+.pair > div {
+  position: relative;
+  min-width: 0;
+}
+.pair canvas {
+  display: block;
+  width: 100%;
+  height: clamp(260px, 33vw, 520px);
+  touch-action: none;
+  border-radius: 12px;
+  cursor: grab;
+}
+.pair h3 {
+  position: absolute;
+  top: 0;
+  left: 12px;
+  border-radius: 8px;
+  background: #18424d;
+  color: white;
+  padding: 5px 10px;
+  font-size: 13px;
+  pointer-events: none;
+}
+.pair > div + div h3 {
+  background: #00786e;
+}
+#left,
+#right {
+  margin: 8px 0;
+  font-size: 13px;
+  line-height: 1.95;
+}
+#left b,
+#right b {
+  color: #08756d;
+}
+#seek {
+  flex: 1;
+  min-width: 50px;
+}
+#cases {
+  max-width: 72%;
+}
+#filters {
+  overflow: auto;
+  justify-content: flex-start;
+}
+#filters button {
+  flex: none;
+}
+#clock {
+  min-width: 65px;
+}
+.scroll {
+  overflow: auto;
+  max-height: 500px;
+}
+#results thead th {
+  background: #fff;
+  position: sticky;
+  top: 0;
+}
+#results button {
+  padding: 4px 10px;
+  color: #08756d;
+}
+#results tr:hover {
+  background: #eff9f7;
+}
+#plateView {
+  max-height: 310px;
+  margin: 15px 0;
+  width: 100%;
+  background: #e9f2f3;
+  border-radius: 10px;
+}
+button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.between {
+  flex-wrap: wrap;
+  gap: 7px;
+}
+@media (max-width: 820px) {
+  .intro {
+    flex-wrap: wrap;
+  }
+  #pages {
+    width: 100%;
+  }
+  #pages button {
+    padding: 8px 4px;
+  }
+  .pair,
+  #changes {
+    grid-template-columns: 1fr;
+  }
+  #changes {
+    gap: 0;
+  }
+  .pair canvas {
+    height: clamp(178px, 52vw, 310px);
+  }
+  #cases {
+    max-width: 100%;
+    font-size: 12px;
+  }
+  #strip strong {
+    font-size: 14px;
+  }
+  #strip div {
+    padding: 0 6px;
+  }
+  .pair {
+    gap: 0;
+  }
+  #left,
+  #right {
+    font-size: 12px;
+  }
+  #filters button,
+  button,
+  select {
+    padding: 6px 8px;
+  }
+  nav {
+    gap: 6px;
+    font-size: 12px;
+  }
+}

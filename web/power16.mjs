@@ -103,12 +103,15 @@ const sy = fixed(3) - 2 * m.armMass * 0.274,
 export function balance(p, angle = p.angle, stroke = 0, held = true) {
   const a = p.arm / 1000,
     load = held ? p.grams / 1000 : 0
-  const mass = dryMass + 2 * (a - m.armMass) + load
-  const limb = armPoint(angle, stroke * 0.38, m.armLever, m.shoulder - 0.274)
+  const d = p.design,
+    lever = d?.lever ?? m.armLever,
+    armY = d?.armY ?? 0.274
+  const mass = d ? d.fixed + 2 * a + load : dryMass + 2 * (a - m.armMass) + load
+  const limb = armPoint(angle, stroke * 0.38, lever, m.shoulder - armY)
   const grip = armPoint(angle, stroke)
   const x = ((p.side ? -1 : 1) * m.side * load) / mass
-  const y = (sy + a * (limb.y + 0.274) + load * grip.y) / mass
-  const z = (sz + a * (limb.z + m.armLever) + load * grip.z) / mass
+  const y = ((d?.sy ?? sy) + a * (limb.y + armY) + load * grip.y) / mass
+  const z = ((d?.sz ?? sz) + a * (limb.z + lever) + load * grip.z) / mass
   return { x, y, z, mass, grip, limb }
 }
 export function edges(p, b, acceleration = 0, lateral = 0, yaw = 0) {
@@ -117,8 +120,8 @@ export function edges(p, b, acceleration = 0, lateral = 0, yaw = 0) {
   const forward = b.z - (b.y * (G * Math.sin(g) * Math.cos(yaw) + acceleration)) / normal
   const left = b.x - (b.y * (-G * Math.sin(g) * Math.sin(yaw) + lateral)) / normal
   return {
-    front: 1000 * (m.trackSpan / 2 - forward),
-    rear: 1000 * (m.trackSpan / 2 + forward),
+    front: 1000 * ((p.design?.front ?? m.trackSpan / 2) - forward),
+    rear: 1000 * ((p.design?.rear ?? m.trackSpan / 2) + forward),
     side: 1000 * (m.track / 2 - Math.abs(left)),
   }
 }
@@ -136,7 +139,8 @@ export function grasp(p, b, az = 0, ay = 0, ax = 0) {
       a * (acc * b.limb.z + along * (m.shoulder - b.limb.y)),
   )
   return {
-    torque,
+    joint: torque,
+    torque: p.design ? torque / (p.design.ratio * p.design.eta) : torque,
     gripN: Math.min(capacity - need, 2 * p.force - Math.abs(ax) * kg),
     need,
     capacity,

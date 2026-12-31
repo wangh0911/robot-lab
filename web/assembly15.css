@@ -402,6 +402,7 @@ th {
     font-size: 16px;
   }
   nav {
+    flex-wrap: wrap;
     order: 3;
     width: 100%;
     justify-content: space-around;

@@ -92,11 +92,21 @@ function road(p, rows) {
     const attach = (desc) => world.createCollider(desc.setDensity(0).setFriction(0), body)
     const belts = [1, -1].map((d) =>
       attach(
-        R.ColliderDesc.capsule(m.trackSpan / 2, m.trackR + m.pad / 2)
-          .setTranslation((d * m.track) / 2, m.trackR + m.pad / 2, 0)
-          .setRotation({ x: Math.SQRT1_2, y: 0, z: 0, w: Math.SQRT1_2 }),
+        p.design
+          ? R.ColliderDesc.convexHull(p.design.hull).setTranslation((d * m.track) / 2, 0, 0)
+          : R.ColliderDesc.capsule(m.trackSpan / 2, m.trackR + m.pad / 2)
+              .setTranslation((d * m.track) / 2, m.trackR + m.pad / 2, 0)
+              .setRotation({ x: Math.SQRT1_2, y: 0, z: 0, w: Math.SQRT1_2 }),
       ),
     )
+    if (p.design?.sidePlate) {
+      const {
+        mount: { x, y, z },
+        sidePlate: { w, h, t },
+      } = p.design
+      for (const sign of [-1, 1])
+        attach(R.ColliderDesc.cuboid(t / 2000, h / 2000, w / 2000).setTranslation(sign * x, y, z))
+    }
     attach(R.ColliderDesc.cuboid(0.134, 0.134, 0.164).setTranslation(0, 0.175, 0))
     attach(R.ColliderDesc.cuboid(0.162, 0.122, 0.156).setTranslation(0, 0.304, 0))
     attach(R.ColliderDesc.cuboid(0.13, 0.06, 0.062).setTranslation(0, m.headY, 0))
@@ -386,9 +396,10 @@ function endurance(p, rows) {
   }
   return { message: trip || '运行完成', trip, distance, running, pass: !trip }
 }
-export function trial(id, overrides = {}) {
-  const p = plan(id, overrides),
+export function trial(id, overrides = {}, design = null) {
+  const p = plan(id, design ? { arm: design.arm, ...overrides } : overrides),
     rows = []
+  if (design) p.design = design
   const result =
     id === 'grip'
       ? gripTest(p, rows)

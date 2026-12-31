@@ -53,8 +53,8 @@ function cyl(p, c, r, h, x, y, z, axis = 'y') {
   if (axis === 'z') m.rotation.x = Math.PI / 2
   return m
 }
-function plate(parent, id, color, x, y, z, vertical = false) {
-  const part = plates[id],
+function plate(parent, id, color, x, y, z, vertical = false, list = plates) {
+  const part = list[id],
     w = part.w / 2000,
     h = part.h / 2000
   const obj = mesh(
@@ -93,14 +93,18 @@ function plate(parent, id, color, x, y, z, vertical = false) {
   else obj.rotation.x = Math.PI / 2
   obj.name = part.id
 }
-function makeRobot(s) {
+function makeRobot(s, revision = null) {
+  const rev = !!revision,
+    driveZ = rev ? -0.165 : -0.14
+  const panel = (...args) => plate(...args, revision?.plates)
+
   const root = group(s),
     arms = [],
     eyes = [],
     wheels = [],
     treads = [],
     modules = []
-  root.name = 'XIAOLI_650'
+  root.name = rev ? 'XL650_B' : 'XIAOLI_650'
   function unit(name, key, dx, dy, dz) {
     const g = group(root)
     g.name = name
@@ -111,9 +115,9 @@ function makeRobot(s) {
     power = unit('动力电池', 'power', 0, 0, 0.35),
     controls = unit('控制与配电', 'controls', 0, 0.115, -0.18),
     skin = unit('可拆外壳', 'skin', 0, 0.19, -0.44)
-  plate(frame, 0, metal, 0, 0.171, 0)
-  plate(frame, 1, dark, 0, 0.043, 0)
-  plate(frame, 3, metal, 0, 0.411, 0)
+  panel(frame, 0, metal, 0, 0.171, 0, false)
+  panel(frame, 1, dark, 0, 0.043, 0, false)
+  panel(frame, 3, metal, 0, 0.411, 0, false)
   for (const i of [-1, 1]) {
     for (const j of [-1, 1]) {
       box(frame, metal, 0.02, 0.124, 0.02, i * 0.125, 0.107, j * 0.109, 0)
@@ -121,33 +125,47 @@ function makeRobot(s) {
       cyl(frame, metal, 0.005, 0.004, i * 0.144, 0.411, j * 0.135)
     }
     box(frame, metal, 0.02, 0.018, 0.29, i * 0.144, 0.4, 0, 0)
-    box(frame, metal, 0.021, 0.052, 0.1, i * 0.143, 0.37, 0, 0)
+    box(frame, metal, 0.021, 0.052, rev ? 0.078 : 0.1, i * 0.143, 0.37, 0, 0)
     box(frame, dark, 0.012, 0.126, 0.312, i * 0.128, 0.107, 0.002, 0)
     for (const j of [-1, 1]) box(frame, orange, 0.018, 0.014, 0.03, i * 0.13, 0.115, j * 0.087, 0)
-    cyl(frame, metal, 0.019, 0.095, i * 0.061, 0.08, -0.14, 'x')
-    cyl(frame, dark, 0.021, 0.024, i * 0.113, 0.08, -0.14, 'x')
-    cyl(frame, orange, 0.004, 0.049, i * 0.147, 0.08, -0.14, 'x')
+    cyl(frame, metal, 0.019, 0.095, i * 0.061, 0.08, driveZ, 'x')
+    cyl(frame, dark, 0.021, 0.024, i * 0.113, 0.08, driveZ, 'x')
+    cyl(
+      frame,
+      orange,
+      rev ? 0.005 : 0.004,
+      rev ? 0.1 : 0.049,
+      i * (rev ? 0.175 : 0.147),
+      0.08,
+      driveZ,
+      'x',
+    )
   }
-  box(power, 0x214958, 0.22, 0.076, 0.158, 0, 0.115, 0.018, 0.01)
+  const pack = rev ? group(power, 0, -0.025, -0.037) : power
+  box(pack, 0x214958, 0.22, 0.076, 0.158, 0, 0.115, 0.018, 0.01)
   for (const side of [-1, 1])
-    box(power, rubber, 0.021, 0.08, 0.162, 0.076 * side, 0.115, 0.018, 0.003)
-  box(power, orange, 0.11, 0.022, 0.005, 0, 0.115, 0.099)
-  box(power, metal, 0.215, 0.004, 0.196, 0, 0.074, 0.012, 0)
-  for (const i of [-1, 1]) box(power, metal, 0.016, 0.028, 0.162, 0.094 * i, 0.059, 0, 0)
-  // Isolated controller, driver and DC converter envelopes on a raised tray.
-  box(controls, metal, 0.25, 0.004, 0.212, 0, 0.217, -0.01, 0)
+    box(pack, rubber, 0.021, 0.08, 0.162, 0.076 * side, 0.115, 0.018, 0.003)
+  box(pack, orange, 0.11, 0.022, 0.005, 0, 0.115, 0.099)
+  box(pack, metal, 0.215, 0.004, 0.196, 0, 0.074, 0.012, 0)
   for (const i of [-1, 1])
-    for (const j of [-1, 1]) cyl(controls, dark, 0.005, 0.042, 0.084 * i, 0.195, 0.06 * j)
+    box(power, metal, 0.016, rev ? 0.0025 : 0.028, 0.162, 0.094 * i, rev ? 0.04575 : 0.059, 0, 0)
+  // Isolated controller, driver and DC converter envelopes on a raised tray.
+  const board = rev ? group(controls, 0, -0.028, 0) : controls
+  if (rev) panel(board, 4, metal, 0, 0.217, -0.01, false)
+  else box(controls, metal, 0.25, 0.004, 0.212, 0, 0.217, -0.01, 0)
+  for (const i of [-1, 1])
+    for (const j of [-1, 1])
+      cyl(controls, dark, 0.005, rev ? 0.014 : 0.042, 0.084 * i, rev ? 0.18 : 0.195, 0.06 * j)
   for (const [i, x, z, w, d] of [
     [0, -0.078, 0.008, 0.053, 0.092],
     [1, 0.041, -0.031, 0.104, 0.088],
     [2, 0.035, 0.056, 0.094, 0.046],
   ]) {
-    box(controls, i === 1 ? 0x126053 : 0x186585, w, 0.005, d, x, 0.224, z, 0)
-    box(controls, i ? dark : metal, w * 0.56, 0.014, d * 0.53, x, 0.234, z, 0.001)
+    box(board, i === 1 ? 0x126053 : 0x186585, w, 0.005, d, x, 0.224, z, 0)
+    box(board, i ? dark : metal, w * 0.56, 0.014, d * 0.53, x, 0.234, z, 0.001)
     for (const side of [-1, 1])
       box(
-        controls,
+        board,
         i ? orange : rubber,
         0.009,
         0.013,
@@ -159,11 +177,11 @@ function makeRobot(s) {
       )
     if (i)
       for (let k = -2; k <= 2; k++)
-        box(controls, metal, 0.004, 0.012, d * 0.52, x + k * 0.011, 0.246, z, 0)
+        box(board, metal, 0.004, 0.012, d * 0.52, x + k * 0.011, 0.246, z, 0)
   }
   // Split service covers, speaker grille, status lamp and rear harness access.
   for (const sign of [1, -1]) {
-    box(skin, ivory, 0.008, 0.222, 0.284, 0.159 * sign, 0.297, 0, 0.003)
+    box(skin, ivory, 0.008, rev ? 0.162 : 0.222, 0.284, 0.159 * sign, rev ? 0.267 : 0.297, 0, 0.003)
     box(skin, ivory, 0.32, 0.224, 0.016, 0, 0.299, 0.151 * sign, 0.007)
     box(skin, orange, 0.327, 0.032, 0.019, 0, 0.213, 0.154 * sign, 0.008)
     box(skin, orange, 0.01, 0.032, 0.3, 0.159 * sign, 0.213, 0, 0.004)
@@ -184,15 +202,19 @@ function makeRobot(s) {
     const x = (sign * M.track) / 2,
       side = sign > 0 ? 'L' : 'R'
     const truck = unit(side + '_履带', 'track', sign * 0.235, -0.053, 0)
-    plate(truck, 2, dark, sign * 0.147, 0.08, 0, true)
+    if (rev)
+      panel(truck, 2, dark, sign * revision.mount.x, revision.mount.y, revision.mount.z, true)
+    else plate(truck, 2, dark, sign * 0.147, 0.08, 0, true)
     // Roller faces sit inside the belt. Idler + tension screw at the nose.
-    for (const [z, y, r] of [
-      [-0.14, 0.08, M.driveRadius],
-      [0.14, 0.08, M.driveRadius],
-      [-0.045, 0.045, 0.035],
-      [0.045, 0.045, 0.035],
-      [0, 0.124, 0.026],
-    ]) {
+    for (const [z, y, r] of rev
+      ? revision.rims
+      : [
+          [-0.14, 0.08, M.driveRadius],
+          [0.14, 0.08, M.driveRadius],
+          [-0.045, 0.045, 0.035],
+          [0.045, 0.045, 0.035],
+          [0, 0.124, 0.026],
+        ]) {
       const w = group(truck, x, y, z)
       cyl(w, rubber, r, 0.079, 0, 0, 0, 'x')
       cyl(w, metal, r * 0.83, 0.082, 0, 0, 0, 'x')
@@ -212,11 +234,14 @@ function makeRobot(s) {
         )
       wheels.push({ w, side: sign > 0 ? 0 : 1, r })
     }
-    box(truck, metal, 0.008, 0.013, 0.058, 0.151 * sign, 0.106, 0.141, 0)
-    cyl(truck, orange, 0.007, 0.016, 0.151 * sign, 0.106, 0.175, 'z')
+    if (rev) revision.truckParts(truck, sign)
+    else {
+      box(truck, metal, 0.008, 0.013, 0.058, 0.151 * sign, 0.106, 0.141, 0)
+      cyl(truck, orange, 0.007, 0.016, 0.151 * sign, 0.106, 0.175, 'z')
+    }
     const tread = []
-    const pitch = (M.trackSpan + Math.PI * M.trackR) / 24
-    for (let j = 0; j < 48; j++) {
+    const pitch = rev ? revision.belt.length / 56000 : (M.trackSpan + Math.PI * M.trackR) / 24
+    for (let j = 0; j < (rev ? 56 : 48); j++) {
       const shoe = group(truck, x, 0.08, 0)
       box(shoe, rubber, M.treadWidth, M.pad, pitch * 0.95, 0, 0, 0, 0)
       box(shoe, dark, M.treadWidth + 0.002, 0.005, pitch * 0.46, 0, -0.002, 0, 0)
@@ -225,14 +250,23 @@ function makeRobot(s) {
     treads.push(tread)
     const mount = unit(side + '_机械臂', 'arm', sign * 0.32, 0.125, 0.068)
     const arm = group(mount, M.side * sign, M.shoulder, 0)
-    cyl(arm, dark, 0.055, 0.107, 0, 0, 0, 'x')
-    cyl(arm, orange, 0.041, 0.112, 0, 0, 0, 'x')
-    cyl(arm, metal, 0.025, 0.118, 0, 0, 0, 'x')
-    cyl(arm, dark, 0.011, 0.124, 0, 0, 0, 'x')
-    box(arm, ivory, 0.074, 0.182, 0.076, 0, -0.068, 0.064, 0.014).rotation.x = -0.76
-    cyl(arm, dark, 0.042, 0.083, 0, -M.drop, 0.128, 'x')
-    cyl(arm, orange, 0.025, 0.091, 0, -M.drop, 0.128, 'x')
-    box(arm, metal, 0.055, 0.041, 0.163, 0, -M.drop, 0.208, 0.007)
+    if (rev)
+      revision.shoulder(
+        arm,
+        unit(side + '_减速座', 'gear', sign * 0.165, 0.055, -0.15),
+        sign,
+        panel,
+      )
+    else {
+      cyl(arm, dark, 0.055, 0.107, 0, 0, 0, 'x')
+      cyl(arm, orange, 0.041, 0.112, 0, 0, 0, 'x')
+      cyl(arm, metal, 0.025, 0.118, 0, 0, 0, 'x')
+      cyl(arm, dark, 0.011, 0.124, 0, 0, 0, 'x')
+      box(arm, ivory, 0.074, 0.182, 0.076, 0, -0.068, 0.064, 0.014).rotation.x = -0.76
+      cyl(arm, dark, 0.042, 0.083, 0, -M.drop, 0.128, 'x')
+      cyl(arm, orange, 0.025, 0.091, 0, -M.drop, 0.128, 'x')
+      box(arm, metal, 0.055, 0.041, 0.163, 0, -M.drop, 0.208, 0.007)
+    }
     const wrist = group(arm)
     const slides = [0, 1, 2].map((j) =>
       box(
@@ -285,7 +319,7 @@ function makeRobot(s) {
   cyl(tower, orange, 0.045, 0.006, 0, M.laserY + 0.008, 0)
   cyl(tower, metal, 0.034, 0.004, 0, M.height - 0.002, 0)
   box(tower, light, 0.018, 0.005, 0.004, 0, M.laserY - 0.004, 0.042, 0.001)
-  return { root, head, yaw, arms, eyes, wheels, treads, modules }
+  return { root, head, yaw, arms, eyes, wheels, treads, modules, revision }
 }
 
 function poseRobot(bot, r) {
@@ -313,6 +347,17 @@ function poseRobot(bot, r) {
     P = 2 * (L + U)
   bot.treads.forEach((side, i) =>
     side.forEach((m, j) => {
+      if (bot.revision) {
+        const path = bot.revision.belt
+        const [z, y, a, len] = path.shoe(
+          (j * path.length) / side.length - r.physics.roll[i] * M.driveRadius * 1000,
+        )
+        m.scale.z = (len * 56) / path.length
+        m.position.y = y / 1000
+        m.position.z = z / 1000
+        m.rotation.x = -a
+        return
+      }
       const u = ((((j * P) / side.length - r.physics.roll[i] * M.driveRadius) % P) + P) % P
       let a = 0,
         z,
