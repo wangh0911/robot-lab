@@ -21,11 +21,17 @@ export const profiles = Object.fromEntries(
     },
   ]),
 )
-export function selectProfile() {
+export function selectProfile(extra=null) {
   const q = new URLSearchParams(location.search)
-  const id = q.get('design') === 'L' ? 'L' : 'B'
-  const profile = profiles[id]
+  const id = extra ? extra.id : q.get('design') === 'L' ? 'L' : 'B'
+  const profile = extra ?? profiles[id]
   const el = document.getElementById('mechanical')
+  if(extra){
+    el.href='lab20.html'
+    const brand=document.querySelector('header .brand')
+    if(brand)brand.textContent='◈　小砾　/　SIM 20'
+    document.title=document.title.replace(/SIM 1[34]/,'SIM 20')
+  }
   el.textContent = profile.label + ' · ' + profile.mass.toFixed(2) + ' kg　/　结构校核 ↗'
   for (const a of document.querySelectorAll(
     'a[href="dispatch14.html"],a[href="home13.html"],#mechanical',

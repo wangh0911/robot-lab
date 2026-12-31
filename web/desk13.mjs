@@ -4,7 +4,9 @@ import { dist } from './sim.mjs'
 import { scene13 } from './scene13.mjs'
 
 import { selectProfile } from './profile18.mjs'
-const profile = selectProfile()
+const profile = new URLSearchParams(location.search).get('design')==='D20'
+ ? selectProfile({... (await import('./profile20.mjs')).profile20,geometry:await import('./model20.mjs')})
+ : selectProfile()
 const $ = (id) => document.getElementById(id)
 function write(id, s) {
   if ($(id).textContent !== String(s)) $(id).textContent = s

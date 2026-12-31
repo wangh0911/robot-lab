@@ -536,7 +536,7 @@ export class Delivery {
       return
     }
     if (r.run) return
-    if (this.elapsed > 8) return this.finish('操作超时，已停止配送')
+    if (this.elapsed > (r.chassis?.wristSpeed ? 15 : 8)) return this.finish('操作超时，已停止配送')
     switch (this.step) {
       case 'check':
         return this.verify()

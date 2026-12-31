@@ -203,7 +203,7 @@ export class Hardware {
     this.peak = Math.max(this.peak, this.watts)
     if (
       !this.trip &&
-      this.strain.some((v, i) => v > torqueLimit && r.arms[i].open === r.arms[i].gap)
+      this.strain.some((v, i) => v > (r.chassis?.limit ?? torqueLimit) && r.arms[i].open === r.arms[i].gap)
     ) {
       this.trip = true
       r.stop('负载超限 · 已停止抬升，请在硬件实验中卸下配重')

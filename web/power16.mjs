@@ -84,7 +84,7 @@ export function plan(id, changes = {}) {
     ['turn', 0, 3],
     ['brake', 0.5, 8],
     ['grams', 0, 800],
-    ['arm', 100, 800],
+    ['arm', 100, changes.d20 ? 1200 : 800],
     ['force', 0.1, 15],
     ['friction', 0.05, 1.5],
     ['accel', 0.1, 4],
@@ -107,7 +107,7 @@ export function balance(p, angle = p.angle, stroke = 0, held = true) {
     lever = d?.lever ?? m.armLever,
     armY = d?.armY ?? 0.274
   const mass = d ? d.fixed + 2 * a + load : dryMass + 2 * (a - m.armMass) + load
-  const limb = armPoint(angle, stroke * 0.38, lever, m.shoulder - armY)
+  const limb = armPoint(angle, stroke * (d?.slideFraction ?? 0.38), lever, m.shoulder - armY)
   const grip = armPoint(angle, stroke)
   const x = ((p.side ? -1 : 1) * m.side * load) / mass
   const y = ((d?.sy ?? sy) + a * (limb.y + armY) + load * grip.y) / mass
@@ -140,7 +140,7 @@ export function grasp(p, b, az = 0, ay = 0, ax = 0) {
   )
   return {
     joint: torque,
-    torque: p.design ? torque / (p.design.ratio * p.design.eta) : torque,
+    torque: p.design ? Math.abs(torque - (p.design.assist?.(p.angle) ?? 0)) / (p.design.ratio * p.design.eta) : torque,
     gripN: Math.min(capacity - need, 2 * p.force - Math.abs(ax) * kg),
     need,
     capacity,
@@ -156,16 +156,16 @@ export function electrical(p) {
   }
 }
 export function drive(v, demand, supply, p) {
-  const c = motor,
-    w = v / m.driveRadius
+  const c = p.design?.motor ?? motor,
+    w = v / (p.design?.radius ?? m.driveRadius)
   const resistance = c.R
   // Current and torque limited by terminal voltage and opposing back EMF.
   const oppose = demand * v < 0
   const maxI = Math.max(
     0,
-    Math.min(p.current, (supply + (oppose ? 1 : -1) * Math.abs(w) * c.K) / resistance),
+    Math.min(p.current, c.maxI, (supply + (oppose ? 1 : -1) * Math.abs(w) * c.K) / resistance),
   )
-  const current = Math.min(Math.abs(demand) / (c.eta * c.K) + c.I0, maxI)
+  const current = Math.min(Math.min(Math.abs(demand), p.design?.limit ?? Infinity) / (c.eta * c.K) + c.I0, maxI)
   const torque = Math.sign(demand) * Math.max(0, current - c.I0) * c.eta * c.K
   const power =
     Math.max(0, w * torque) / c.eta +
@@ -183,7 +183,7 @@ export function energy(p, e, motors, dt, extra = 0) {
   e.wh = Math.max(0, e.wh - (voc * amps * dt) / 3600)
   for (const [i, u] of motors.entries()) {
     const resistance = c.thermalR * (p.fault === 'hot' ? 5 : 1)
-    const steady = c.ambient + resistance * c.R * u.current ** 2
+    const steady = c.ambient + resistance * (p.design?.motor?.R ?? c.R) * u.current ** 2
     e.temp[i] = steady + (e.temp[i] - steady) * Math.exp(-dt / (resistance * c.thermalC))
   }
   const temp = Math.max(...e.temp),

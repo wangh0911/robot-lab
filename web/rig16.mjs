@@ -20,7 +20,7 @@ const dt = 0.005
 const idle = { current: 0, torque: 0, power: 0 }
 const zero = { x: 0, y: 0, z: 0 }
 function condition(p, b, hold) {
-  return hold.torque > m.torque ? '肩部过载' : hold.gripN < 0 ? '夹持不足' : ''
+  return hold.torque > (p.design?.limit ?? m.torque) ? '肩部过载' : hold.gripN < 0 ? '夹持不足' : ''
 }
 function packet(t, b, hold, battery, extra = {}) {
   return {
@@ -179,11 +179,11 @@ function road(p, rows) {
       for (let j = 0; j < 2; j++) {
         const sign = j ? -1 : 1
         const v = speed - (sign * spin * m.track) / 2
-        const tau = (desired - (sign * yawForce) / m.track) * m.driveRadius
+        const tau = (desired - (sign * yawForce) / m.track) * (p.design?.radius ?? m.driveRadius)
         const dead = p.fault === 'left' && j === 0 && injected
         const u = dead ? idle : drive(jam ? 0 : v, jam ? 100 : tau, power.voltage, p)
         motors.push(u)
-        const push = u.torque / m.driveRadius
+        const push = u.torque / (p.design?.radius ?? m.driveRadius)
         const active = i < 2 || touching(belts[j])
         const k = active ? Math.min(1, friction / Math.max(0.0001, Math.hypot(push, lateral))) : 0
         const f = push * k - (active ? rr / 2 : 0),
@@ -199,7 +199,7 @@ function road(p, rows) {
             },
             true,
           )
-        roll[j] += jam ? 0 : (v * dt) / m.driveRadius
+        roll[j] += jam ? 0 : (v * dt) / (p.design?.radius ?? m.driveRadius)
       }
       const battery = energy(p, power, motors, dt, 1.5)
       const accel = (speed - previous) / dt
@@ -215,6 +215,7 @@ function road(p, rows) {
       else holdTime = 0
       if (jam) blocked += dt
       const protection =
+        (p.design?.motor && speed > p.speed * 1.25 + .02 ? '超速中止' : '') ||
         battery.cut ||
         (Math.max(Math.abs(bank), Math.abs(pitch)) > 32
           ? '姿态越限'
@@ -309,7 +310,7 @@ function gripTest(p, rows) {
   const cup = p.object === 'cup'
   const height = cup ? 0.116 : 0.048
   const stroke = 0.247 - Math.max(0.029, height / 2)
-  const T = Math.max(0.6, Math.sqrt((6 * stroke) / p.accel)),
+  const T = Math.max(p.design?.assist ? 1.5*stroke/.02094 : .6, Math.sqrt((6 * stroke) / p.accel)),
     e = electrical(p)
   let slip = 0,
     fall = 0,
@@ -329,7 +330,7 @@ function gripTest(p, rows) {
     const load = grasp(p, b, 0, ay)
     const closed = clamp(Math.min(t / 0.55, (end - t) / 0.55), 0, 1)
     if (hold) {
-      if (load.torque > m.torque) trip = '肩部过载'
+      if (load.torque > (p.design?.limit ?? m.torque)) trip = '肩部过载'
       if (p.grams) {
         fall = Math.max(0, fall - (0.01 * load.gripN) / (p.grams / 1000))
         slip = Math.min(slip + fall * 0.01, stroke - slide)
@@ -361,7 +362,7 @@ function endurance(p, rows) {
   const rolling = surfaces[p.ground].rolling
   const load = grasp(p, b),
     margins = edges(p, b, 0)
-  const required = (b.mass * (G * Math.sin(p.grade * rad) + rolling * n) * m.driveRadius) / 2
+  const required = (b.mass * (G * Math.sin(p.grade * rad) + rolling * n) * (p.design?.radius ?? m.driveRadius)) / 2
   let trip = '',
     distance = 0,
     running = 0
@@ -371,7 +372,7 @@ function endurance(p, rows) {
     const battery = energy(p, e, [u, u], 1, 1.5)
     const feasible =
       Math.abs(u.torque - required) < 1e-6 &&
-      Math.abs(required) <= (b.mass * n * surfaces[p.ground].mu * m.driveRadius) / 2
+      Math.abs(required) <= (b.mass * n * surfaces[p.ground].mu * (p.design?.radius ?? m.driveRadius)) / 2
     trip = battery.cut || condition(p, b, load) || (on && !feasible ? '持续驱动力不足' : '')
     if (on && feasible) {
       distance += p.speed
@@ -383,8 +384,8 @@ function endurance(p, rows) {
         angle: p.angle,
         distance,
         speed: on && feasible ? p.speed : 0,
-        rollL: distance / m.driveRadius,
-        rollR: distance / m.driveRadius,
+        rollL: distance / (p.design?.radius ?? m.driveRadius),
+        rollR: distance / (p.design?.radius ?? m.driveRadius),
         ampL: u.current,
         ampR: u.current,
         torqueL: u.torque,
@@ -397,7 +398,7 @@ function endurance(p, rows) {
   return { message: trip || '运行完成', trip, distance, running, pass: !trip }
 }
 export function trial(id, overrides = {}, design = null) {
-  const p = plan(id, design ? { arm: design.arm, ...overrides } : overrides),
+  const p = plan(id, design ? { arm: design.arm, d20: !!design.assist, ...overrides } : overrides),
     rows = []
   if (design) p.design = design
   const result =

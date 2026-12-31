@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>小砾 · 整机工程 / SIM 20</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="assembly15.css" />
+    <link rel="stylesheet" href="lab18.css" />
+    <style>
+      #remark {
+        font-size: 13px;
+        color: #556f76;
+        line-height: 1.8;
+        margin-top: 16px;
+      }
+      #metrics {
+        padding: 9px 14px;
+        background: #edf6f5;
+        border-radius: 10px;
+        margin-top: 14px;
+      }
+      #metrics div {
+        display: flex;
+        justify-content: space-between;
+        padding: 5px 0;
+        font-size: 13px;
+      }
+      #metrics b {
+        color: #03786c;
+      }
+      #metrics .fail {
+        color: #b64213;
+      }
+      aside h2 {
+        margin: 6px 0 14px;
+        font-size: 21px;
+      }
+      aside select {
+        width: 100%;
+      }
+      #sliders label.check {
+        display: flex;
+        gap: 6px;
+      }
+      #legend i {
+        width: 120px;
+        background: linear-gradient(90deg, #193587, #088aba, #1bb18c, #f2cf55, #eb642d, #a71224);
+      }
+      #sliders svg {
+        display: block;
+        width: 100%;
+        margin: 15px 0 0;
+      }
+      @media (max-width: 820px) {
+        #versions button {
+          padding: 8px 9px;
+        }
+        #views {
+          flex-wrap: wrap;
+        }
+        nav {
+          margin: auto;
+        }
+        #strip strong {
+          font-size: 13px;
+        }
+      }
+      #versions {
+        flex-wrap: wrap;
+      }
+      #versions button {
+        padding: 9px 14px;
+      }
+      .scroll {
+        max-height: 440px;
+      }
+      thead {
+        position: sticky;
+        top: 0;
+        background: #edf6f5;
+      }
+      @media (max-width: 820px) {
+        #versions button {
+          padding: 7px 6px;
+        }
+        #versions {
+          width: 100%;
+        }
+        #views {
+          flex-wrap: wrap;
+        }
+        #legend {
+          bottom: 34px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="wrap bar">
+        <a class="brand" href="/"
+          ><svg width="39" height="39" viewBox="0 0 44 44">
+            <rect width="44" height="44" rx="13" fill="#0d3940" />
+            <rect
+              x="7"
+              y="12"
+              width="30"
+              height="22"
+              rx="9"
+              fill="none"
+              stroke="white"
+              stroke-width="2.5"
+            />
+            <path
+              d="M16 20v6m12-6v6m-6-14V7"
+              stroke-linecap="round"
+              stroke="#63f2ce"
+              stroke-width="3.5"
+            /></svg
+          >小砾实验室 <small>SIM 20</small></a
+        >
+
+        <nav>
+          <a href="lab19.html">零件工程</a><a href="home13.html?design=D20">全屋导航</a
+          ><a id="delivery" class="primary" href="dispatch14.html?design=D20">全屋配送 ↗</a>
+        </nav>
+      </div>
+    </header>
+    <main class="wrap">
+      <div class="intro">
+        <div>
+          <small>XL–650　 /　 DESIGN REVIEW　 20.1</small>
+          <h1>整机工程实验室</h1>
+        </div>
+        <div class="switch" id="versions">
+          <button data-tab="cad">装配</button><button data-tab="drive">传动</button
+          ><button data-tab="fea">有限元</button><button data-tab="cable">散热</button
+          ><button data-tab="road">路测</button><button data-tab="cost">预算</button>
+        </div>
+      </div>
+      <div class="workspace">
+        <section id="viewport">
+          <canvas id="robot" aria-label="可旋转的装配模型与有限元网格"></canvas>
+          <div class="switch" id="views"></div>
+          <div class="zoom">
+            <button id="plus">＋</button><button id="minus">−</button><button id="reset">↺</button>
+          </div>
+          <div id="legend" hidden></div>
+          <div class="floor">
+            <span id="backend"></span><span id="caption">拖动旋转　·　滚轮缩放</span>
+          </div>
+        </section>
+        <aside>
+          <small id="tag"></small>
+          <h2 id="subject">正在载入模型…</h2>
+          <div id="sliders"></div>
+          <div id="metrics"></div>
+          <div id="remark"></div>
+        </aside>
+      </div>
+      <section id="strip"></section>
+      <section class="card">
+        <div class="between">
+          <h2 id="heading"></h2>
+          <button id="save">导出表格 ↓</button>
+        </div>
+        <div class="scroll"><table id="data"></table></div>
+        <p id="note"></p>
+      </section>
+      <footer>
+        小砾 XL–650　 /　 仅供软件评审。D20 STEP 和原始算例位于本地工程包。仅从本页上方进入 D20
+        导航及配送。
+      </footer>
+    </main>
+    <script type="module" src="lab20.mjs"></script>
+  </body>
+</html>

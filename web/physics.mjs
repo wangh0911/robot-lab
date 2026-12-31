@@ -57,6 +57,7 @@ export class Workshop {
       .setCcdEnabled(true)
     this.base = this.world.createRigidBody(chassis)
     // Flat-ground skid steer: upright rigid chassis, traction controlled independently of floor friction.
+    this.accel = r.chassis?.accel ?? 2.7
     const length = r.chassis?.halfLength ?? M.hullX,
       width = r.chassis?.halfWidth ?? M.hullZ
     this.hull = this.world.createCollider(
@@ -239,7 +240,7 @@ export class Workshop {
       spin = this.base.angvel().y
     const v = (r + l) / 2,
       omega = (r - l) / TRACK
-    const forward = clamp(v - (vel.x * c - vel.z * s), -2.7 * dt, 2.7 * dt)
+    const forward = clamp(v - (vel.x * c - vel.z * s), -this.accel * dt, this.accel * dt)
     const side = clamp(vel.x * s + vel.z * c, -3 * dt, 3 * dt)
     const mass = this.base.mass()
     this.base.applyImpulse(

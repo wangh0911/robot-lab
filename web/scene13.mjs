@@ -174,7 +174,7 @@ export function scene13(initial, mode, forceCPU, decorate, geometry = null) {
   add(s, new T.DirectionalLight(0xfff8e9, 2.36), 3, 6, 4)
   apartment(s)
   const sync = decorate?.(s)
-  const bot = makeRobot(s, geometry),
+  const bot = geometry?.make20 ? geometry.make20(s) : makeRobot(s, geometry),
     person = pedestrian(s),
     shade = group(s)
   shadow(shade, 0.89, 0.78)
@@ -255,7 +255,8 @@ export function scene13(initial, mode, forceCPU, decorate, geometry = null) {
       cam.lookAt(x, 0.26, z)
     }
     cam.updateProjectionMatrix()
-    poseRobot(bot, r)
+    if (bot.pose) bot.pose(r)
+    else poseRobot(bot, r)
     shade.position.set(p.x, 0, -p.y)
     person(h.actor)
     goal.visible = !!h.destination && !r.slam.lost && (!h.job || !!r.run)

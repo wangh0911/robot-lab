@@ -720,8 +720,8 @@ export class Robot {
     for (const a of this.arms) {
       if (this.mcu) continue
       a.angle = move(a.angle, a.target, dt * 65)
-      a.gap = move(a.gap, a.open, dt * 1.8)
-      a.slide = move(a.slide, a.extension, dt * 0.21)
+      a.gap = move(a.gap, a.open, dt * (this.chassis?.jawRate ?? 1.8))
+      a.slide = move(a.slide, a.extension, dt * (this.chassis?.wristSpeed ?? 0.21))
       if (this.physics) continue
       if (a.item === 'table' && a.angle <= 1 && a.gap <= 0.2 && a.open === 0) a.item = 'held'
       if (a.item === 'held' && a.gap > 0.45) a.item = 'table'
