@@ -38,8 +38,12 @@ export function observeBadge(f) {
     for (let j = 1; j < bars.length; j++) {
       const l = bars[j - 1],
         r = bars[j],
-        d = depth[y * w + l]
-      if (Math.abs(depth[y * w + r] - d) > 0.025 || Math.abs(((r - l) * d) / f.f - 0.224) > 0.015) continue
+        left = depth[y * w + l],
+        right = depth[y * w + r],
+        d = (left + right) / 2
+      // A turning subject presents a slanted plane. Check the 3D span instead of requiring equal depths.
+      const width = Math.hypot(((r - w / 2) * right - (l - w / 2) * left) / f.f, right - left)
+      if (Math.abs(right - left) > 0.065 || Math.abs(width - 0.224) > 0.015) continue
       let code = ''
       for (let b = -2; b <= 2; b++) {
         const k = (y * w + Math.round((l + r) / 2 + ((r - l) * b * 0.035) / 0.224)) * 4
@@ -79,6 +83,8 @@ export function* follow(h) {
     lost = 0
   for (let k = 0; k < 135; k++) {
     if (h.spec.lost && k === 30) h.actorMeshes[0].children.forEach((m) => (m.visible = false))
+    if (h.cfg.brief && !h.spec.lost && (k === 42 || k === 45))
+      h.actorMeshes[0].children.forEach((m) => (m.visible = k === 45))
     capture(h)
     log.frames++
     const seen = observeBadge(h.frame).filter((g) => g.code === h.spec.tag)
@@ -91,6 +97,7 @@ export function* follow(h) {
       log.miss++
       guard(++lost < 5, '佩戴标记丢失或不匹配，停止跟随')
     } else {
+      if (lost) log.reacquired = (log.reacquired || 0) + 1
       lost = 0
       streak++
       const gap = dist(d.pose, target),

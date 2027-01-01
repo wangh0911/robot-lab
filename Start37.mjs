@@ -10,10 +10,16 @@ import { journal } from './tools/sim37/store.mjs'
 const env = process.env,
   port = Number(env.PORT37 || 8798),
   mobile = port + 1
-const edition = env.XIAOLI_EDITION === '38' ? await import('./tools/sim38/controller.mjs') : null
+const v39 = env.XIAOLI_EDITION === '39'
+const assistant = v39 ? new (await import('./tools/sim39/assist.mjs')).Assistant() : null
+const edition = v39
+  ? await import('./tools/sim39/controller.mjs')
+  : env.XIAOLI_EDITION === '38'
+    ? await import('./tools/sim38/controller.mjs')
+    : null
 const Controller = edition?.Controller ?? Basic,
   initial = edition?.initial ?? defaultPlan,
-  page = edition ? 'lab38.html' : 'lab37.html'
+  page = v39 ? 'lab39.html' : edition ? 'lab38.html' : 'lab37.html'
 const db = journal(env.STORE37 || 'state/sim37.sqlite', initial)
 let controller = new Controller(db.read(), db.save),
   speed = 12,
@@ -142,7 +148,18 @@ function serve(remote) {
         delete s.logs
         delete s.options
         if (edition) {
-          for (const k of ['preferences', 'memory', 'service', 'vision', 'text', 'info']) delete s[k]
+          for (const k of [
+            'sensors',
+            'history',
+            'edits',
+            'preferences',
+            'memory',
+            'service',
+            'vision',
+            'text',
+            'info',
+          ])
+            delete s[k]
         }
         s.frame = s.frame ? { p: s.frame.p, load: s.frame.load } : null
         s.queue = s.queue.slice(0, 3)
@@ -163,15 +180,20 @@ function serve(remote) {
       return deny()
     try {
       let raw = ''
+      req.setEncoding('utf8')
       for await (const chunk of req) {
         raw += chunk
-        if (raw.length > 2500) return deny()
+        if (raw.length > (v39 && !remote && path === 'api37/assist' ? 610000 : v39 ? 6000 : 2500))
+          return deny()
       }
       const q = JSON.parse(raw)
       if (q.id !== controller.s.id) return send(409, { error: '计划已变化，请刷新' })
       if (remote && path !== 'api37/ack') return deny()
       const s = controller.s
       switch (path) {
+        case 'api37/assist':
+          if (!assistant || remote) return deny()
+          return send(200, await assistant.handle(q, s))
         case 'api37/config':
           if (['run', 'paused', 'recover', 'rebuild'].includes(s.mode)) throw Error('先结束或急停原计划')
           if (s.alarm && !s.alarm.ack) throw Error('请先确认求助事件')
@@ -184,13 +206,22 @@ function serve(remote) {
           break
         case 'api37/forget':
           if (!edition || !['ready', 'done'].includes(s.mode)) return deny()
+          if (v39) s.homes = {}
           s.archive = { memory: {}, guide: null, map: null }
           s.home.scene.memory = {}
           s.home.oldGuide = null
           db.save(s)
           break
         case 'api37/start':
+          if (
+            v39 &&
+            s.home.face &&
+            s.home.steps.some((t) => t.kind === 'follow') &&
+            !assistant.verified(s.id)
+          )
+            throw Error('请先在本机完成人脸复核')
           controller.start()
+          if (v39) assistant.ok = null
           break
         case 'api37/pause':
           controller.pause()

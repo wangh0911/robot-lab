@@ -1,10 +1,12 @@
 import { viewer } from './render35.mjs'
 import { buildStation } from './station36.mjs'
-import { examples } from './plan38.mjs'
+import { examples as previousExamples } from './plan38.mjs'
 import { furnish } from './home38.mjs'
 import { rooms } from './home35.mjs'
 const $ = (k) => document.getElementById(k),
   say = (k, t) => ($(k).textContent = t)
+const extra = document.body.dataset.edition === '39' ? await import('./lab39.mjs') : null
+const examples = extra?.examples || previousExamples
 let s,
   scene,
   key,
@@ -62,6 +64,7 @@ function list(k, rows, fallback) {
   }
 }
 function lock() {
+  extra?.lock(s, online && !busy)
   $('speed').disabled = busy || !online
   $('phone').disabled = busy || !online
   $('pair').disabled = busy || !online || !s.nets.length || !!s.pair
@@ -90,6 +93,7 @@ function draw() {
   if (previous !== s.id) {
     previous = s.id
     dirty = false
+    extra?.reset(s)
     $('text').value = s.text
     $('cloud').checked = s.useVision
     for (const [k, v] of Object.entries(s.preferences))
@@ -155,6 +159,7 @@ function draw() {
   say('hits', '记忆命中 ' + (r.hits || 0) + ' 次 · 失效 ' + (r.invalid || 0) + ' 次')
   say('record', r.dual ? '双臂共抬' : r.guide ? '桩码已核验' : o ? '身份核验' : '本地控制')
   const rows = (r.answers || []).map((t) => ['找到', t.query + ' · ' + t.room, xy(t)])
+  extra?.draw(s, rows, list)
   if (o) rows.push(['跟随', o.locks + ' 帧锁定 · ' + o.miss + ' 帧未匹配', o.walk.toFixed(2) + ' m'])
   if (r.guide) rows.push(['充电桩', '引导点 ' + xy(r.guide), (r.charges || 0) + ' 次充电'])
   for (const t of r.cloud || []) rows.push(['视觉', t.q, t.status])
@@ -254,12 +259,14 @@ $('config').onsubmit = (e) => {
   }
   for (const k of ['move', 'guest', 'lost', 'blind', 'cloud']) options[k] = $(k).checked
   for (const k of ['label', 'signature', 'tag']) options[k] = $(k).value.trim()
+  if (extra) Object.assign(options, extra.options())
   act('config', { options })
 }
 $('forget').onclick = () => {
-  if (confirm('清除下次计划使用的物品位置、桩位和地图？本次实验记录仍会保留。')) act('forget')
+  if (confirm('清除全部户型下次计划使用的物品位置、桩位和地图？本次实验记录仍会保留。')) act('forget')
 }
 const names = {
+  ...(extra ? { explore: '陌生住宅', mission: '寻物再送达' } : {}),
   tidy: '桌面收纳',
   tray: '双臂搬运',
   chain: '连续配送',
@@ -354,7 +361,7 @@ $('grid').onclick = (e) => {
 }
 $('saveMap').onclick = () => {
   const a = document.createElement('a')
-  a.download = 'map38.json'
+  a.download = 'map' + (s.generation || 38) + '.json'
   a.href = URL.createObjectURL(
     new Blob([JSON.stringify({ width: 80, height: 54, resolution: 0.1, origin: [0, 0], ...s.service.map })], {
       type: 'application/json',
@@ -393,5 +400,6 @@ function animate() {
   }
   requestAnimationFrame(animate)
 }
+extra?.init(() => s, act)
 animate()
 poll()

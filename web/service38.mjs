@@ -55,7 +55,12 @@ export class Service38 extends Duty {
   advance() {
     super.advance()
     if (this.floorBlocks && this.drive35.steps % 40 === 0) this.refreshFloor()
-    if (this.grid && this.drive35.steps % 40 === 0 && dist(this.drive35.pose, this.grid.poses.at(-1)) > 0.28)
+    if (
+      !this.exploring &&
+      this.grid &&
+      this.drive35.steps % 40 === 0 &&
+      dist(this.drive35.pose, this.grid.poses.at(-1)) > 0.28
+    )
       scan(this)
   }
   costMap() {

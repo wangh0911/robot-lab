@@ -1,0 +1,1842 @@
+[
+  {
+    "key": "follow",
+    "status": "done",
+    "expected": "done",
+    "reason": "通过",
+    "steps": 1,
+    "answers": [],
+    "jobs": 0,
+    "distance": 3.293942593070982,
+    "diag": [
+      {
+        "at": 0.4600000000000003,
+        "code": "ID",
+        "text": "佩戴码与测距轨迹一致 · 主动跟随"
+      },
+      {
+        "at": 18.72000000000056,
+        "code": "ID",
+        "text": "跟随结束 · 已制动"
+      }
+    ],
+    "dual": 0,
+    "owner": {
+      "frames": 135,
+      "locks": 133,
+      "miss": 0,
+      "min": 1.097127259269192,
+      "max": 1.230942594690717,
+      "walk": 3.29073163607168
+    },
+    "grips": [],
+    "history": [],
+    "coverage": 74.09722222222223,
+    "scans": 11,
+    "low": 0,
+    "charges": 0,
+    "probes": [],
+    "hits": 0,
+    "invalid": 0,
+    "mockResponses": 0,
+    "cloud": [],
+    "reboots": 0,
+    "result": {
+      "title": "小砾，跟我走",
+      "seconds": 18.72000000000056,
+      "steps": 3745,
+      "distance": 3.293942593070982,
+      "waits": 0,
+      "jobs": 0,
+      "charges": [],
+      "ledger": [],
+      "collisions": 0,
+      "wh": 0.10441591754261047
+    },
+    "pass": true
+  },
+  {
+    "key": "brief",
+    "status": "done",
+    "expected": "done",
+    "reason": "通过",
+    "steps": 1,
+    "answers": [],
+    "jobs": 0,
+    "distance": 3.2936458173465284,
+    "diag": [
+      {
+        "at": 0.4600000000000003,
+        "code": "ID",
+        "text": "佩戴码与测距轨迹一致 · 主动跟随"
+      },
+      {
+        "at": 6.534999999999883,
+        "code": "ID",
+        "text": "佩戴码与测距轨迹一致 · 主动跟随"
+      },
+      {
+        "at": 18.72000000000056,
+        "code": "ID",
+        "text": "跟随结束 · 已制动"
+      }
+    ],
+    "dual": 0,
+    "owner": {
+      "frames": 135,
+      "locks": 128,
+      "miss": 3,
+      "min": 1.0971962387992054,
+      "max": 1.3193514102107688,
+      "walk": 3.291231648396262,
+      "reacquired": 1
+    },
+    "grips": [],
+    "history": [],
+    "coverage": 73.93518518518519,
+    "scans": 11,
+    "low": 0,
+    "charges": 0,
+    "probes": [],
+    "hits": 0,
+    "invalid": 0,
+    "mockResponses": 0,
+    "cloud": [],
+    "reboots": 0,
+    "result": {
+      "title": "小砾，跟我走",
+      "seconds": 18.72000000000056,
+      "steps": 3745,
+      "distance": 3.2936458173465284,
+      "waits": 0,
+      "jobs": 0,
+      "charges": [],
+      "ledger": [],
+      "collisions": 0,
+      "wh": 0.10440922670461578
+    },
+    "pass": true
+  },
+  {
+    "key": "layout0",
+    "status": "done",
+    "expected": "done",
+    "reason": "通过",
+    "steps": 1,
+    "answers": [],
+    "jobs": 0,
+    "distance": 15.465784731404046,
+    "diag": [
+      {
+        "at": 61.51500000001302,
+        "code": "SCAN",
+        "text": "可达前沿巡测结束，保留未知栅格"
+      }
+    ],
+    "dual": 0,
+    "exploration": {
+      "samples": 12303,
+      "meanMm": 2.9136223293684056,
+      "peakMm": 21.953222875667045,
+      "encoderMm": 318.09397500371955,
+      "scans": 1231,
+      "fixes": 0,
+      "waits": 0,
+      "replans": 0,
+      "minGap": null,
+      "stops": 3,
+      "coverage": 80.43981481481481
+    },
+    "grips": [],
+    "history": [],
+    "coverage": 80.43981481481481,
+    "scans": 57,
+    "low": 0,
+    "charges": 0,
+    "probes": [],
+    "hits": 0,
+    "invalid": 0,
+    "mockResponses": 0,
+    "cloud": [],
+    "reboots": 1,
+    "result": {
+      "title": "自主探索陌生住宅",
+      "seconds": 61.51500000001302,
+      "steps": 12304,
+      "distance": 15.465784731404046,
+      "waits": 0,
+      "jobs": 0,
+      "charges": [],
+      "ledger": [],
+      "collisions": 0,
+      "wh": 0.3972211934215484
+    },
+    "pass": true
+  },
+  {
+    "key": "layout1",
+    "status": "done",
+    "expected": "done",
+    "reason": "通过",
+    "steps": 1,
+    "answers": [],
+    "jobs": 0,
+    "distance": 8.797620358382083,
+    "diag": [
+      {
+        "at": 31.98499999999792,
+        "code": "SCAN",
+        "text": "可达前沿巡测结束，保留未知栅格"
+      }
+    ],
+    "dual": 0,
+    "exploration": {
+      "samples": 6397,
+      "meanMm": 1.7442383361934268,
+      "peakMm": 15.233752720958735,
+      "encoderMm": 197.8702453345496,
+      "scans": 640,
+      "fixes": 0,
+      "waits": 0,
+      "replans": 0,
+      "minGap": null,
+      "stops": 2,
+      "coverage": 80.32407407407408
+    },
+    "grips": [],
+    "history": [],
+    "coverage": 80.32407407407408,
+    "scans": 33,
+    "low": 0,
+    "charges": 0,
+    "probes": [],
+    "hits": 0,
+    "invalid": 0,
+    "mockResponses": 0,
+    "cloud": [],
+    "reboots": 0,
+    "result": {
+      "title": "自主探索陌生住宅",
+      "seconds": 31.98499999999792,
+      "steps": 6398,
+      "distance": 8.797620358382083,
+      "waits": 0,
+      "jobs": 0,
+      "charges": [],
+      "ledger": [],
+      "collisions": 0,
+      "wh": 0.2053120121878734
+    },
+    "pass": true
+  },
+  {
+    "key": "layout2",
+    "status": "done",
+    "expected": "done",
+    "reason": "通过",
+    "steps": 1,
+    "answers": [],
+    "jobs": 0,
+    "distance": 5.4295767024098485,
+    "diag": [
+      {
+        "at": 16.740000000000954,
+        "code": "SCAN",
+        "text": "可达前沿巡测结束，保留未知栅格"
+      }
+    ],
+    "dual": 0,
+    "exploration": {
+      "samples": 3348,
+      "meanMm": 3.8947724588077826,
+      "peakMm": 9.653007374985853,
+      "encoderMm": 124.30611634003259,
+      "scans": 335,
+      "fixes": 0,
+      "waits": 0,
+      "replans": 0,
+      "minGap": null,
+      "stops": 1,
+      "coverage": 80.57870370370371
+    },
+    "grips": [],
+    "history": [],
+    "coverage": 80.57870370370371,
+    "scans": 21,
+    "low": 0,
+    "charges": 0,
+    "probes": [],
+    "hits": 0,
+    "invalid": 0,
+    "mockResponses": 0,
+    "cloud": [],
+    "reboots": 0,
+    "result": {
+      "title": "自主探索陌生住宅",
+      "seconds": 16.740000000000954,
+      "steps": 3349,
+      "distance": 5.4295767024098485,
+      "waits": 0,
+      "jobs": 0,
+      "charges": [],
+      "ledger": [],
+      "collisions": 0,
+      "wh": 0.11865447468434785
+    },
+    "pass": true
+  },
+  {
+    "key": "layout3",
+    "status": "done",
+    "expected": "done",
+    "reason": "通过",
+    "steps": 1,
+    "answers": [],
+    "jobs": 0,
+    "distance": 17.19741817872019,
+    "diag": [
+      {
+        "at": 69.12000000000963,
+        "code": "SCAN",
+        "text": "可达前沿巡测结束，保留未知栅格"
+      }
+    ],
+    "dual": 0,
+    "exploration": {
+      "samples": 13824,
+      "meanMm": 20.760252813347172,
+      "peakMm": 44.88275068566264,
+      "encoderMm": 385.6642719802331,
+      "scans": 1383,
+      "fixes": 0,
+      "waits": 0,
+      "replans": 0,
+      "minGap": null,
+      "stops": 4,
+      "coverage": 81.01851851851852
+    },
+    "grips": [],
+    "history": [],
+    "coverage": 81.01851851851852,
+    "scans": 64,
+    "low": 0,
+    "charges": 0,
+    "probes": [],
+    "hits": 0,
+    "invalid": 0,
+    "mockResponses": 0,
+    "cloud": [],
+    "reboots": 0,
+    "result": {
+      "title": "自主探索陌生住宅",
+      "seconds": 69.12000000000963,
+      "steps": 13825,
+      "distance": 17.19741817872019,
+      "waits": 0,
+      "jobs": 0,
+      "charges": [],
+      "ledger": [],
+      "collisions": 0,
+      "wh": 0.449681062408048
+    },
+    "pass": true
+  },
+  {
+    "key": "customRoom",
+    "status": "done",
+    "expected": "done",
+    "reason": "通过",
+    "steps": 1,
+    "answers": [],
+    "jobs": 0,
+    "distance": 8.80050998547743,
+    "diag": [
+      {
+        "at": 32.034999999997936,
+        "code": "SCAN",
+        "text": "可达前沿巡测结束，保留未知栅格"
+      }
+    ],
+    "dual": 0,
+    "exploration": {
+      "samples": 6407,
+      "meanMm": 1.6773269265002975,
+      "peakMm": 15.233752720958735,
+      "encoderMm": 197.9454053180825,
+      "scans": 641,
+      "fixes": 0,
+      "waits": 0,
+      "replans": 0,
+      "minGap": null,
+      "stops": 2,
+      "coverage": 79.93055555555556
+    },
+    "grips": [],
+    "history": [],
+    "coverage": 79.93055555555556,
+    "scans": 33,
+    "low": 0,
+    "charges": 0,
+    "probes": [],
+    "hits": 0,
+    "invalid": 0,
+    "mockResponses": 0,
+    "cloud": [],
+    "reboots": 0,
+    "result": {
+      "title": "自主探索陌生住宅",
+      "seconds": 32.034999999997936,
+      "steps": 6408,
+      "distance": 8.80050998547743,
+      "waits": 0,
+      "jobs": 0,
+      "charges": [],
+      "ledger": [],
+      "collisions": 0,
+      "wh": 0.2055561255977577
+    },
+    "pass": true
+  },
+  {
+    "key": "exploreDeliver",
+    "status": "done",
+    "expected": "done",
+    "reason": "通过",
+    "steps": 2,
+    "answers": [],
+    "jobs": 1,
+    "distance": 25.81279632625322,
+    "diag": [
+      {
+        "at": 42.56500000000332,
+        "code": "SCAN",
+        "text": "可达前沿巡测结束，保留未知栅格"
+      }
+    ],
+    "dual": 0,
+    "exploration": {
+      "samples": 8513,
+      "meanMm": 16.745817088745493,
+      "peakMm": 24.27830840747424,
+      "encoderMm": 162.43152110075903,
+      "scans": 852,
+      "fixes": 0,
+      "waits": 0,
+      "replans": 0,
+      "minGap": null,
+      "stops": 3,
+      "coverage": 79.86111111111111
+    },
+    "grips": [
+      {
+        "width": 98,
+        "preload": 0.3,
+        "kind": "方盒",
+        "room": "客厅"
+      }
+    ],
+    "history": [
+      {
+        "name": "绿色圆罐",
+        "room": "厨房",
+        "landmark": "冰箱",
+        "x": 6.708951034554694,
+        "y": 1.9897104732421416,
+        "changed": false
+      },
+      {
+        "name": "蓝色方盒",
+        "room": "书房",
+        "landmark": "书架",
+        "x": 6.72,
+        "y": 3.99,
+        "changed": false
+      }
+    ],
+    "coverage": 79.93055555555556,
+    "scans": 87,
+    "low": 2,
+    "charges": 0,
+    "probes": [],
+    "hits": 0,
+    "invalid": 0,
+    "mockResponses": 0,
+    "cloud": [],
+    "reboots": 0,
+    "result": {
+      "title": "探索全屋，然后把蓝色方盒送到书房",
+      "seconds": 130.0649999999542,
+      "steps": 26014,
+      "distance": 25.81279632625322,
+      "waits": 0,
+      "jobs": 1,
+      "charges": [],
+      "ledger": [
+        {
+          "uid": 1,
+          "body": 0,
+          "color": "蓝",
+          "observed": "蓝",
+          "from": "客厅",
+          "to": "书房交付点",
+          "actual": "蓝",
+          "at": 130.0649999999542,
+          "reason": "交付",
+          "error": 1.6976827138449124,
+          "visual": 1.4716553472501468,
+          "trial": 3.3189840614795685,
+          "height": 0,
+          "grams": 68.09378185524973,
+          "arm": 0,
+          "query": "蓝色方盒"
+        }
+      ],
+      "collisions": 0,
+      "wh": 0.7815794598262901
+    },
+    "pass": true
+  },
+  {
+    "key": "tidy",
+    "status": "done",
+    "expected": "done",
+    "reason": "通过",
+    "steps": 2,
+    "answers": [],
+    "jobs": 2,
+    "distance": 25.308307541382522,
+    "diag": [
+      {
+        "at": 4.714999999999922,
+        "code": "SORT",
+        "text": "蓝色方盒 → 书房收纳区"
+      },
+      {
+        "at": 4.714999999999922,
+        "code": "SORT",
+        "text": "绿色圆罐 → 厨房收纳区"
+      }
+    ],
+    "dual": 0,
+    "grips": [
+      {
+        "width": 98,
+        "preload": 0.3,
+        "kind": "方盒",
+        "room": "客厅"
+      },
+      {
+        "width": 84,
+        "preload": 0.22,
+        "kind": "圆罐",
+        "room": "客厅"
+      }
+    ],
+    "history": [
+      {
+        "name": "绿色圆罐",
+        "room": "厨房",
+        "landmark": "橱柜",
+        "x": 6.69,
+        "y": 1.22,
+        "changed": false
+      },
+      {
+        "name": "蓝色方盒",
+        "room": "书房",
+        "landmark": "书架",
+        "x": 6.72,
+        "y": 3.99,
+        "changed": false
+      }
+    ],
+    "coverage": 80.23148148148148,
+    "scans": 78,
+    "low": 2,
+    "charges": 0,
+    "probes": [],
+    "hits": 2,
+    "invalid": 0,
+    "mockResponses": 0,
+    "cloud": [],
+    "reboots": 1,
+    "result": {
+      "title": "收拾一下桌子，最后回客厅",
+      "seconds": 160.02999999992696,
+      "steps": 32007,
+      "distance": 25.308307541382522,
+      "waits": 0,
+      "jobs": 2,
+      "charges": [],
+      "ledger": [
+        {
+          "uid": 1,
+          "body": 0,
+          "color": "蓝",
+          "observed": "蓝",
+          "from": "客厅",
+          "to": "书房交付点",
+          "actual": "蓝",
+          "at": 65.23000000001316,
+          "reason": "交付",
+          "error": 1.7019546254185056,
+          "visual": 1.5767353548010763,
+          "trial": 3.197193145751953,
+          "height": 229.88427045815766,
+          "grams": 68.09378185524973,
+          "arm": 0,
+          "query": "蓝色方盒"
+        },
+        {
+          "uid": 2,
+          "body": 1,
+          "color": "绿",
+          "observed": "绿",
+          "from": "客厅",
+          "to": "厨房交付点",
+          "actual": "绿",
+          "at": 139.8499999999453,
+          "reason": "交付",
+          "error": 0.29415085921414047,
+          "visual": 0.6626967010396255,
+          "trial": 3.0893683433532715,
+          "height": 229.83452204299275,
+          "grams": 58.103975535168196,
+          "arm": 1,
+          "query": "绿色圆罐"
+        }
+      ],
+      "collisions": 0,
+      "wh": 0.9487202282380915
+    },
+    "pass": true
+  },
+  {
+    "key": "tray",
+    "status": "done",
+    "expected": "done",
+    "reason": "通过",
+    "steps": 1,
+    "answers": [],
+    "jobs": 2,
+    "distance": 7.096331746108235,
+    "diag": [],
+    "dual": 1,
+    "grips": [
+      {
+        "width": 98,
+        "preload": 0.3,
+        "kind": "方盒",
+        "room": "客厅"
+      }
+    ],
+    "history": [
+      {
+        "name": "蓝色方盒",
+        "room": "书房",
+        "landmark": "书架",
+        "x": 6.72,
+        "y": 3.99,
+        "changed": false
+      },
+      {
+        "name": "青色方盒",
+        "room": "书房",
+        "landmark": "书架",
+        "x": 6.721580923397032,
+        "y": 3.5550783434341184,
+        "changed": false
+      }
+    ],
+    "coverage": 77.82407407407408,
+    "scans": 20,
+    "low": 3,
+    "charges": 0,
+    "probes": [],
+    "hits": 0,
+    "invalid": 0,
+    "mockResponses": 0,
+    "cloud": [],
+    "reboots": 0,
+    "result": {
+      "title": "请用双臂把托盘搬到书房",
+      "seconds": 55.080000000009726,
+      "steps": 11017,
+      "distance": 7.096331746108235,
+      "waits": 0,
+      "jobs": 1,
+      "charges": [],
+      "ledger": [
+        {
+          "uid": 1,
+          "body": 0,
+          "color": "蓝",
+          "observed": "蓝",
+          "from": "客厅",
+          "to": "书房交付点",
+          "actual": "蓝",
+          "at": 54.765000000009564,
+          "reason": "交付",
+          "error": 2.038352290569326,
+          "visual": 1.9555814460320027,
+          "trial": 3.106549382209778,
+          "height": 0,
+          "grams": 68.09378185524973,
+          "arm": 0,
+          "query": "蓝色方盒"
+        },
+        {
+          "uid": 2,
+          "body": 1,
+          "color": "青",
+          "observed": "青",
+          "from": "客厅",
+          "to": "书房交付点",
+          "actual": "青",
+          "at": 54.765000000009564,
+          "reason": "交付",
+          "error": 2.0472285021010634,
+          "visual": 1.9136727382679448,
+          "trial": 3.106549382209778,
+          "height": 0,
+          "grams": 68.00000369548798,
+          "arm": 1,
+          "query": "青色方盒"
+        }
+      ],
+      "collisions": 0,
+      "wh": 0.34264684505434034
+    },
+    "pass": true
+  },
+  {
+    "key": "chain",
+    "status": "done",
+    "expected": "done",
+    "reason": "通过",
+    "steps": 3,
+    "answers": [],
+    "jobs": 3,
+    "distance": 27.508605061114658,
+    "diag": [],
+    "dual": 0,
+    "grips": [
+      {
+        "width": 98,
+        "preload": 0.3,
+        "kind": "方盒",
+        "room": "客厅"
+      },
+      {
+        "width": 84,
+        "preload": 0.22,
+        "kind": "圆罐",
+        "room": "厨房"
+      },
+      {
+        "width": 84,
+        "preload": 0.3,
+        "kind": "方盒",
+        "room": "卧室"
+      }
+    ],
+    "history": [
+      {
+        "name": "蓝色方盒",
+        "room": "书房",
+        "landmark": "书架",
+        "x": 6.719400117739784,
+        "y": 3.9904533971092073,
+        "changed": false
+      },
+      {
+        "name": "绿色圆罐",
+        "room": "客厅",
+        "landmark": "电视柜",
+        "x": 2.6095200226271573,
+        "y": 1.284382724118346,
+        "changed": false
+      },
+      {
+        "name": "红色方盒",
+        "room": "厨房",
+        "landmark": "橱柜",
+        "x": 6.69,
+        "y": 1.22,
+        "changed": false
+      }
+    ],
+    "coverage": 80.30092592592592,
+    "scans": 83,
+    "low": 1,
+    "charges": 0,
+    "probes": [],
+    "hits": 0,
+    "invalid": 0,
+    "mockResponses": 0,
+    "cloud": [],
+    "reboots": 0,
+    "result": {
+      "title": "先把蓝色方盒送到书房，再把绿色圆罐送到客厅，最后把红色方盒送到厨房",
+      "seconds": 197.21499999989314,
+      "steps": 39444,
+      "distance": 27.508605061114658,
+      "waits": 0,
+      "jobs": 3,
+      "charges": [],
+      "ledger": [
+        {
+          "uid": 1,
+          "body": 0,
+          "color": "蓝",
+          "observed": "蓝",
+          "from": "客厅",
+          "to": "书房交付点",
+          "actual": "蓝",
+          "at": 54.080000000009214,
+          "reason": "交付",
+          "error": 1.6035641205462967,
+          "visual": 1.3975810606889698,
+          "trial": 3.3318698406219482,
+          "height": 0,
+          "grams": 68.09378185524973,
+          "arm": 0,
+          "query": "蓝色方盒"
+        },
+        {
+          "uid": 2,
+          "body": 1,
+          "color": "绿",
+          "observed": "绿",
+          "from": "厨房",
+          "to": "客厅交付点",
+          "actual": "绿",
+          "at": 121.57999999996191,
+          "reason": "交付",
+          "error": 4.223131217650939,
+          "visual": 4.203025507293122,
+          "trial": 3.111213445663452,
+          "height": 319.8873947077851,
+          "grams": 58.103975535168196,
+          "arm": 0,
+          "query": "绿色圆罐"
+        },
+        {
+          "uid": 3,
+          "body": 2,
+          "color": "红",
+          "observed": "红",
+          "from": "卧室",
+          "to": "厨房交付点",
+          "actual": "红",
+          "at": 197.21499999989314,
+          "reason": "交付",
+          "error": 1.3252960181364848,
+          "visual": 1.5643479471298205,
+          "trial": 3.19807231426239,
+          "height": 134.82187256769632,
+          "grams": 68.09378185524973,
+          "arm": 1,
+          "query": "红色方盒"
+        }
+      ],
+      "collisions": 0,
+      "wh": 1.134137258425764
+    },
+    "pass": true
+  },
+  {
+    "key": "guest",
+    "status": "help",
+    "expected": "不匹配",
+    "reason": "佩戴标记丢失或不匹配，停止跟随",
+    "steps": 0,
+    "answers": [],
+    "jobs": 0,
+    "distance": 0,
+    "diag": [],
+    "dual": 0,
+    "owner": {
+      "frames": 5,
+      "locks": 0,
+      "miss": 5,
+      "min": 10,
+      "max": 0,
+      "walk": 0.0026998909523343936
+    },
+    "grips": [],
+    "history": [],
+    "coverage": 39.49074074074074,
+    "scans": 1,
+    "low": 0,
+    "charges": 0,
+    "probes": [],
+    "hits": 0,
+    "invalid": 0,
+    "mockResponses": 0,
+    "cloud": [],
+    "reboots": 0,
+    "pass": true
+  },
+  {
+    "key": "lost",
+    "status": "help",
+    "expected": "丢失",
+    "reason": "佩戴标记丢失或不匹配，停止跟随",
+    "steps": 0,
+    "answers": [],
+    "jobs": 0,
+    "distance": 0.4811964109444088,
+    "diag": [
+      {
+        "at": 0.4600000000000003,
+        "code": "ID",
+        "text": "佩戴码与测距轨迹一致 · 主动跟随"
+      }
+    ],
+    "dual": 0,
+    "owner": {
+      "frames": 35,
+      "locks": 28,
+      "miss": 5,
+      "min": 1.1015296430412977,
+      "max": 1.230942594690717,
+      "walk": 0.48274374039830226
+    },
+    "grips": [],
+    "history": [],
+    "coverage": 48.333333333333336,
+    "scans": 2,
+    "low": 0,
+    "charges": 0,
+    "probes": [],
+    "hits": 0,
+    "invalid": 0,
+    "mockResponses": 0,
+    "cloud": [],
+    "reboots": 0,
+    "pass": true
+  },
+  {
+    "key": "map",
+    "status": "done",
+    "expected": "done",
+    "reason": "通过",
+    "steps": 2,
+    "answers": [],
+    "jobs": 0,
+    "distance": 16.974092739815333,
+    "diag": [
+      {
+        "at": 61.51500000001302,
+        "code": "SCAN",
+        "text": "可达前沿巡测结束，保留未知栅格"
+      },
+      {
+        "at": 66.36500000001213,
+        "code": "L38",
+        "text": "三帧编码一致，更新桩位记忆"
+      }
+    ],
+    "dual": 0,
+    "exploration": {
+      "samples": 12303,
+      "meanMm": 2.9136223293684056,
+      "peakMm": 21.953222875667045,
+      "encoderMm": 318.09397500371955,
+      "scans": 1231,
+      "fixes": 0,
+      "waits": 0,
+      "replans": 0,
+      "minGap": null,
+      "stops": 3,
+      "coverage": 80.43981481481481
+    },
+    "grips": [],
+    "history": [],
+    "coverage": 80.43981481481481,
+    "scans": 62,
+    "low": 0,
+    "charges": 1,
+    "guide": {
+      "x": 1.9875405141968947,
+      "y": 4.069832964060187,
+      "a": 0.00007333260343144778,
+      "width": 0.4483184399460508
+    },
+    "probes": [
+      {
+        "x": 1.9875405141968947,
+        "y": 4.069832964060187,
+        "a": -0.0095043568188371,
+        "readings": [
+          "1011001",
+          "1011001",
+          "1011001"
+        ]
+      }
+    ],
+    "hits": 0,
+    "invalid": 0,
+    "mockResponses": 0,
+    "cloud": [],
+    "reboots": 0,
+    "result": {
+      "title": "探索全屋，然后回桩",
+      "seconds": 2247.066882798545,
+      "steps": 17604,
+      "distance": 16.974092739815333,
+      "waits": 0,
+      "jobs": 0,
+      "charges": [
+        {
+          "reason": "用户授权寻桩",
+          "job": 0,
+          "completed": 0,
+          "start": 61.51500000001302,
+          "startSoc": 50.31049703763284,
+          "frames": 59,
+          "misses": 0,
+          "attempts": 1,
+          "powerLoss": 0,
+          "detach": 0,
+          "alignments": [
+            {
+              "pair": [
+                {
+                  "travel": 0.006204723145973534,
+                  "shift": -0.0004885204386505028,
+                  "ok": true
+                },
+                {
+                  "travel": 0.0059485190811544575,
+                  "shift": -0.0004883458627108537,
+                  "ok": true
+                }
+              ],
+              "closed": true,
+              "mm": 0.09211435789868716,
+              "yaw": 0.0780820008083775,
+              "gap": 1.9229833047855194
+            }
+          ],
+          "resumed": true,
+          "connected": 72.37000000000667,
+          "before": 50.225947391050866,
+          "finished": 2242.5918827984474,
+          "after": 84.99835249689217,
+          "end": 2246.6668827985363
+        }
+      ],
+      "ledger": [],
+      "collisions": 0,
+      "wh": 0.46631108620435946
+    },
+    "pass": true
+  },
+  {
+    "key": "blind",
+    "status": "help",
+    "expected": "无法确认",
+    "reason": "搜索结束，无法确认可接近的充电桩",
+    "steps": 0,
+    "answers": [],
+    "jobs": 0,
+    "distance": 15.840382136817034,
+    "diag": [],
+    "dual": 0,
+    "grips": [],
+    "history": [],
+    "coverage": 80.39351851851852,
+    "scans": 61,
+    "low": 0,
+    "charges": 0,
+    "probes": [
+      {
+        "x": 1.9901264774572127,
+        "y": 4.077937451064981,
+        "a": 0.0005948539314910573,
+        "readings": [
+          "—"
+        ]
+      }
+    ],
+    "hits": 0,
+    "invalid": 0,
+    "mockResponses": 0,
+    "cloud": [],
+    "reboots": 0,
+    "pass": true
+  },
+  {
+    "key": "find",
+    "status": "done",
+    "expected": "done",
+    "reason": "通过",
+    "steps": 1,
+    "answers": [
+      {
+        "query": "我的茶叶罐",
+        "room": "厨房",
+        "x": 6.706919041173106,
+        "y": 1.9883391490809705,
+        "kind": "圆罐",
+        "color": "绿"
+      }
+    ],
+    "jobs": 0,
+    "distance": 8.331010122012769,
+    "diag": [
+      {
+        "at": 43.995000000004055,
+        "code": "FIND",
+        "text": "我的茶叶罐 位于厨房"
+      }
+    ],
+    "dual": 0,
+    "grips": [],
+    "history": [
+      {
+        "name": "蓝色方盒",
+        "room": "客厅",
+        "landmark": "电视柜",
+        "x": 2.609809408729812,
+        "y": 1.1800800994578458,
+        "changed": false
+      },
+      {
+        "name": "红色方盒",
+        "room": "卧室",
+        "landmark": "衣柜",
+        "x": 2.6498702062569772,
+        "y": 4.070368969170369,
+        "changed": false
+      },
+      {
+        "name": "绿色圆罐",
+        "room": "厨房",
+        "landmark": "冰箱",
+        "x": 6.706919041173106,
+        "y": 1.9883391490809705,
+        "changed": false
+      }
+    ],
+    "coverage": 78.75,
+    "scans": 26,
+    "low": 1,
+    "charges": 0,
+    "probes": [],
+    "hits": 0,
+    "invalid": 0,
+    "mockResponses": 0,
+    "cloud": [],
+    "reboots": 0,
+    "result": {
+      "title": "找到我的茶叶罐，告诉我在哪里",
+      "seconds": 43.995000000004055,
+      "steps": 8800,
+      "distance": 8.331010122012769,
+      "waits": 0,
+      "jobs": 0,
+      "charges": [],
+      "ledger": [],
+      "collisions": 0,
+      "wh": 0.27250220472607556
+    },
+    "pass": true
+  },
+  {
+    "key": "recall",
+    "status": "done",
+    "expected": "done",
+    "reason": "通过",
+    "steps": 1,
+    "answers": [
+      {
+        "query": "我的茶叶罐",
+        "room": "厨房",
+        "x": 6.707480229435676,
+        "y": 1.989770700474523,
+        "kind": "圆罐",
+        "color": "绿"
+      }
+    ],
+    "jobs": 0,
+    "distance": 4.490383934870302,
+    "diag": [
+      {
+        "at": 14.910000000000931,
+        "code": "FIND",
+        "text": "我的茶叶罐 位于厨房"
+      }
+    ],
+    "dual": 0,
+    "grips": [],
+    "history": [
+      {
+        "name": "蓝色方盒",
+        "room": "客厅",
+        "landmark": "电视柜",
+        "x": 2.609809408729812,
+        "y": 1.1800800994578458,
+        "changed": false
+      },
+      {
+        "name": "红色方盒",
+        "room": "卧室",
+        "landmark": "衣柜",
+        "x": 2.6498702062569772,
+        "y": 4.070368969170369,
+        "changed": false
+      },
+      {
+        "name": "绿色圆罐",
+        "room": "厨房",
+        "landmark": "冰箱",
+        "x": 6.706919041173106,
+        "y": 1.9883391490809705,
+        "changed": false
+      },
+      {
+        "name": "绿色圆罐",
+        "room": "厨房",
+        "landmark": "冰箱",
+        "x": 6.707480229435676,
+        "y": 1.989770700474523,
+        "changed": false
+      }
+    ],
+    "coverage": 75.74074074074075,
+    "scans": 16,
+    "low": 1,
+    "charges": 0,
+    "probes": [],
+    "hits": 1,
+    "invalid": 0,
+    "mockResponses": 0,
+    "cloud": [],
+    "reboots": 0,
+    "result": {
+      "title": "找到我的茶叶罐，告诉我在哪里",
+      "seconds": 14.910000000000931,
+      "steps": 2983,
+      "distance": 4.490383934870302,
+      "waits": 0,
+      "jobs": 0,
+      "charges": [],
+      "ledger": [],
+      "collisions": 0,
+      "wh": 0.10461937163388046
+    },
+    "pass": true
+  },
+  {
+    "key": "moved",
+    "status": "done",
+    "expected": "done",
+    "reason": "通过",
+    "steps": 1,
+    "answers": [
+      {
+        "query": "我的茶叶罐",
+        "room": "卧室",
+        "x": 2.897764559621695,
+        "y": 3.719880871572974,
+        "kind": "圆罐",
+        "color": "绿"
+      }
+    ],
+    "jobs": 0,
+    "distance": 11.90661472802208,
+    "diag": [
+      {
+        "at": 49.135000000006684,
+        "code": "FIND",
+        "text": "我的茶叶罐 位于卧室"
+      }
+    ],
+    "dual": 0,
+    "grips": [],
+    "history": [
+      {
+        "name": "蓝色方盒",
+        "room": "客厅",
+        "landmark": "电视柜",
+        "x": 2.609809408729812,
+        "y": 1.1800800994578458,
+        "changed": false
+      },
+      {
+        "name": "红色方盒",
+        "room": "卧室",
+        "landmark": "衣柜",
+        "x": 2.6498702062569772,
+        "y": 4.070368969170369,
+        "changed": false
+      },
+      {
+        "name": "绿色圆罐",
+        "room": "厨房",
+        "landmark": "冰箱",
+        "x": 6.706919041173106,
+        "y": 1.9883391490809705,
+        "changed": false
+      },
+      {
+        "name": "绿色圆罐",
+        "room": "厨房",
+        "landmark": "冰箱",
+        "x": 6.707480229435676,
+        "y": 1.989770700474523,
+        "changed": false
+      },
+      {
+        "name": "蓝色方盒",
+        "room": "客厅",
+        "landmark": "电视柜",
+        "x": 2.6099685465880658,
+        "y": 1.1800632972653733,
+        "changed": false
+      },
+      {
+        "name": "红色方盒",
+        "room": "卧室",
+        "landmark": "衣柜",
+        "x": 2.650057678701275,
+        "y": 4.069918345112069,
+        "changed": false
+      },
+      {
+        "name": "绿色圆罐",
+        "room": "卧室",
+        "landmark": "衣柜",
+        "x": 2.897764559621695,
+        "y": 3.719880871572974,
+        "changed": true
+      }
+    ],
+    "coverage": 78.88888888888889,
+    "scans": 40,
+    "low": 1,
+    "charges": 0,
+    "probes": [],
+    "hits": 0,
+    "invalid": 1,
+    "mockResponses": 0,
+    "cloud": [],
+    "reboots": 0,
+    "result": {
+      "title": "找到我的茶叶罐，告诉我在哪里",
+      "seconds": 49.135000000006684,
+      "steps": 9828,
+      "distance": 11.90661472802208,
+      "waits": 0,
+      "jobs": 0,
+      "charges": [],
+      "ledger": [],
+      "collisions": 0,
+      "wh": 0.32557795522282174
+    },
+    "pass": true
+  },
+  {
+    "key": "describe",
+    "status": "done",
+    "expected": "done",
+    "reason": "通过",
+    "steps": 1,
+    "answers": [
+      {
+        "query": "放耳机的小收纳盒",
+        "room": "客厅",
+        "x": 2.6078758542508886,
+        "y": 1.1801158749964706,
+        "kind": "方盒",
+        "color": "蓝"
+      }
+    ],
+    "jobs": 0,
+    "distance": 0.05007292573091262,
+    "diag": [
+      {
+        "at": 4.729999999999921,
+        "code": "FIND",
+        "text": "放耳机的小收纳盒 位于客厅"
+      }
+    ],
+    "dual": 0,
+    "grips": [],
+    "history": [
+      {
+        "name": "蓝色方盒",
+        "room": "客厅",
+        "landmark": "电视柜",
+        "x": 2.6078758542508886,
+        "y": 1.1801158749964706,
+        "changed": false
+      },
+      {
+        "name": "放耳机的小收纳盒",
+        "room": "客厅",
+        "landmark": "电视柜",
+        "x": 2.6078758542508886,
+        "y": 1.1801158749964706,
+        "changed": false
+      }
+    ],
+    "coverage": 38.91203703703704,
+    "scans": 1,
+    "low": 1,
+    "charges": 0,
+    "probes": [],
+    "hits": 0,
+    "invalid": 0,
+    "mockResponses": 1,
+    "cloud": [
+      {
+        "q": "放耳机的小收纳盒",
+        "near": false,
+        "status": "模型返回 · 比对深度"
+      }
+    ],
+    "reboots": 0,
+    "result": {
+      "title": "帮我找一下放耳机的小收纳盒",
+      "seconds": 4.729999999999921,
+      "steps": 947,
+      "distance": 0.05007292573091262,
+      "waits": 0,
+      "jobs": 0,
+      "charges": [],
+      "ledger": [],
+      "collisions": 0,
+      "wh": 0.02448487336640865
+    },
+    "pass": true
+  },
+  {
+    "key": "fallback",
+    "status": "done",
+    "expected": "done",
+    "reason": "通过",
+    "steps": 1,
+    "answers": [
+      {
+        "query": "我的茶叶罐",
+        "room": "厨房",
+        "x": 6.706913839875262,
+        "y": 1.9883394312743736,
+        "kind": "圆罐",
+        "color": "绿"
+      }
+    ],
+    "jobs": 0,
+    "distance": 8.330567464694326,
+    "diag": [
+      {
+        "at": 43.98000000000405,
+        "code": "FIND",
+        "text": "我的茶叶罐 位于厨房"
+      }
+    ],
+    "dual": 0,
+    "grips": [],
+    "history": [
+      {
+        "name": "蓝色方盒",
+        "room": "客厅",
+        "landmark": "电视柜",
+        "x": 2.609809408729812,
+        "y": 1.1800800994578458,
+        "changed": false
+      },
+      {
+        "name": "红色方盒",
+        "room": "卧室",
+        "landmark": "衣柜",
+        "x": 2.6495655265977414,
+        "y": 4.070410680534936,
+        "changed": false
+      },
+      {
+        "name": "绿色圆罐",
+        "room": "厨房",
+        "landmark": "冰箱",
+        "x": 6.706913839875262,
+        "y": 1.9883394312743736,
+        "changed": false
+      }
+    ],
+    "coverage": 78.75,
+    "scans": 26,
+    "low": 1,
+    "charges": 0,
+    "probes": [],
+    "hits": 0,
+    "invalid": 0,
+    "mockResponses": 6,
+    "cloud": [
+      {
+        "q": "绿色圆罐",
+        "near": false,
+        "status": "断网 · 本地复核"
+      },
+      {
+        "q": "绿色圆罐",
+        "near": false,
+        "status": "断网 · 本地复核"
+      },
+      {
+        "q": "绿色圆罐",
+        "near": false,
+        "status": "断网 · 本地复核"
+      },
+      {
+        "q": "绿色圆罐",
+        "near": false,
+        "status": "断网 · 本地复核"
+      },
+      {
+        "q": "绿色圆罐",
+        "near": false,
+        "status": "断网 · 本地复核"
+      },
+      {
+        "q": "绿色圆罐",
+        "near": false,
+        "status": "断网 · 本地复核"
+      }
+    ],
+    "reboots": 0,
+    "result": {
+      "title": "找到我的茶叶罐，告诉我在哪里",
+      "seconds": 43.98000000000405,
+      "steps": 8797,
+      "distance": 8.330567464694326,
+      "waits": 0,
+      "jobs": 0,
+      "charges": [],
+      "ledger": [],
+      "collisions": 0,
+      "wh": 0.2941277171967551
+    },
+    "pass": true
+  },
+  {
+    "key": "conflict",
+    "status": "help",
+    "expected": "冲突",
+    "reason": "云端与本地颜色冲突",
+    "steps": 0,
+    "answers": [],
+    "jobs": 0,
+    "distance": 0.05007292573091262,
+    "diag": [],
+    "dual": 0,
+    "grips": [],
+    "history": [],
+    "coverage": 38.91203703703704,
+    "scans": 1,
+    "low": 1,
+    "charges": 0,
+    "probes": [],
+    "hits": 0,
+    "invalid": 0,
+    "mockResponses": 1,
+    "cloud": [
+      {
+        "q": "绿色圆罐",
+        "near": false,
+        "status": "模型返回 · 比对深度"
+      }
+    ],
+    "reboots": 0,
+    "pass": true
+  },
+  {
+    "key": "arbitrary",
+    "status": "help",
+    "expected": "无法在本地",
+    "reason": "断网且无法在本地确认目标",
+    "steps": 0,
+    "answers": [],
+    "jobs": 0,
+    "distance": 0.05007292573091262,
+    "diag": [],
+    "dual": 0,
+    "grips": [],
+    "history": [],
+    "coverage": 38.91203703703704,
+    "scans": 1,
+    "low": 1,
+    "charges": 0,
+    "probes": [],
+    "hits": 0,
+    "invalid": 0,
+    "mockResponses": 1,
+    "cloud": [
+      {
+        "q": "放耳机的小收纳盒",
+        "near": false,
+        "status": "断网 · 本地复核"
+      }
+    ],
+    "reboots": 0,
+    "pass": true
+  },
+  {
+    "key": "custom",
+    "status": "done",
+    "expected": "done",
+    "reason": "通过",
+    "steps": 1,
+    "answers": [
+      {
+        "query": "放耳机的小收纳盒",
+        "room": "客厅",
+        "x": 2.6078758542508886,
+        "y": 1.1801158749964706,
+        "kind": "方盒",
+        "color": "蓝"
+      }
+    ],
+    "jobs": 0,
+    "distance": 0.05007292573091262,
+    "diag": [
+      {
+        "at": 4.7249999999999215,
+        "code": "FIND",
+        "text": "放耳机的小收纳盒 位于客厅"
+      }
+    ],
+    "dual": 0,
+    "grips": [],
+    "history": [
+      {
+        "name": "蓝色方盒",
+        "room": "客厅",
+        "landmark": "电视柜",
+        "x": 2.6078758542508886,
+        "y": 1.1801158749964706,
+        "changed": false
+      }
+    ],
+    "coverage": 38.91203703703704,
+    "scans": 1,
+    "low": 1,
+    "charges": 0,
+    "probes": [],
+    "hits": 0,
+    "invalid": 0,
+    "mockResponses": 0,
+    "cloud": [],
+    "reboots": 0,
+    "result": {
+      "title": "帮我找一下放耳机的小收纳盒",
+      "seconds": 4.7249999999999215,
+      "steps": 946,
+      "distance": 0.05007292573091262,
+      "waits": 0,
+      "jobs": 0,
+      "charges": [],
+      "ledger": [],
+      "collisions": 0,
+      "wh": 0.022103762457616225
+    },
+    "pass": true
+  },
+  {
+    "key": "cloudCarry",
+    "status": "done",
+    "expected": "done",
+    "reason": "通过",
+    "steps": 1,
+    "answers": [],
+    "jobs": 1,
+    "distance": 7.098469985007099,
+    "diag": [],
+    "dual": 0,
+    "grips": [
+      {
+        "width": 98,
+        "preload": 0.3,
+        "kind": "方盒",
+        "room": "客厅"
+      }
+    ],
+    "history": [
+      {
+        "name": "蓝色方盒",
+        "room": "客厅",
+        "landmark": "电视柜",
+        "x": 2.6090776425276876,
+        "y": 1.77989970332679,
+        "changed": false
+      },
+      {
+        "name": "放耳机的小收纳盒",
+        "room": "书房",
+        "landmark": "书架",
+        "x": 6.72,
+        "y": 3.99,
+        "changed": false
+      }
+    ],
+    "coverage": 78.07870370370371,
+    "scans": 22,
+    "low": 1,
+    "charges": 0,
+    "probes": [],
+    "hits": 0,
+    "invalid": 0,
+    "mockResponses": 2,
+    "cloud": [
+      {
+        "q": "放耳机的小收纳盒",
+        "near": false,
+        "status": "模型返回 · 比对深度"
+      },
+      {
+        "q": "放耳机的小收纳盒",
+        "near": true,
+        "status": "模型返回 · 比对深度"
+      }
+    ],
+    "reboots": 1,
+    "result": {
+      "title": "把放耳机的小收纳盒送到书房",
+      "seconds": 53.95000000000915,
+      "steps": 10791,
+      "distance": 7.098469985007099,
+      "waits": 0,
+      "jobs": 1,
+      "charges": [],
+      "ledger": [
+        {
+          "uid": 1,
+          "body": 0,
+          "color": "蓝",
+          "observed": "蓝",
+          "from": "客厅",
+          "to": "书房交付点",
+          "actual": "蓝",
+          "at": 53.95000000000915,
+          "reason": "交付",
+          "error": 1.3781982886459874,
+          "visual": 1.2848086380348394,
+          "trial": 3.3273845911026,
+          "height": 0,
+          "grams": 68.09378185524973,
+          "arm": 0,
+          "query": "放耳机的小收纳盒"
+        }
+      ],
+      "collisions": 0,
+      "wh": 0.33160690720902763
+    },
+    "pass": true
+  },
+  {
+    "key": "multi",
+    "status": "done",
+    "expected": "done",
+    "reason": "通过",
+    "steps": 2,
+    "answers": [
+      {
+        "query": "我的茶叶罐",
+        "room": "厨房",
+        "x": 6.706919041173106,
+        "y": 1.9883391490809705,
+        "kind": "圆罐",
+        "color": "绿"
+      }
+    ],
+    "jobs": 1,
+    "distance": 12.477187147703685,
+    "diag": [
+      {
+        "at": 43.995000000004055,
+        "code": "FIND",
+        "text": "我的茶叶罐 位于厨房"
+      }
+    ],
+    "dual": 0,
+    "grips": [
+      {
+        "width": 84,
+        "preload": 0.22,
+        "kind": "圆罐",
+        "room": "厨房"
+      }
+    ],
+    "history": [
+      {
+        "name": "蓝色方盒",
+        "room": "客厅",
+        "landmark": "电视柜",
+        "x": 2.609809408729812,
+        "y": 1.1800800994578458,
+        "changed": false
+      },
+      {
+        "name": "红色方盒",
+        "room": "卧室",
+        "landmark": "衣柜",
+        "x": 2.6498702062569772,
+        "y": 4.070368969170369,
+        "changed": false
+      },
+      {
+        "name": "绿色圆罐",
+        "room": "书房",
+        "landmark": "书架",
+        "x": 6.72,
+        "y": 3.99,
+        "changed": false
+      }
+    ],
+    "coverage": 80.16203703703704,
+    "scans": 37,
+    "low": 1,
+    "charges": 0,
+    "probes": [],
+    "hits": 1,
+    "invalid": 0,
+    "mockResponses": 0,
+    "cloud": [],
+    "reboots": 0,
+    "result": {
+      "title": "找到我的茶叶罐，然后把它送到书房",
+      "seconds": 86.70499999999363,
+      "steps": 17342,
+      "distance": 12.477187147703685,
+      "waits": 0,
+      "jobs": 1,
+      "charges": [],
+      "ledger": [
+        {
+          "uid": 2,
+          "body": 1,
+          "color": "绿",
+          "observed": "绿",
+          "from": "厨房",
+          "to": "书房交付点",
+          "actual": "绿",
+          "at": 86.70499999999363,
+          "reason": "交付",
+          "error": 1.4062942831739893,
+          "visual": 1.1983467942256454,
+          "trial": 2.9760897159576416,
+          "height": 319.6217703765603,
+          "grams": 58.103975535168196,
+          "arm": 0,
+          "query": "绿色圆罐"
+        }
+      ],
+      "collisions": 0,
+      "wh": 0.4854651939670888
+    },
+    "pass": true
+  }
+]

@@ -22,8 +22,8 @@ function draw(s) {
   say('link', '● 在线　' + new Date().toLocaleTimeString())
   say(
     'when',
-    s.generation === 38
-      ? '家庭服务 · 计划步骤　/　SIM 38'
+    s.generation >= 38
+      ? '家庭服务 · 计划步骤　/　SIM ' + s.generation
       : '第 ' + (1 + Math.floor(s.clock / 86400)) + ' 天　·　' + (s.job?.id || '家庭配送') + '　/　SIM 37',
   )
   say('status', modes[s.mode])

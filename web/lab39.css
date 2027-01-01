@@ -1,0 +1,50 @@
+@import url('./lab38.css');
+.voice {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin: 8px 0 12px;
+}
+.voice label {
+  margin: 0;
+}
+.voice button,
+.voice a {
+  font-size: 12px;
+  padding: 7px;
+}
+#listen {
+  background: #176c63;
+  color: white;
+}
+#listen:disabled {
+  opacity: 0.6;
+}
+#response39,
+#identity {
+  font-size: 12px;
+  color: #235c56;
+}
+#editor {
+  aspect-ratio: 80/54;
+  cursor: crosshair;
+  border-radius: 10px;
+  touch-action: none;
+}
+.editrow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 220px;
+  gap: 20px;
+}
+#edit {
+  scroll-margin-top: 70px;
+}
+#history .entry {
+  white-space: normal;
+}
+@media (max-width: 690px) {
+  .editrow {
+    grid-template-columns: 1fr;
+  }
+}

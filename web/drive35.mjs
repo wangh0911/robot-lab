@@ -198,12 +198,13 @@ export class Drive {
 // Independent crossing events. Movement follows simulated time, including while the rover waits.
 export function actorsAt(cfg, time) {
   return cfg.actors.flatMap((a) => {
-    const u = (time - a.start) / a.duration
+    let u = (time - a.start) / a.duration
     if (u < 0 || u > 1) return []
+    if (a.walk) u -= (0.61 * Math.sin(u * Math.PI * 2)) / (Math.PI * 2)
     return [
       {
         x: a.x + (a.ex - a.x) * u,
-        y: a.y + (a.ey - a.y) * u,
+        y: a.y + (a.ey - a.y) * u + (a.walk ? 0.145 * Math.sin(2 * Math.PI * u) : 0),
         r: a.type === '宠物' ? 0.15 : 0.21,
         type: a.type,
       },

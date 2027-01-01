@@ -4,16 +4,16 @@ import { Service38 } from '../../web/service38.mjs'
 import { provider, status } from './cloud.mjs'
 import { guard } from '../../web/drive35.mjs'
 const vision = status()
-export function initial(options = {}, last = null) {
+export function initial(options = {}, last = null, build = setup, Engine = Service38) {
   const archive = last?.archive || { memory: {}, guide: null, map: null }
   const now = Date.now()
   const memory = Object.fromEntries(
     Object.entries(archive.memory).filter(([, t]) => now - t.seen < 30 * 86400000),
   )
-  const spec = setup(options, memory)
+  const spec = build(options, memory)
   spec.oldGuide = archive.guide
   spec.responses = []
-  const h = new Service38(spec)
+  const h = new Engine(spec)
   h.dispose()
   const s = base({ soc: spec.scene.energy.soc, health: 100 })
   s.preferences = {
@@ -31,8 +31,8 @@ export function initial(options = {}, last = null) {
   s.generation = 38
   return s
 }
-export function preview(s) {
-  const h = new Service38(s.home)
+export function preview(s, Engine = Service38) {
+  const h = new Engine(s.home)
   try {
     return { frame: h.snapshotFrame(), config: h.cfg }
   } finally {
@@ -40,8 +40,8 @@ export function preview(s) {
   }
 }
 export class Controller extends Parent {
-  constructor(s, save, bridge = provider) {
-    guard(s.generation === 38, '家庭任务记录版本错误')
+  constructor(s, save, bridge = provider, generation = 38) {
+    guard(s.generation === generation, '家庭任务记录版本错误')
     super(s, save)
     this.bridge = bridge
   }
@@ -121,7 +121,7 @@ export class Controller extends Parent {
       v = super.view(),
       live = s.mode !== 'rebuild' ? this.h : null
     v.preferences = s.preferences
-    v.generation = 38
+    v.generation = s.generation
     v.text = s.text
     v.vision = vision
     v.service = live?.summary() ||

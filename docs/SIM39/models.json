@@ -1,0 +1,9 @@
+{
+  "opencv": "5.1.0",
+  "blankRejected": true,
+  "personSamples": 0,
+  "faceColdStartMs": 337.59,
+  "vectorSize": 128,
+  "medianZeroInputMs": 10.85,
+  "cloudPlanner": "mock"
+}

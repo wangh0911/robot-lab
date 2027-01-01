@@ -1,0 +1,12 @@
+{
+  "ros": "Jazzy",
+  "offline": true,
+  "frames": 124,
+  "cdrMessages": 372,
+  "bytesPerMessage": {
+    "/tf": 188,
+    "/scan": 208,
+    "/map": 4424
+  },
+  "middlewareTested": false
+}

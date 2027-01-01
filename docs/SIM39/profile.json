@@ -1,0 +1,50 @@
+{
+  "cpu": "Intel(R) Core(TM) i7-10750H CPU @ 2.60GHz",
+  "node": "v24.14.0",
+  "physicsSteps": 12304,
+  "elapsedMs": 459.33640000000014,
+  "virtualSeconds": 61.51500000001302,
+  "ratio": 133.921457128181,
+  "msP99": 0.15659999999979846,
+  "maxMs": 27.377199999999903,
+  "rssPeakMiB": 109.26953125,
+  "frames": 124,
+  "speech": [
+    {
+      "phrase": "全屋建图",
+      "heard": "全屋建图",
+      "confidence": 0.9954081,
+      "bytes": 82912
+    },
+    {
+      "phrase": "整理桌面",
+      "heard": "整理桌面",
+      "confidence": 0.991200149,
+      "bytes": 74314
+    },
+    {
+      "phrase": "跟我走",
+      "heard": "跟我走",
+      "confidence": 0.9912367,
+      "bytes": 67924
+    },
+    {
+      "phrase": "找到充电桩",
+      "heard": "找到充电桩",
+      "confidence": 0.986003637,
+      "bytes": 92388
+    },
+    {
+      "phrase": "把蓝色方盒送到书房",
+      "heard": "把蓝色方盒送到书房",
+      "confidence": 0.9902484,
+      "bytes": 133388
+    },
+    {
+      "phrase": "急停",
+      "heard": "急停",
+      "confidence": 0.985853851,
+      "bytes": 63296
+    }
+  ]
+}

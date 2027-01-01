@@ -1,5 +1,13 @@
 # 小砾 · 履带机器人软件实验室
 
+**SIM 39 · 真实家庭感知与自主决策**　[进入实验室](http://127.0.0.1:8802/lab39.html) · [CPU 软件三维](http://127.0.0.1:8802/lab39.html?cpu=1) · [实验操作与边界](docs/SIM39/设计评审.md) · [ROS 2 与算力评估](docs/SIM39/平台评估.md) · [版本切换](VERSIONS.md)
+
+在仓库根目录使用 Node.js 24 运行 `npm ci` 和 `node Start39.mjs`。Windows 装有 Python 时可双击 `Start39.cmd`。默认等待授权，建议从「陌生住宅」开始，然后尝试「探索全屋，然后把蓝色方盒送到书房」。
+
+[四户型与编辑器](docs/SIM39/home.png) · [弯道跟随](docs/SIM39/follow.png) · [25 组任务](docs/SIM39/home.json) · [1,000 组几何场景](docs/SIM39/sweep.json) · [72 小时虚拟排程](docs/SIM39/soak.json)
+
+仅软件仿真。可选联网模型需本机密钥。此次联网流程使用模拟回包，中文语音使用合成音频回环，照片模块未用真人做准确率评测。
+
 **SIM 38 · 家庭服务与具身智能**　[家庭服务实验室](http://127.0.0.1:8800/lab38.html) · [CPU 软件三维](http://127.0.0.1:8800/lab38.html?cpu=1) · [操作指南与验证边界](docs/SIM38/设计评审.md) · [版本切换](VERSIONS.md)
 
 使用 Node.js 24，首次执行 `npm ci`，然后运行 `node Start38.mjs`。装有 Python 的 Windows 电脑可双击 `Start38.cmd`。先从「桌面收纳」开始，核对执行顺序后授权。还可切换双臂托盘、连续配送、记忆寻物、佩戴码跟随和建图寻桩。每次修改指令后先生成计划，再授权。

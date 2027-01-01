@@ -1,5 +1,18 @@
 # 小砾版本索引
 
+## SIM 39
+
+[sim/39](https://github.com/wangh0911/robot-lab/tree/sim/39) 从 `v38.0.0` 创建。[v39.0.0](https://github.com/wangh0911/robot-lab/tree/v39.0.0) 为家庭感知与自主决策软件仿真稳定版。[使用与验证](docs/SIM39/设计评审.md) · [平台评估](docs/SIM39/平台评估.md)
+
+```sh
+git fetch origin --tags
+git switch sim/39
+npm ci
+node Start39.mjs
+```
+
+进入 [SIM 39](http://127.0.0.1:8802/lab39.html)。模拟状态与 SIM 38 分库存储，默认仅监听本机。
+
 ## SIM 38
 
 [sim/38](https://github.com/wangh0911/robot-lab/tree/sim/38) 从 `v37.0.0` 创建。[v38.0.0](https://github.com/wangh0911/robot-lab/tree/v38.0.0) 为家庭服务软件仿真稳定版。[实验指南、结果与限制](docs/SIM38/设计评审.md)
