@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="data:," />
+    <meta name="theme-color" content="#15383a" />
+    <title>小砾 · 随身监控</title>
+    <link rel="stylesheet" href="phone37.css" />
+  </head>
+  <body>
+    <main>
+      <header><b>小砾　/　随身监控</b><span id="link">连接中</span></header>
+      <article id="hero">
+        <div id="when">SIM 37</div>
+        <h1 id="status">配对中</h1>
+        <p id="phase">正在读取家庭运行中心…</p>
+        <div class="row">
+          <div><small>已交付</small><b id="progress">—</b></div>
+          <div><small>电池</small><b id="soc">—</b></div>
+          <div><small>健康度</small><b id="soh">—</b></div>
+        </div>
+      </article>
+      <article id="alarm" hidden>
+        <h2>需要你的协助</h2>
+        <strong id="reason"></strong>
+        <p id="guide"></p>
+        <button id="ack">确认已收到求助</button>
+      </article>
+      <article>
+        <h2>当前位置 <span id="room"></span></h2>
+        <div class="house">
+          <div>卧室</div>
+          <div>书房</div>
+          <div>客厅</div>
+          <div>厨房</div>
+          <b id="robot">➤</b>
+        </div>
+        <p id="detail"></p>
+      </article>
+      <article>
+        <h2>最近诊断</h2>
+        <div id="history"></div>
+      </article>
+      <footer>仅查看和确认求助 · 不能控制运动<br />请保持页面打开。断开后将显示最后一次采样。</footer>
+    </main>
+    <script type="module" src="phone37.mjs"></script>
+  </body>
+</html>

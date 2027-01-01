@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link rel="icon" href="data:," />
+    <title>小砾 · 家庭运行中心 / SIM 37</title>
+    <link rel="stylesheet" href="lab37.css" />
+  </head>
+  <body>
+    <header>
+      <div class="wrap row">
+        <div class="brand">
+          <i><b></b><b></b></i>小砾 <span>家庭运行中心</span>
+        </div>
+        <div class="row"><span id="link">连接中</span><button id="phone">手机监控 ↗</button></div>
+      </div>
+    </header>
+    <main class="wrap">
+      <div class="row heading">
+        <div>
+          <small>SIM 37　/　HOME OPERATIONS</small>
+          <h1 id="title">长期自主作业</h1>
+        </div>
+        <div class="buttons">
+          <button id="cut" disabled>模拟断电重启</button><button id="stop" disabled>■　急停　Esc</button>
+        </div>
+      </div>
+      <div id="alarm" hidden>
+        <div>
+          <b id="reason"></b>
+          <p id="why"></p>
+        </div>
+        <button id="ack">确认求助</button>
+      </div>
+      <div class="grid">
+        <section>
+          <article class="dark stats">
+            <div>
+              <small>仿真时钟</small><strong id="clock">—</strong><span id="elapsed">自动跳过休眠</span>
+            </div>
+            <div><small>交付进度</small><strong id="progress">—</strong><span id="rounds"></span></div>
+            <div><small>电池余量</small><strong id="soc">—</strong><span id="thermal"></span></div>
+            <div><small>电池健康度</small><strong id="health">—</strong><span id="policy"></span></div>
+          </article>
+          <article class="scene">
+            <div class="row toolbar">
+              <nav id="cams">
+                <button class="on">自动</button><button>全屋</button><button>跟随</button><button>对接</button
+                ><button>俯视</button>
+              </nav>
+              <small id="backend"></small>
+            </div>
+            <div class="canvas">
+              <canvas id="stage"></canvas><b id="flag">正在建立三维场景</b
+              ><span class="legend">● 交付区　<span>● 临时区</span></span>
+            </div>
+            <div class="row transport">
+              <div class="buttons">
+                <button id="start" class="primary" disabled>▶ 授权执行</button
+                ><button id="pause" disabled>暂停</button>
+              </div>
+              <div class="buttons">
+                <label
+                  >倍率
+                  <select id="speed">
+                    <option value="1">1×</option>
+                    <option value="4">4×</option>
+                    <option selected value="12">12×</option>
+                    <option value="40">40×</option>
+                    <option value="100">100×</option>
+                  </select></label
+                ><a href="/api37/report" download="sim37.json">导出记录 ↓</a>
+              </div>
+            </div>
+            <p id="message" role="status"></p>
+          </article>
+          <div class="pair">
+            <article>
+              <h2>故障诊断 <small id="detected"></small></h2>
+              <div id="diagnosis"></div>
+            </article>
+            <article>
+              <h2>充电桩搜索 <small id="known"></small></h2>
+              <div id="probes"></div>
+            </article>
+          </div>
+          <article>
+            <h2>电池履历 <small id="efc"></small></h2>
+            <div id="energy"></div>
+          </article>
+        </section>
+        <aside>
+          <article>
+            <h2>作业排程 <small>纯软件</small></h2>
+            <form id="config">
+              <label>实验场景<select id="fault"></select></label>
+              <div class="cols">
+                <label>运行天数<input id="days" type="number" min="1" max="14" value="1" required /></label>
+                <label
+                  >每日往返<select id="frequency">
+                    <option value="1">1 组</option>
+                    <option value="2">2 组</option>
+                    <option value="3">3 组</option>
+                  </select></label
+                >
+              </div>
+              <label
+                >每日优先送达<select id="preferred">
+                  <option value="0">按默认排程</option>
+                  <option value="1">厨房</option>
+                  <option value="2">卧室</option>
+                  <option value="3">书房</option>
+                </select></label
+              >
+              <details>
+                <summary>电池与充电桩设置</summary>
+                <div class="cols">
+                  <label
+                    >初始电量 %<input type="number" id="initial" value="28" min="13" max="100" required
+                  /></label>
+                  <label
+                    >健康度 %<input type="number" id="soh" value="94" min="60" max="100" required
+                  /></label>
+                </div>
+                <label
+                  >桩实际位置<select id="bay">
+                    <option value="0">客厅北位</option>
+                    <option value="1">客厅南位</option>
+                    <option value="2">卧室西位</option>
+                  </select></label
+                >
+                <p>移桩与综合实验固定移至卧室。电量高时先完成配送，低电时才会寻桩。</p>
+              </details>
+              <button id="apply">生成新计划</button>
+            </form>
+            <p>每组将蓝色方盒送出再取回。优先执行临期任务，21 点至次日 7 点不派新单。</p>
+          </article>
+          <article>
+            <h2>任务队列 <small id="number"></small></h2>
+            <div id="queue"></div>
+          </article>
+          <article>
+            <h2>恢复与保障 <small id="boots"></small></h2>
+            <div id="logs"></div>
+          </article>
+        </aside>
+      </div>
+      <footer>
+        SIM 37 · 仿真记录保留在本机。关闭网页后后台仍继续运行，停止服务请先暂停并在终端按 Ctrl+C。<br />仅模拟功耗、健康衰减和故障信号，未连接硬件。
+      </footer>
+    </main>
+    <dialog id="mobile">
+      <div class="row">
+        <h2>手机监控与求助</h2>
+        <button id="close">关闭</button>
+      </div>
+      <p>
+        仅在可信家庭网络中开启。手机和电脑需在同一局域网。手机可以查看状态、接收求助和确认收到，不能远程启动或解锁。
+      </p>
+      <p>默认 HTTP 明文传输。请保管配对链接，不要转发或映射公网。配对 8 小时后失效，手机需保持页面打开。</p>
+      <label>本机网络地址<select id="address"></select></label
+      ><button id="pair" class="primary">开启局域网监控</button>
+      <div id="connected" hidden>
+        <img id="qr" alt="请用手机扫码" width="198" />
+        <p>扫描二维码，或在手机浏览器中打开专属链接。</p>
+        <a id="url" target="_blank" rel="noreferrer">在新页面预览手机端 ↗</a
+        ><input id="copy" readonly aria-label="配对链接" /><button id="off">撤销配对并关闭端口</button>
+      </div>
+      <p id="response"></p>
+    </dialog>
+    <script type="module" src="lab37.mjs"></script>
+  </body>
+</html>

@@ -6,13 +6,27 @@ export const FACE = 0.7,
   REACH = 0.426,
   SEAT = 0.418,
   ID = '1011001'
+// Optional additional west-facing bays for SIM 37. Earlier scenes use the original station.
+export const bays = [
+  { x: FACE, y: STAGE.y },
+  { x: FACE, y: 1.01 },
+  { x: 1.04, y: 3.98 },
+]
+const physical = (c) => bays[c.bay ?? 0] ?? bays[0]
 export function station(c) {
-  return { x: FACE - 0.08, y: STAGE.y + c.offset / 1000 - 0.226, w: 0.08, h: 0.452, z: 0.66, name: '充电桩' }
+  return {
+    x: physical(c).x - 0.08,
+    y: physical(c).y + c.offset / 1000 - 0.226,
+    w: 0.08,
+    h: 0.452,
+    z: 0.66,
+    name: '充电桩',
+  }
 }
 export function buildStation(scene, c) {
   const root = new T.Group()
   scene.add(root)
-  root.position.set(FACE, 0, -STAGE.y - c.offset / 1000)
+  root.position.set(physical(c).x, 0, -physical(c).y - c.offset / 1000)
   const panel = (x, y, z, w, h, d, hex) => mesh(root, x, y, z, w, h, d, hex)
   panel(-0.04, 0.327, 0, 0.076, 0.654, 0.442, 0x23444c)
   panel(-0.003, 0.336, 0, 0.007, 0.571, 0.409, 0xf0e3c2)
@@ -98,9 +112,9 @@ export function see(h, blind = false) {
 // Geometric spring switches are independent of the decoded vision estimate.
 export function switches(p, c) {
   const yaw = wrap(p.a - Math.PI),
-    lat = p.y - STAGE.y - c.offset / 1000
+    lat = p.y - physical(c).y - c.offset / 1000
   const pair = [-1, 1].map((k) => {
-    const travel = FACE - (p.x - REACH * Math.cos(yaw) + k * 0.094 * Math.sin(yaw))
+    const travel = physical(c).x - (p.x - REACH * Math.cos(yaw) + k * 0.094 * Math.sin(yaw))
     const shift = lat - REACH * Math.sin(yaw) + k * 0.094 * (1 - Math.cos(yaw))
     return { travel, shift, ok: travel > 0.002 && travel < 0.014 && Math.abs(shift) < 0.006 }
   })

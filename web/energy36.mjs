@@ -259,7 +259,7 @@ export function drawPower(h, before) {
 }
 export function estimate(h) {
   const b = h.pack
-  const route = plan(h.drive35.pose, STAGE, h.costMap()).path
+  const route = plan(h.drive35.pose, h.guide ?? STAGE, h.costMap()).path
   if (!route.length) return { distance: null, required: null, threshold: 0.24 }
   let d = 0,
     turn = 0,

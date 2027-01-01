@@ -1,5 +1,15 @@
 # 小砾 · 履带机器人软件实验室
 
+**SIM 37 · 家庭长期自主运行与故障恢复**　[运行中心](http://127.0.0.1:8798/lab37.html) · [CPU 软件三维](http://127.0.0.1:8798/lab37.html?cpu=1) · [设计评审与复现](docs/SIM37/设计评审.md) · [版本切换](VERSIONS.md)
+
+使用 Node.js 24。首次在仓库根目录执行 `npm ci`，再执行 `node Start37.mjs`。安装 Python 3.10+ 的 Windows 电脑也可以双击 `Start37.cmd`。默认仅本机运行，关闭网页后后台作业仍会继续。局域网手机监控需在运行中心单独开启，手机只可查看和确认求助。
+
+建议从「综合演练 · 移桩与脱困」开始，生成计划后授权。可在作业中点「模拟断电重启」，再次授权后核验断点并续接。所有结果来自软件仿真。
+
+[七天作业记录](docs/SIM37/week.json) · [三次进程硬中断](docs/SIM37/reboot.json) · [故障与边界测试](docs/SIM37/faults.json) · [手机求助画面](docs/SIM37/phone.png)
+
+![SIM 37 家庭运行中心](docs/SIM37/home.png)
+
 **SIM 36 · 自主充电与能源管理**　[三维实验室](http://127.0.0.1:8797/lab36.html) · [CPU 软件三维](http://127.0.0.1:8797/lab36.html?cpu=1) · [使用与设计评审](docs/SIM36/设计评审.md) · [验证汇总](docs/SIM36/summary.json) · [版本索引](VERSIONS.md)
 
 使用 Python 3.10+ 双击 `Start36.cmd` 或运行 `python -X utf8 Start36.py`。默认离线。需要软件三维时双击 `Start36CPU.cmd`。在「低电返航与续送」勾选授权并执行，小砾会先送一趟，再回桩识别、对接、补电，最后续送第二趟。选择「断电与触点恢复」可观察异常处理。

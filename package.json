@@ -11,6 +11,7 @@
     "prettier": "3.5.3"
   },
   "dependencies": {
-    "@dimforge/rapier3d-compat": "0.19.3"
+    "@dimforge/rapier3d-compat": "0.19.3",
+    "qrcode-generator": "1.4.4"
   }
 }

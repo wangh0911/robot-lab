@@ -239,13 +239,19 @@ export class Mission36 extends Family {
     this.dockState = '完成'
     this.logPower('本次计划完成')
   }
+  get guide() {
+    return STAGE
+  }
   *back() {
     const d = this.drive35
     this.cruising = true
-    for (let k = 0; d.pose.x < STAGE.x - 0.003; k++) {
+    for (let k = 0; d.pose.x < this.guide.x - 0.003; k++) {
       guard(k < 1850, '离桩超时')
       guard(!d.tracks.some((t) => dist(t, d.pose) < t.r + 0.85), '离桩通道被占')
-      d.command(-Math.min(0.14, 4 * (STAGE.x - d.pose.x)), clamp(4 * wrap(Math.PI - d.pose.a), -0.5, 0.5))
+      d.command(
+        -Math.min(0.14, 4 * (this.guide.x - d.pose.x)),
+        clamp(4 * wrap(Math.PI - d.pose.a), -0.5, 0.5),
+      )
       yield
     }
     yield* this.halt()
@@ -403,6 +409,13 @@ export class Mission36 extends Family {
     if (this.fault === 'stuck') b.trip('继电器反馈异常 · 二级隔离锁停')
     yield* this.wait(0.32)
   }
+  *locate() {
+    guard(
+      !this.observed.some((g) => g.x < this.guide.x && Math.abs(g.y + g.h / 2 - this.guide.y) < 0.36),
+      '充电区占用',
+    )
+    yield* super.nav(this.guide, Math.PI + (this.cfg.energy.yaw * Math.PI) / 180)
+  }
   *refuel(reason) {
     guard(!this.held && !this.lifting && !this.onTrip, '禁止带物或重复回桩')
     this.onTrip = true
@@ -433,22 +446,21 @@ export class Mission36 extends Family {
     const budget = estimate(this)
     guard(this.fault !== 'blocked' && budget.required !== null, '充电桩路线不可达')
     guard(b.remaining > budget.required, '返航余量不足 · 停车待援')
-    guard(!this.observed.some((g) => g.x < STAGE.x && Math.abs(g.y + g.h / 2 - STAGE.y) < 0.36), '充电区占用')
-    yield* super.nav(STAGE, Math.PI + (this.cfg.energy.yaw * Math.PI) / 180)
+    yield* this.locate(record)
     guard(
       ![...this.world, ...this.newWalls].some(
         (q) =>
           q.name !== '充电桩' &&
-          q.x < STAGE.x &&
-          q.x + q.w > 0.701 &&
-          q.y < STAGE.y + 0.35 &&
-          q.y + q.h > STAGE.y - 0.35,
+          q.x < this.guide.x &&
+          q.x + q.w > this.guide.x - 0.909 &&
+          q.y < this.guide.y + 0.35 &&
+          q.y + q.h > this.guide.y - 0.35,
       ),
       '充电通道被家具占用',
     )
-    this.aim({ x: 0.96, y: STAGE.y, top: 0.08 })
+    this.aim({ x: this.guide.x - 0.65, y: this.guide.y, top: 0.08 })
     guard(
-      !this.snap().some((g) => g.valid && g.x < STAGE.x && Math.abs(g.y - STAGE.y) < 0.34),
+      !this.snap().some((g) => g.valid && g.x < this.guide.x && Math.abs(g.y - this.guide.y) < 0.34),
       '相机发现充电区占用',
     )
     yield* this.connect(record)
@@ -461,7 +473,7 @@ export class Mission36 extends Family {
     this.change('离桩', '确认断电 · 低速退回定位点')
     yield* this.back()
     guard(
-      this.fault !== 'lost' && this.drive35.age < 0.15 && dist(this.drive35.pose, STAGE) < 0.095,
+      this.fault !== 'lost' && this.drive35.age < 0.15 && dist(this.drive35.pose, this.guide) < 0.095,
       '离桩定位复核失败',
     )
     guard(

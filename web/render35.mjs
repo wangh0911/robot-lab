@@ -294,7 +294,7 @@ export function viewer(canvas, backend, request, charging = null) {
       near = view === '夹爪',
       side = f.arm ? -0.218 : 0.218
     const target = close
-      ? new T.Vector3(1.14, 0.3, -1.57)
+      ? new T.Vector3(plug.root.position.x + 0.44, 0.3, plug.root.position.z)
       : all
         ? new T.Vector3(4, 0.033, -2.7)
         : near

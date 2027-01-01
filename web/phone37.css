@@ -1,0 +1,136 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  background: #f1f4f0;
+  margin: 0;
+  color: #183b39;
+  font:
+    15px/1.6 'Microsoft YaHei',
+    system-ui,
+    sans-serif;
+}
+main {
+  width: min(92%, 490px);
+  margin: auto;
+}
+header,
+.row,
+h2 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+header {
+  padding: 20px 2px;
+}
+span {
+  font-size: 12px;
+  color: #067b6c;
+  font-weight: 600;
+}
+article {
+  padding: 18px 20px;
+  border-radius: 20px;
+  background: #fff;
+  margin-bottom: 15px;
+  border: 1px solid #dfebe2;
+}
+#hero {
+  background: linear-gradient(125deg, #112e36, #1d5952);
+  color: white;
+}
+#when,
+small {
+  color: #acd8cc;
+  font-size: 12px;
+}
+h1 {
+  margin: 4px 0;
+  font-size: 26px;
+}
+h2 {
+  font-size: 16px;
+  margin: 0 0 12px;
+}
+p {
+  margin: 5px 0;
+  font-size: 13px;
+  color: #607973;
+}
+#phase {
+  color: #d3ede7;
+}
+.row {
+  margin-top: 19px;
+  border-top: 1px solid #487168;
+  padding-top: 12px;
+}
+.row b {
+  display: block;
+  font-size: 21px;
+}
+#soc {
+  color: #ffe1a4;
+}
+#alarm {
+  background: #fff0df;
+  border-color: #f6bc79;
+  color: #8b3518;
+}
+button {
+  border: 0;
+  border-radius: 12px;
+  padding: 12px;
+  width: 100%;
+  margin-top: 8px;
+  background: #a84425;
+  color: white;
+  font: inherit;
+  font-weight: bold;
+}
+button:disabled {
+  background: #94745e;
+}
+.house {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3px;
+  position: relative;
+  background: #fff;
+  border-radius: 13px;
+  overflow: hidden;
+}
+.house div {
+  padding: 18px 0;
+  text-align: center;
+  background: #edf1ed;
+  color: #76938c;
+  font-size: 13px;
+}
+.house div:nth-child(2),
+.house div:nth-child(3) {
+  background: #f5eddc;
+}
+#robot {
+  position: absolute;
+  color: #00655b;
+  background: white;
+  border-radius: 50%;
+  border: 2px solid #21aa89;
+  width: 26px;
+  height: 26px;
+  line-height: 22px;
+  text-align: center;
+  transform: translate(-50%, -50%);
+}
+footer {
+  text-align: center;
+  font-size: 12px;
+  color: #657a76;
+  padding: 4px 0 20px;
+}
+#history p {
+  border-top: 1px solid #eef2ed;
+  padding: 6px 0;
+}

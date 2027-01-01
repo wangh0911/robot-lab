@@ -1,5 +1,18 @@
 # 小砾版本索引
 
+## SIM 37
+
+[sim/37](https://github.com/wangh0911/robot-lab/tree/sim/37) 从 `v36.0.0` 创建。使用 [v37.0.0](https://github.com/wangh0911/robot-lab/tree/v37.0.0) 核对家庭长期运行软件稳定版。[操作指南与故障试验](docs/SIM37/设计评审.md)
+
+```sh
+git fetch origin --tags
+git switch sim/37
+npm ci
+node Start37.mjs
+```
+
+需要 Node.js 24。默认本机端口 8798，断点保存在 `state/sim37.sqlite`。切换版本前请先停止服务，保留断点。SIM 36 的页面和启动脚本仍可独立使用。
+
 ## SIM 36
 
 [sim/36](https://github.com/wangh0911/robot-lab/tree/sim/36) 从 `v35.0.0` 创建。使用 [v36.0.0](https://github.com/wangh0911/robot-lab/tree/v36.0.0) 核对自主充电软件稳定版。[设计、试验及复现](docs/SIM36/设计评审.md)
