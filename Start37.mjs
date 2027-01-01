@@ -5,12 +5,16 @@ import { networkInterfaces } from 'node:os'
 import { readFileSync } from 'node:fs'
 import { extname } from 'node:path'
 import { Duty } from './web/mission37.mjs'
-import { Controller, initial, select } from './tools/sim37/controller.mjs'
+import { Controller as Basic, initial as defaultPlan, select } from './tools/sim37/controller.mjs'
 import { journal } from './tools/sim37/store.mjs'
 const env = process.env,
   port = Number(env.PORT37 || 8798),
   mobile = port + 1
-const db = journal(env.STORE37 || 'state/sim37.sqlite')
+const edition = env.XIAOLI_EDITION === '38' ? await import('./tools/sim38/controller.mjs') : null
+const Controller = edition?.Controller ?? Basic,
+  initial = edition?.initial ?? defaultPlan,
+  page = edition ? 'lab38.html' : 'lab37.html'
+const db = journal(env.STORE37 || 'state/sim37.sqlite', initial)
 let controller = new Controller(db.read(), db.save),
   speed = 12,
   pair = null,
@@ -18,6 +22,7 @@ let controller = new Controller(db.read(), db.save),
 let preview
 function resting() {
   const s = controller.s
+  if (preview?.id !== s.id && edition) preview = { id: s.id, ...edition.preview(s) }
   if (preview?.id !== s.id) {
     const h = new Duty({
       seed: s.seed,
@@ -105,7 +110,7 @@ function serve(remote) {
       return deny()
     const origin = (remote && tls ? 'https' : 'http') + '://' + host
     if (req.headers.origin && req.headers.origin !== origin) return deny()
-    const path = req.url.split('?')[0].slice(1) || (remote ? 'phone37.html' : 'lab37.html')
+    const path = req.url.split('?')[0].slice(1) || (remote ? 'phone37.html' : page)
     if (!path.startsWith('api37/')) {
       if (
         req.method !== 'GET' ||
@@ -122,12 +127,23 @@ function serve(remote) {
     }
     if (remote && req.headers.authorization !== 'Bearer ' + pair.token) return deny()
     if (!remote && req.headers['sec-fetch-site'] === 'cross-site') return deny()
+    if (!remote && edition && req.method === 'GET' && path === 'api37/eye') {
+      const frame = controller.h?.frame
+      if (!frame?.rgba) return send(204, '', 'application/octet-stream')
+      const rgba = new Uint32Array(frame.rgba.buffer, frame.rgba.byteOffset, 640 * 400)
+      const out = new Uint32Array(320 * 200)
+      for (let i = 0; i < out.length; i++) out[i] = rgba[Math.floor(i / 320) * 1280 + (i % 320) * 2]
+      return send(200, Buffer.from(out.buffer), 'application/octet-stream')
+    }
     if (req.method === 'GET' && path === 'api37/status') {
       const s = controller.view()
       if (remote) {
         delete s.config
         delete s.logs
         delete s.options
+        if (edition) {
+          for (const k of ['preferences', 'memory', 'service', 'vision', 'text', 'info']) delete s[k]
+        }
         s.frame = s.frame ? { p: s.frame.p, load: s.frame.load } : null
         s.queue = s.queue.slice(0, 3)
       } else {
@@ -160,11 +176,18 @@ function serve(remote) {
           if (['run', 'paused', 'recover', 'rebuild'].includes(s.mode)) throw Error('先结束或急停原计划')
           if (s.alarm && !s.alarm.ack) throw Error('请先确认求助事件')
           {
-            const data = initial(q.options)
+            const data = initial(q.options, s)
             db.save(data)
             controller.dispose()
             controller = new Controller(data, db.save)
           }
+          break
+        case 'api37/forget':
+          if (!edition || !['ready', 'done'].includes(s.mode)) return deny()
+          s.archive = { memory: {}, guide: null, map: null }
+          s.home.scene.memory = {}
+          s.home.oldGuide = null
+          db.save(s)
           break
         case 'api37/start':
           controller.start()
@@ -204,7 +227,7 @@ function serve(remote) {
   }
 }
 const desk = createServer(serve(false))
-desk.listen(port, '127.0.0.1', () => console.log('http://127.0.0.1:' + port + '/lab37.html'))
+desk.listen(port, '127.0.0.1', () => console.log('http://127.0.0.1:' + port + '/' + page))
 let last = performance.now()
 function pump() {
   if (pair && Date.now() > pair.until) close()
@@ -221,6 +244,7 @@ function pump() {
         ? Math.min(140, Math.ceil(speed * delta * 0.08))
         : Math.ceil((speed * delta) / 5)
     for (let i = 0; i < limit; i++) {
+      if (controller.h?.pending && !controller.h.resumeCloud) break
       controller.tick()
       if (
         s.mode !== (rebuilding ? 'rebuild' : 'run') ||

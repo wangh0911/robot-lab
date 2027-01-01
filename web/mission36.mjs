@@ -48,7 +48,16 @@ export class Mission36 extends Family {
     super(cfg, record)
     this.pack = new Battery((this.cfg.energy = config))
     this.station = buildStation(this.scene, this.cfg.energy)
-    const col = this.physics.fixed(b.w, b.z, b.h, b.x + b.w / 2, b.z / 2, -b.y - b.h / 2)
+    const col = this.physics.fixed(
+      config.mount?.a ? 0.08 : b.w,
+      b.z,
+      config.mount?.a ? 0.452 : b.h,
+      b.x + b.w / 2,
+      b.z / 2,
+      -b.y - b.h / 2,
+    )
+    if (config.mount)
+      col.setRotation({ x: 0, y: Math.sin(config.mount.a / 2), z: 0, w: Math.cos(config.mount.a / 2) })
     col.setActiveCollisionTypes(R.ActiveCollisionTypes.ALL)
     this.blocks.push(col)
     this.world.push(b)
@@ -416,6 +425,24 @@ export class Mission36 extends Family {
     )
     yield* super.nav(this.guide, Math.PI + (this.cfg.energy.yaw * Math.PI) / 180)
   }
+  checkLane() {
+    guard(
+      ![...this.world, ...this.newWalls].some(
+        (q) =>
+          q.name !== '充电桩' &&
+          q.x < this.guide.x &&
+          q.x + q.w > this.guide.x - 0.909 &&
+          q.y < this.guide.y + 0.35 &&
+          q.y + q.h > this.guide.y - 0.35,
+      ),
+      '充电通道被家具占用',
+    )
+    this.aim({ x: this.guide.x - 0.65, y: this.guide.y, top: 0.08 })
+    guard(
+      !this.snap().some((g) => g.valid && g.x < this.guide.x && Math.abs(g.y - this.guide.y) < 0.34),
+      '相机发现充电区占用',
+    )
+  }
   *refuel(reason) {
     guard(!this.held && !this.lifting && !this.onTrip, '禁止带物或重复回桩')
     this.onTrip = true
@@ -447,22 +474,7 @@ export class Mission36 extends Family {
     guard(this.fault !== 'blocked' && budget.required !== null, '充电桩路线不可达')
     guard(b.remaining > budget.required, '返航余量不足 · 停车待援')
     yield* this.locate(record)
-    guard(
-      ![...this.world, ...this.newWalls].some(
-        (q) =>
-          q.name !== '充电桩' &&
-          q.x < this.guide.x &&
-          q.x + q.w > this.guide.x - 0.909 &&
-          q.y < this.guide.y + 0.35 &&
-          q.y + q.h > this.guide.y - 0.35,
-      ),
-      '充电通道被家具占用',
-    )
-    this.aim({ x: this.guide.x - 0.65, y: this.guide.y, top: 0.08 })
-    guard(
-      !this.snap().some((g) => g.valid && g.x < this.guide.x && Math.abs(g.y - this.guide.y) < 0.34),
-      '相机发现充电区占用',
-    )
+    this.checkLane()
     yield* this.connect(record)
     record.connected = this.time
     record.before = b.soc * 100

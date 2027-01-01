@@ -1,0 +1,86 @@
+@import url('./lab37.css');
+#presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin: 12px 0;
+}
+#presets button,
+#saveMap,
+#forget {
+  padding: 5px 9px;
+  font-size: 12px;
+  color: #29534e;
+}
+#presets .selected {
+  color: #fff;
+  background: #17685a;
+  border-color: #17685a;
+}
+textarea {
+  font: inherit;
+  line-height: 1.6;
+  width: 100%;
+  resize: vertical;
+  border-radius: 9px;
+  padding: 11px;
+  border: 1px solid #b9cfc7;
+  background: #f5faf8;
+  color: #1d3736;
+  margin-bottom: 12px;
+}
+input[type='checkbox'] {
+  display: inline-block;
+  vertical-align: middle;
+  margin: 0 6px 1px 0;
+  width: 16px;
+  height: 16px;
+  accent-color: #147666;
+}
+#model {
+  font-size: 12px;
+  line-height: 1.55;
+  margin: -6px 0 14px;
+}
+#apply {
+  width: 100%;
+  margin-top: 12px;
+}
+#grid,
+#eye {
+  display: block;
+  background: #153637;
+  border-radius: 9px;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 80/54;
+}
+#eye {
+  object-fit: contain;
+  image-rendering: pixelated;
+}
+#grid {
+  cursor: crosshair;
+}
+#feedback,
+.entry {
+  overflow-wrap: anywhere;
+}
+#queue .entry span {
+  font-weight: bold;
+  color: #167160;
+}
+details label:first-of-type {
+  margin-top: 12px;
+}
+@media (max-width: 600px) {
+  .pair {
+    grid-template-columns: 1fr;
+  }
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .stats {
+    grid-template-columns: 1fr 1fr;
+  }
+}

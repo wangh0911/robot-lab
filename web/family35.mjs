@@ -520,8 +520,8 @@ export class Family extends Mission {
     else this.restored++
     return t
   }
-  *run() {
-    for (const o of this.orders) {
+  *processOrders(queue) {
+    for (const o of queue) {
       this.cursor++
       const { target: g, hits } = yield* this.find(o.query)
       const to = this.cfg.goals[o.to]
@@ -550,6 +550,9 @@ export class Family extends Mission {
         guard(returned === blocker, '归位身份冲突')
       }
     }
+  }
+  *run() {
+    yield* this.processOrders(this.orders)
     this.phase(5, '全部验收 · 返回客厅')
     yield* this.nav(dock)
     this.result = 'ok'

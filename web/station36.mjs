@@ -12,8 +12,16 @@ export const bays = [
   { x: FACE, y: 1.01 },
   { x: 1.04, y: 3.98 },
 ]
-const physical = (c) => bays[c.bay ?? 0] ?? bays[0]
+const physical = (c) => c.mount ?? bays[c.bay ?? 0] ?? bays[0]
 export function station(c) {
+  if (c.mount) {
+    const { x, y, a } = c.mount,
+      u = Math.cos(a),
+      v = Math.sin(a)
+    const w = 0.08 * Math.abs(u) + 0.452 * Math.abs(v),
+      h = 0.08 * Math.abs(v) + 0.452 * Math.abs(u)
+    return { x: x - 0.04 * u - w / 2, y: y - 0.04 * v - h / 2, w, h, z: 0.66, name: '充电桩' }
+  }
   return {
     x: physical(c).x - 0.08,
     y: physical(c).y + c.offset / 1000 - 0.226,
@@ -27,6 +35,7 @@ export function buildStation(scene, c) {
   const root = new T.Group()
   scene.add(root)
   root.position.set(physical(c).x, 0, -physical(c).y - c.offset / 1000)
+  root.rotation.y = c.mount?.a ?? 0
   const panel = (x, y, z, w, h, d, hex) => mesh(root, x, y, z, w, h, d, hex)
   panel(-0.04, 0.327, 0, 0.076, 0.654, 0.442, 0x23444c)
   panel(-0.003, 0.336, 0, 0.007, 0.571, 0.409, 0xf0e3c2)
@@ -111,6 +120,15 @@ export function see(h, blind = false) {
 }
 // Geometric spring switches are independent of the decoded vision estimate.
 export function switches(p, c) {
+  if (c.mount) {
+    const { x, y, a } = c.mount,
+      u = Math.cos(a),
+      v = Math.sin(a)
+    return switches(
+      { x: FACE + (p.x - x) * u + (p.y - y) * v, y: STAGE.y - (p.x - x) * v + (p.y - y) * u, a: p.a - a },
+      { offset: 0 },
+    )
+  }
   const yaw = wrap(p.a - Math.PI),
     lat = p.y - physical(c).y - c.offset / 1000
   const pair = [-1, 1].map((k) => {

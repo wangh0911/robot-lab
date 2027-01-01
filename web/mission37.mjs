@@ -20,6 +20,7 @@ export const symptoms = {
   mix: '移桩、卡滞与恢复',
 }
 export function configFor(spec) {
+  if (spec.scene) return spec.scene
   const c = lab('soak', spec.seed, 2)
   c.orders[0].to = spec.to
   Object.assign(c.items[0], spec.box)

@@ -1,5 +1,18 @@
 # 小砾版本索引
 
+## SIM 38
+
+[sim/38](https://github.com/wangh0911/robot-lab/tree/sim/38) 从 `v37.0.0` 创建。[v38.0.0](https://github.com/wangh0911/robot-lab/tree/v38.0.0) 为家庭服务软件仿真稳定版。[实验指南、结果与限制](docs/SIM38/设计评审.md)
+
+```sh
+git fetch origin --tags
+git switch sim/38
+npm ci
+node Start38.mjs
+```
+
+打开 [SIM 38](http://127.0.0.1:8800/lab38.html)。首次打开为待授权状态，断点与地图使用单独的本地数据库。
+
 ## SIM 37
 
 [sim/37](https://github.com/wangh0911/robot-lab/tree/sim/37) 从 `v36.0.0` 创建。使用 [v37.0.0](https://github.com/wangh0911/robot-lab/tree/v37.0.0) 核对家庭长期运行软件稳定版。[操作指南与故障试验](docs/SIM37/设计评审.md)

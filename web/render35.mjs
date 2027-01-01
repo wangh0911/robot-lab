@@ -124,7 +124,7 @@ function visitor(scene, pet) {
   )
   return { g, legs }
 }
-export function viewer(canvas, backend, request, charging = null) {
+export function viewer(canvas, backend, request, charging = null, dress = null) {
   const s = new T.Scene(),
     cam = new T.PerspectiveCamera(40, 1, 0.014, 48)
   s.background = new T.Color(0xdae5e3)
@@ -217,6 +217,7 @@ export function viewer(canvas, backend, request, charging = null) {
       return mesh(area, 0, 0, 0, t.w, t.h, t.w, palette[t.color], t.round)
     })
     people = cfg.actors.map(() => [visitor(area, false), visitor(area, true)])
+    dress?.(area, cfg, people)
   }
   function draw(cfg, f) {
     if (last !== cfg) {
@@ -304,9 +305,9 @@ export function viewer(canvas, backend, request, charging = null) {
               -p.y - 0.35 * Math.sin(p.a) - side * Math.cos(p.a),
             )
           : new T.Vector3(p.x, 0.26, -p.y)
-    const az = close ? angle - 0.08 : angle,
+    const az = close ? angle - 0.08 + (cfg.energy?.mount?.a ?? 0) : angle,
       el = close ? Math.max(0.09, elev - 0.68) : elev
-    const d = (close ? 1.78 : all ? 12.04 : near ? 1.07 : 2.37) * zoom
+    const d = (close ? 1.78 : all ? (dress ? 11.55 : 12.04) : near ? 1.07 : 2.37) * zoom
     cam.position
       .set(Math.sin(az) * Math.cos(el), Math.sin(el), Math.cos(az) * Math.cos(el))
       .multiplyScalar(d)

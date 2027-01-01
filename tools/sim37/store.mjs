@@ -4,7 +4,7 @@ import { mkdirSync } from 'node:fs'
 import { dirname } from 'node:path'
 import { initial } from './controller.mjs'
 const checksum = (s) => createHash('sha256').update(s).digest('hex')
-export function journal(file) {
+export function journal(file, seed = initial) {
   mkdirSync(dirname(file), { recursive: true })
   const db = new DatabaseSync(file)
   db.exec(`PRAGMA locking_mode=EXCLUSIVE;
@@ -20,7 +20,7 @@ export function journal(file) {
   function read() {
     const row = db.prepare('SELECT * FROM checkpoint WHERE id=1').get()
     if (!row) {
-      const s = initial()
+      const s = seed()
       save(s)
       return s
     }

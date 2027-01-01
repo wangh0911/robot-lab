@@ -134,6 +134,7 @@ function signature(h) {
     h.bay,
     h.lifting,
     h.held?.uid,
+    ...(h.grid ? [[h.grid.render(), h.finished, h.answers, h.lockedGuide, h.tracking]] : []),
   ])
 }
 export class Controller {
@@ -178,11 +179,14 @@ export class Controller {
     this.log('重启后输出锁定，等待核验及重新授权')
     this.persist()
   }
+  make(spec) {
+    return new Duty(spec)
+  }
   start() {
     const s = this.s
     guard(['ready', 'paused', 'recover'].includes(s.mode), '当前不可执行')
     if (s.mode === 'recover' && s.active) {
-      this.h = new Duty(s.active.spec)
+      this.h = this.make(s.active.spec)
       this.h.start()
       this.replay = 0
       s.mode = 'rebuild'
@@ -224,7 +228,7 @@ export class Controller {
       health: p.health,
       fault,
     }
-    this.h = new Duty(spec)
+    this.h = this.make(spec)
     this.h.start()
     this.count = 0
     s.active = { job, spec }

@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link rel="icon" href="data:," />
+    <title>小砾 · 家庭服务实验室 / SIM 38</title>
+
+    <link rel="stylesheet" href="lab38.css" />
+  </head>
+  <body>
+    <header>
+      <div class="wrap row">
+        <div class="brand">
+          <i><b></b><b></b></i>小砾 <span>家庭服务实验室</span>
+        </div>
+        <div class="row"><span id="link">连接中</span><button id="phone">手机监控 ↗</button></div>
+      </div>
+    </header>
+    <main class="wrap">
+      <div class="row heading">
+        <div>
+          <small>SIM 38　/　HOME ROBOTICS</small>
+          <h1 id="title">全屋服务与感知</h1>
+        </div>
+        <div class="buttons">
+          <button id="cut" disabled>模拟断电重启</button><button id="stop" disabled>■　急停　Esc</button>
+        </div>
+      </div>
+      <div id="alarm" hidden>
+        <div>
+          <b id="reason"></b>
+          <p id="why"></p>
+        </div>
+        <button id="ack">确认求助</button>
+      </div>
+      <div class="grid">
+        <section>
+          <article class="dark stats">
+            <div><small>计划进度</small><strong id="progress">—</strong><span id="rounds"></span></div>
+            <div><small>栅格覆盖</small><strong id="coverage">—</strong><span id="scans"></span></div>
+            <div><small>履带里程</small><strong id="travel">—</strong><span id="items"></span></div>
+            <div><small>电池余量</small><strong id="soc">—</strong><span id="thermal"></span></div>
+          </article>
+          <article class="scene">
+            <div class="row toolbar">
+              <nav id="cams">
+                <button class="on">自动</button><button>全屋</button><button>跟随</button><button>对接</button
+                ><button>俯视</button>
+              </nav>
+              <small id="backend"></small>
+            </div>
+            <div class="canvas">
+              <canvas id="stage"></canvas><b id="flag">正在建立三维场景</b
+              ><span class="legend">● 交付区　<span>● 临时区</span></span>
+            </div>
+            <div class="row transport">
+              <div class="buttons">
+                <button id="start" class="primary" disabled>▶ 授权执行</button
+                ><button id="pause" disabled>暂停</button>
+              </div>
+              <div class="buttons">
+                <label
+                  >倍率
+                  <select id="speed">
+                    <option value="1">1×</option>
+                    <option value="4">4×</option>
+                    <option selected value="12">12×</option>
+                    <option value="40">40×</option>
+                    <option value="100">100×</option>
+                  </select></label
+                ><a href="/api37/report" download="sim38.json">导出记录 ↓</a>
+              </div>
+            </div>
+            <p id="message" role="status"></p>
+          </article>
+
+          <div class="pair">
+            <article>
+              <h2>激光占据图 <button id="saveMap">保存地图 ↓</button></h2>
+              <canvas id="grid" width="800" height="540"></canvas>
+              <p>深色为障碍，灰色为未知，橙色为低矮物。点击地图可设置下一次桩位。</p>
+            </article>
+            <article>
+              <h2>头部视觉 <small>RGB-D · 最近采样</small></h2>
+              <canvas id="eye" width="320" height="200"></canvas>
+              <p id="sight">等待取景</p>
+            </article>
+          </div>
+          <article>
+            <h2>检测与决策 <small id="record"></small></h2>
+            <div id="feedback" aria-live="polite"></div>
+          </article>
+        </section>
+        <aside>
+          <article>
+            <h2>任务指令 <small>中文 · 最多 8 步</small></h2>
+            <form id="config">
+              <div id="presets"></div>
+              <textarea id="text" required maxlength="240" rows="3" aria-label="任务指令"></textarea>
+              <label><input id="cloud" type="checkbox" />联网视觉辅助寻物与配送</label>
+              <p id="model"></p>
+              <details>
+                <summary>场景设置与异常演练</summary>
+                <label
+                  >充电桩朝向（度，向东为 0）<input
+                    id="angle"
+                    type="number"
+                    step="any"
+                    min="-360"
+                    max="360"
+                    required
+                /></label>
+                <div class="cols">
+                  <label>桩位 X / m<input id="x" type="number" min="0" max="8" step="any" required /></label>
+                  <label
+                    >桩位 Y / m<input id="y" type="number" step="any" min="0" max="5.4" required
+                  /></label>
+                </div>
+                <label
+                  >自定义离线别名<input id="label" maxlength="64" placeholder="如 放耳机的小收纳盒"
+                /></label>
+                <label
+                  >对应可见特征<select id="signature">
+                    <option>蓝色方盒</option>
+                    <option>绿色圆罐</option>
+                    <option>红色方盒</option>
+                  </select></label
+                >
+                <label>主人佩戴码<input id="tag" pattern="[01]{5}" value="10110" required /></label>
+                <label><input id="move" type="checkbox" />把绿罐移到卧室（寻物）</label>
+                <label><input id="guest" type="checkbox" />访客佩戴异码（跟随）</label>
+                <label><input id="lost" type="checkbox" />中途遮住标记（跟随）</label>
+                <label><input id="blind" type="checkbox" />遮住桩码（寻桩）</label>
+              </details>
+              <button id="apply" class="primary">生成计划并预览</button>
+            </form>
+            <p>生成计划会重置住宅场景，沿用已保存的位置线索。核对计划后授权运动。</p>
+          </article>
+          <article>
+            <h2>执行顺序 <small id="number"></small></h2>
+            <div id="queue"></div>
+          </article>
+          <article>
+            <h2>位置记忆 <button id="forget">清除记忆</button></h2>
+            <div id="memory"></div>
+            <p id="hits"></p>
+          </article>
+          <article>
+            <h2>运行日志 <small id="boots"></small></h2>
+            <div id="logs"></div>
+          </article>
+        </aside>
+      </div>
+      <footer>
+        SIM 38 · 本机物理仿真，关闭页面后服务仍运行。授权仅适用于当前计划。桌面、托盘与跟随使用独立场景。
+      </footer>
+    </main>
+    <dialog id="mobile">
+      <div class="row">
+        <h2>手机监控与求助</h2>
+        <button id="close">关闭</button>
+      </div>
+      <p>
+        仅在可信家庭网络中开启。手机和电脑需在同一局域网。手机可以查看状态、接收求助和确认收到，不能远程启动或解锁。
+      </p>
+      <p>默认 HTTP 明文传输。请保管配对链接，不要转发或映射公网。配对 8 小时后失效，手机需保持页面打开。</p>
+      <label>本机网络地址<select id="address"></select></label
+      ><button id="pair" class="primary">开启局域网监控</button>
+      <div id="connected" hidden>
+        <img id="qr" alt="请用手机扫码" width="198" />
+        <p>扫描二维码，或在手机浏览器中打开专属链接。</p>
+        <a id="url" target="_blank" rel="noreferrer">在新页面预览手机端 ↗</a
+        ><input id="copy" readonly aria-label="配对链接" /><button id="off">撤销配对并关闭端口</button>
+      </div>
+      <p id="response"></p>
+    </dialog>
+    <script type="module" src="lab38.mjs"></script>
+  </body>
+</html>
